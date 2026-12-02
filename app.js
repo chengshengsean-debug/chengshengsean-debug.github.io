@@ -10,7 +10,7 @@ const UI = {
  zh: { brandName: '盛成 · Sheng Cheng', navWork: '项目经历', navIntern: '实习经历', navAtlas: '空间分析与设计', navHonors: '荣誉资质', navAbout: '关于我',
   resume: '一页简历', ctaWork: '查看项目经历 →', ctaResume: '查看一页简历', name: '盛成 · Sheng Cheng',
   pill: '<i>利兹大学</i> 2027 届硕士（QS 77）· 安徽建筑大学 2025 届本科（前 5% · 省优秀毕业生）· 雅思 6.5',
-  cred: 'M.S. 2027 · University of Leeds 城市数据科学与分析 · QS 世界第 77', pcap: '城乡规划 → 利兹大学城市数据科学',
+  cred: 'M.S. 2027 · University of Leeds 城市数据科学与分析 · QS 世界第 77', pcap: '利兹大学城市数据科学硕士，2027 年 9 月毕业',
   capKicker: 'Core tech stack & capabilities · 核心技术栈与交付能力', capTags: '<b>立即到岗 · 6 个月</b> Agent 运行时 · RAG · 数据分析 · 空间分析',
   legG: '安徽建筑大学（本科 前 5%）2020.09 – 2025.06', legM: '利兹大学（硕士）2026.09 – 2027.09', tlHint: '带下划线的节点可悬停预览、点击跳转',
   workTitle: '开源项目与数据分析', workSub: '4 个 AI 应用开源项目与 3 个数据分析 / 建模项目，均附代码仓库、在线演示与完整技术复盘。',
@@ -19,14 +19,14 @@ const UI = {
   atlasTitle: '本科阶段的空间分析与规划设计', atlasSub: '本科期间的空间分析课程研究与规划设计竞赛作品，点击缩略图查看。',
   honTitle: '竞赛荣誉、学业资质与领导力', honSub: '点击证书查看原件；可按类别筛选。', hAll: '全部', hComp: '竞赛', hAcad: '学业', hLead: '领导力',
   aboutTitle: '从城市规划，走向数据与 AI 应用', meTag: '城乡规划 → 利兹 城市数据科学', skillsT: '技能矩阵', expT: '教育与实习',
-  ctTitle: '期待在数据分析与 AI 应用开发岗位上与你合作', ctSub: '数据分析 / AI 应用开发实习 · 立即到岗 · 可实习 6 个月', copy: '复制邮箱', copied: '已复制 ✓',
+  ctTitle: '正在寻找数据分析<br>与 AI 应用开发实习机会', ctSub: '立即到岗 · 可实习 6 个月 · 欢迎通过邮箱或电话联系', copy: '复制邮箱', copied: '已复制 ✓',
   printPdf: '打印 / 导出 PDF', backTop: '回到顶部 ↑',
   mRole: '项目类型', mStack: '核心技术', mOut: '关键结果', methodTitle: '我怎么做数据与 AI 项目', methodSub: '四个习惯贯穿上面所有项目：先口径、再数据、方法互证、可测试交付。', design: 'THE DESIGN CHOICE', caseOpen: '查看完整技术复盘 ↗', demo: '在线演示 ↗', tabG: '实机界面与图集', tabA: '架构流水线与指标表', zoom: '放大查看 ↗',
   bg: '业务背景', ch: '技术挑战', steps: '关键实现', arch: '架构 / 流程', shots: '截图', termTab: 'terminal · offline' },
  en: { brandName: 'Sheng Cheng · 盛成', navWork: 'Projects', navIntern: 'Internship', navAtlas: 'Spatial', navHonors: 'Honours', navAbout: 'About',
   resume: 'One-page CV', ctaWork: 'See projects →', ctaResume: 'View one-page CV', name: 'Sheng Cheng · 盛成',
   pill: '<i>University of Leeds</i> MSc ’27 (QS 77) · Anhui Jianzhu BEng ’25 (top 5%) · IELTS 6.5',
-  cred: 'M.S. 2027 · University of Leeds · Urban Data Science & Analytics · QS #77', pcap: 'Urban Planning → Leeds Urban Data Science',
+  cred: 'M.S. 2027 · University of Leeds · Urban Data Science & Analytics · QS #77', pcap: 'MSc Urban Data Science, University of Leeds — graduating Sept 2027',
   capKicker: 'Core tech stack & capabilities', capTags: '<b>Available now · 6 months</b> Agent runtime · RAG · analytics · spatial',
   legG: 'Anhui Jianzhu University (BEng, top 5%) 2020.09 – 2025.06', legM: 'University of Leeds (MSc) 2026.09 – 2027.09', tlHint: 'Underlined nodes preview on hover and jump on click',
   workTitle: 'Open-source & analytics projects', workSub: 'Four open-source AI applications and three analytics / modelling projects — each with a repo, pipeline and full case study.',
@@ -35,7 +35,7 @@ const UI = {
   atlasTitle: 'Undergraduate spatial analysis and planning', atlasSub: 'Undergraduate spatial-analysis coursework and planning-competition work; click a thumbnail to view.',
   honTitle: 'Competitions, academics and leadership', honSub: 'Click a certificate to view the original; filter by category.', hAll: 'All', hComp: 'Competitions', hAcad: 'Academic', hLead: 'Leadership',
   aboutTitle: 'From urban planning to data and AI applications', meTag: 'Urban Planning → Leeds Urban Data Science', skillsT: 'Skills matrix', expT: 'Education & internships',
-  ctTitle: 'Looking forward to working with you', ctSub: 'Data analytics / AI application development internships · available now · 6 months', copy: 'Copy email', copied: 'Copied ✓',
+  ctTitle: 'Looking for data analytics<br>and AI application internships', ctSub: 'Available now · 6 months · reach me by email or phone', copy: 'Copy email', copied: 'Copied ✓',
   printPdf: 'Print / PDF', backTop: 'Back to top ↑',
   mRole: 'Type', mStack: 'Core stack', mOut: 'Outcome', methodTitle: 'How I run data and AI work', methodSub: 'Four habits behind every project above: definitions first, clean data, cross-checked methods, testable delivery.', design: 'THE DESIGN CHOICE', caseOpen: 'Full case study ↗', demo: 'Live demo ↗', tabG: 'Screens & gallery', tabA: 'Pipeline & metrics', zoom: 'Zoom ↗',
   bg: 'Context', ch: 'Challenge', steps: 'What I built', arch: 'Architecture / flow', shots: 'Screenshots', termTab: 'terminal · offline' }
@@ -49,7 +49,7 @@ const gal = (key, arr) => (G[key] = arr.map(s => [s[0], en() ? (s[2] || s[1]) : 
 
 function renderStatic() {
  root.lang = en() ? 'en' : 'zh-CN';
- document.querySelectorAll('[data-i]').forEach(el => { const k = el.dataset.i; el.textContent = k === 'avail' ? L(S.profile, 'availability') : T(k); });
+ document.querySelectorAll('[data-i]').forEach(el => { const k = el.dataset.i; if (k === 'ctTitle') el.innerHTML = T(k); else el.textContent = k === 'avail' ? L(S.profile, 'availability') : T(k); });
  $('lang').textContent = en() ? '中' : 'EN';
  $('pill').innerHTML = T('pill');
  $('headline').innerHTML = (en() ? S.profile.headlineEn : S.profile.headlineZh).join('<br>');
