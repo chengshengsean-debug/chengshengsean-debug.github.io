@@ -580,3 +580,18 @@ body{font-size:14.5px;line-height:1.7}
 .tn:nth-child(odd) .pv{top:114px}.tn:nth-child(even) .pv{bottom:114px}
 .tleg{font-size:12px}
 .pane[hidden]{display:none!important}
+/* timeline v2: no scrollbars, wider, flatter, reference colours */
+.tls .wrap{max-width:1320px}
+.tlx{overflow:visible!important;padding:0}
+.tl{min-width:0!important;width:100%;height:170px;grid-template-columns:repeat(8,minmax(0,1fr))}
+.tl .rail{top:83px;height:3px;background:linear-gradient(90deg,#8a4b2a 0 75%,#1f6f8b 75%)!important}
+.tn .dot{top:77px;border-color:#8a4b2a!important;background:#f3f0ea}.tn.m .dot{border-color:#1f6f8b!important}
+.tn:hover .dot{background:#8a4b2a}.tn.m:hover .dot{background:#1f6f8b}
+.tn:nth-child(odd) .tlb{bottom:100px}.tn:nth-child(even) .tlb{top:100px}
+.tn .tlb{line-height:1.35}.tn b{font-size:12px;white-space:normal}
+.tn .s{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn:nth-child(odd) .pv{top:96px}.tn:nth-child(even) .pv{bottom:96px}
+.tn:first-child .pv{left:0;margin-left:0}.tn:last-child .pv{left:auto;right:0;margin-left:0}
+.tleg i{height:3px}.tleg span:nth-child(1) i{background:#8a4b2a!important}.tleg span:nth-child(2) i{background:#1f6f8b!important}
+.tls{padding:22px 0 18px}
+.tn:nth-child(2) .pv{left:0;margin-left:0}

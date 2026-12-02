@@ -265,7 +265,7 @@ window.SITE = {
    "date": "2026.09",
    "zh": "入读利兹大学 · 硕士",
    "en": "MSc at Leeds",
-   "subZh": "城市数据科学与分析 · QS 77",
+   "subZh": "城市数据科学 · QS 77",
    "subEn": "Urban Data Science · QS 77",
    "img": "assets/hero-duo.jpg",
    "href": "#about",
