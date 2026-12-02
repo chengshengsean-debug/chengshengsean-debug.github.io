@@ -1,0 +1,4 @@
+:root{--bg:#f4f1ff;--pn:#ffffff;--pn2:#ece6ff;--ln:#d9cffd;--tx:#3b2f63;--ink:#24104f;--mu:#7d70a6;--tl:#6d28d9;--or:#db2777;--ts:rgba(109,40,217,.1)}
+body{background:linear-gradient(160deg,#f4f1ff 0%,#fdf2f8 100%)}
+.top{background:linear-gradient(90deg,#4c1d95,#7c3aed);color:#fff;border:0}.top b{color:#fff}.top .tag{background:rgba(255,255,255,.18);color:#fff}.top a.back,.top .sp{color:#e9ddff}
+.b.p{background:#6d28d9;border-color:#6d28d9}

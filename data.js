@@ -354,7 +354,7 @@ window.SITE = {
    "demo": "demos/tutor/",
    "shots": [
     [
-     "demo-tutor.jpg",
+     "cover-tutor.jpg",
      "在线 Demo：检索 → 证据检查 → 改写 → 拒答，右侧实时 Trace 与掌握度",
      "Live demo: retrieve → check → rewrite → refuse with live trace and mastery"
     ],
@@ -497,7 +497,7 @@ window.SITE = {
    "term": true,
    "shots": [
     [
-     "demo-claw.jpg",
+     "cover-miniclaw.jpg",
      "在线 Demo：能力矩阵、审批弹窗、沙箱 Diff 与事件流",
      "Live demo: capability matrix, approval modal, sandbox diff, event store"
     ]
@@ -624,7 +624,7 @@ window.SITE = {
    "demo": "demos/mcp-agent/",
    "shots": [
     [
-     "demo-mcp.jpg",
+     "cover-mcp-agent.jpg",
      "在线 Demo：关停某个 MCP 服务后自动跳过、路径越界被拦截",
      "Live demo: a down server is skipped; path escape is blocked"
     ],
@@ -755,7 +755,7 @@ window.SITE = {
    "demo": "demos/rag-kb/",
    "shots": [
     [
-     "demo-rag.jpg",
+     "cover-rag-kb.jpg",
      "在线 Demo：浏览器内真实检索、阈值拦截与引用定位",
      "Live demo: real in-browser retrieval, threshold gate and citations"
     ],
@@ -886,7 +886,7 @@ window.SITE = {
    "demo": "demos/ab-test/",
    "shots": [
     [
-     "demo-ab.jpg",
+     "cover-ab-test.jpg",
      "在线 Demo：改数字即可实时重算 p 值、置信区间、功效与 MDE",
      "Live demo: recompute p, CIs, power and MDE as you type"
     ],
@@ -1026,6 +1026,11 @@ window.SITE = {
    "repo": "insurance-claim-prediction",
    "shots": [
     [
+     "cover-insurance.jpg",
+     "风险评分总览：留出集 AUC、风险分层与泄露对比",
+     "Overview: hold-out AUC, risk deciles and the leak"
+    ],
+    [
      "ins_04_roc_pr_leaky_vs_correct.png",
      "泄露评估（虚线）与正确评估的 ROC / PR 对比",
      "Leaky (dashed) vs correct ROC / PR"
@@ -1161,6 +1166,11 @@ window.SITE = {
    ],
    "repo": "yelp-review-analytics",
    "shots": [
+    [
+     "cover-yelp.jpg",
+     "总览：526 万条评论、用户集中度与好差评用词",
+     "Overview: 5.26M reviews, user concentration and review vocabulary"
+    ],
     [
      "14_praise_vs_complaints.png",
      "好评与差评用词差异（log-odds）",

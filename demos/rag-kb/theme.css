@@ -1,0 +1,4 @@
+:root{--bg:#0b1220;--pn:#111a2e;--pn2:#0e1628;--ln:#22304d;--tx:#c8d3e6;--ink:#f1f5fb;--mu:#7f90b0;--tl:#22d3ee;--or:#fbbf24;--ok:#34d399;--bad:#f87171;--ts:rgba(34,211,238,.12)}
+.top{background:#0e1628;border-color:#22304d}.note{background:#0e1628;color:#7f90b0}
+.b{background:#111a2e;color:#c8d3e6}.b.p{background:#22d3ee;border-color:#22d3ee;color:#062028}.b.g{background:rgba(52,211,153,.12);color:#34d399}.b.r{background:rgba(248,113,113,.12);color:#f87171}
+input,textarea,select{background:#0e1628;color:#f1f5fb;border-color:#22304d}

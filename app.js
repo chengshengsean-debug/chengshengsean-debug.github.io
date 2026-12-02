@@ -7,13 +7,13 @@ const L = (o, k) => o[k + (en() ? 'En' : 'Zh')] ?? o[k + 'Zh'] ?? '';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const UI = {
- zh: { brandName: '盛成 · Sheng Cheng', navWork: '精选交付', navIntern: '实习交付', navAtlas: '空间分析与设计', navHonors: '荣誉资质', navAbout: '关于我',
-  resume: '一页简历', ctaWork: '浏览精选项目 →', ctaResume: '查看一页简历', name: '盛成 · Sheng Cheng',
+ zh: { brandName: '盛成 · Sheng Cheng', navWork: '项目经历', navIntern: '实习交付', navAtlas: '空间分析与设计', navHonors: '荣誉资质', navAbout: '关于我',
+  resume: '一页简历', ctaWork: '查看项目经历 →', ctaResume: '查看一页简历', name: '盛成 · Sheng Cheng',
   pill: '<i>利兹大学</i> 2027 届硕士（QS 77）· 安徽建筑大学 2025 届本科（前 5% · 省优秀毕业生）· 雅思 6.5',
   cred: 'M.S. 2027 · University of Leeds 城市数据科学与分析 · QS 世界第 77', pcap: '城乡规划 ’25 → 利兹大学城市数据科学 ’27',
   capKicker: 'Core tech stack & capabilities · 核心技术栈与交付能力', capTags: '<b>立即到岗 · 6 个月</b> Agent 运行时 · RAG · 数据分析 · 空间分析',
   legG: '安徽建筑大学（本科 前 5%）2020.09 – 2025.06', legM: '利兹大学（硕士）2026.09 – 2027.09', tlHint: '带下划线的节点可悬停预览、点击跳转',
-  workTitle: '从指标定义到 Agent 交付。', workSub: '涵盖中国电信 AI 数据分析实习、4 个 AI 应用项目与 3 个数据分析 / 建模项目的完整链路，均附代码仓库、架构流水线与技术复盘。',
+  workTitle: '项目经历。', workSub: '涵盖中国电信 AI 数据分析实习、4 个 AI 应用项目与 3 个数据分析 / 建模项目的完整链路，均附代码仓库、架构流水线与技术复盘。',
  
   internTitle: '运营商数据与大模型应用落地。', internSub: '三个项目分别对应存量经营、流失挽留与 AI 培训，从多源业务数据出发，交付业务团队可直接使用的名单、报告与训练数据。',
   atlasTitle: '本科阶段的空间分析与规划设计。', atlasSub: '本科期间的空间分析课程研究与规划设计竞赛作品，点击缩略图查看。',
@@ -23,13 +23,13 @@ const UI = {
   printPdf: '打印 / 导出 PDF', backTop: '回到顶部 ↑',
   mRole: '项目类型', mStack: '核心技术', mOut: '关键结果', methodTitle: '我怎么做数据与 AI 项目。', methodSub: '四个习惯贯穿上面所有项目：先口径、再数据、方法互证、可测试交付。', design: 'THE DESIGN CHOICE', caseOpen: '查看完整技术复盘 ↗', demo: '在线演示 ↗', tabG: '实机界面与图集', tabA: '架构流水线与指标表', zoom: '放大查看 ↗',
   bg: '业务背景', ch: '技术挑战', steps: '关键实现', arch: '架构 / 流程', shots: '截图', termTab: 'terminal · offline' },
- en: { brandName: 'Sheng Cheng · 盛成', navWork: 'Work', navIntern: 'Internship', navAtlas: 'Spatial', navHonors: 'Honours', navAbout: 'About',
-  resume: 'One-page CV', ctaWork: 'Browse selected work →', ctaResume: 'View one-page CV', name: 'Sheng Cheng · 盛成',
+ en: { brandName: 'Sheng Cheng · 盛成', navWork: 'Projects', navIntern: 'Internship', navAtlas: 'Spatial', navHonors: 'Honours', navAbout: 'About',
+  resume: 'One-page CV', ctaWork: 'See projects →', ctaResume: 'View one-page CV', name: 'Sheng Cheng · 盛成',
   pill: '<i>University of Leeds</i> MSc ’27 (QS 77) · Anhui Jianzhu BEng ’25 (top 5%) · IELTS 6.5',
   cred: 'M.S. 2027 · University of Leeds · Urban Data Science & Analytics · QS #77', pcap: 'Urban Planning ’25 → Leeds Urban Data Science ’27',
   capKicker: 'Core tech stack & capabilities', capTags: '<b>Available now · 6 months</b> Agent runtime · RAG · analytics · spatial',
   legG: 'Anhui Jianzhu University (BEng, top 5%) 2020.09 – 2025.06', legM: 'University of Leeds (MSc) 2026.09 – 2027.09', tlHint: 'Underlined nodes preview on hover and jump on click',
-  workTitle: 'From metric definitions to shipped agents.', workSub: 'A telecom AI-analytics internship, plus four AI applications, and three analytics / modelling projects — each with a repo, pipeline and full case study.',
+  workTitle: 'Projects.', workSub: 'A telecom AI-analytics internship, plus four AI applications, and three analytics / modelling projects — each with a repo, pipeline and full case study.',
  
   internTitle: 'Telecom data and LLM applications in production.', internSub: 'Stock-user growth, churn retention and AI sales coaching — from multi-source business data to lists, reports and training data the business can use.',
   atlasTitle: 'Undergraduate spatial analysis and planning.', atlasSub: 'Undergraduate spatial-analysis coursework and planning-competition work; click a thumbnail to view.',

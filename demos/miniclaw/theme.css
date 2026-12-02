@@ -1,0 +1,5 @@
+:root{--bg:#0a0f0c;--pn:#101712;--pn2:#0c130f;--ln:#1e2d24;--tx:#b9d6c3;--ink:#eafff1;--mu:#6c8a77;--tl:#3ee08f;--or:#f2c94c;--ok:#3ee08f;--bad:#ff6b5e;--ts:rgba(62,224,143,.12);--sans:"JetBrains Mono",ui-monospace,Menlo,monospace}
+body{background:radial-gradient(1200px 500px at 80% -10%,rgba(62,224,143,.08),transparent),#0a0f0c}
+.top{background:#0d1510;border-color:#1e2d24}.note{background:#0c130f;color:#6c8a77}
+.b{background:#101712;color:#b9d6c3}.b.p{background:#3ee08f;border-color:#3ee08f;color:#04140a}.b.g{background:rgba(62,224,143,.12);color:#3ee08f}.b.r{background:rgba(255,107,94,.12);color:#ff6b5e}
+input,textarea,select{background:#0c130f;color:#eafff1;border-color:#1e2d24}
