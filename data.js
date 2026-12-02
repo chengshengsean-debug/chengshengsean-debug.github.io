@@ -500,6 +500,16 @@ window.SITE = {
      "ui2-miniclaw.jpg",
      "在线 Demo：能力矩阵、审批弹窗、沙箱 Diff 与事件流",
      "Live demo: capability matrix, approval modal, sandbox diff, event store"
+    ],
+    [
+     "ui2-miniclaw-apply.jpg",
+     "/apply 审批后原子写回，事件流记录每一步",
+     "Atomic write-back after /apply, every step in the event log"
+    ],
+    [
+     "ui2-miniclaw-resume.jpg",
+     "崩溃后 /resume：未完成的非幂等写入需重新审批",
+     "Resume after crash: unfinished non-idempotent write needs approval"
     ]
    ],
    "diagram": "miniclaw",
