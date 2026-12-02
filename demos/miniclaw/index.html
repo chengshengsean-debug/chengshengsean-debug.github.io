@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MiniClaw Harness · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css">
+<title>MiniClaw Harness · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="../shell.css">
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);min-height:calc(100vh - 82px)}
 .term{background:#0e1722;color:#d9e6f2;font:13px/1.65 var(--mono);padding:14px;overflow:auto;border-right:1px solid var(--ln);display:flex;flex-direction:column}
@@ -21,11 +21,14 @@ table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1p
 .mb{background:var(--pn);border:1px solid var(--or);width:min(440px,100%);padding:16px}
 .mb h3{font-size:15px;margin-bottom:8px}.mb pre{font:12px var(--mono);background:#0e1722;color:#d9e6f2;padding:8px;margin:8px 0;white-space:pre-wrap}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.term{min-height:420px;border-right:0}}
+.wrap{grid-template-columns:190px minmax(0,1.15fr) minmax(0,.85fr)!important}
+html{--frame:linear-gradient(135deg,#0f3d2a,#050807)}
 </style></head><body>
-<div class="top"><a class="back" href="../../#work">← 作品集</a><b>MiniClaw · Agent Harness 治理台</b><span class="tag">脚本化模型 · 离线演示</span><span class="sp">真实仓库：516 tests · evals 10/10</span></div>
+<div class="top"><a class="back" href="../../#work">← 作品集</a><span class="logo">MC</span><b>MiniClaw · Agent Harness 治理台</b><span class="tag">脚本化模型 · 离线演示</span><span class="sp">真实仓库：516 tests · evals 10/10</span></div>
 <div class="note">模拟 MiniClaw 的运行链路：模型提出工具调用 → 按能力声明判定 ALLOW / ASK / DENY → 改动只落在沙箱副本 → /apply 审批后写回 → 崩溃后从 Checkpoint 恢复。模型输出是脚本化的，权限判定逻辑与仓库策略一致。</div>
 <div class="wrap">
- <section class="term"><div id="out"></div>
+ <nav class="appnav"><div class="brand"><i>MC</i><div><b>MiniClaw</b><small>Harness Runtime</small></div></div><a class="on"><span>⌘</span>会话与沙箱 Diff</a><a class=""><span>◷</span>审计时间线</a><a class=""><span>⛨</span>能力与权限策略</a><a class=""><span>✓</span>离线评测</a><div class="stat"><b>ScriptedModel</b><br>516 tests · evals 10/10</div></nav>
+ <section class="term"><div class="hh"><h2>Make agents safe.</h2><div class="pl"><span>ContextBuilder</span><span>Capability Policy</span><span>Sandbox Copy</span><span>Event Trace</span></div></div><div id="out"></div>
   <div class="tasks" id="tasks"></div>
  </section>
  <aside class="side">

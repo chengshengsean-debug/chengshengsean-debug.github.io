@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MCP ReAct Agent · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css">
+<title>MCP ReAct Agent · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="../shell.css">
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:calc(100vh - 82px)}
 .chat{display:flex;flex-direction:column;border-right:1px solid var(--ln)}
@@ -19,11 +19,14 @@
 .loop{padding:10px 12px;font:11.5px/1.7 var(--mono);color:var(--mu);border-top:1px solid var(--ln);overflow:auto;max-height:280px}
 .files{padding:10px 12px;font:12px var(--mono);border-top:1px solid var(--ln)}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.chat{border-right:0}.msgs{min-height:320px}}
+.wrap{grid-template-columns:190px minmax(0,1fr) 340px!important}
+html{--frame:linear-gradient(135deg,#6d28d9,#db2777)}
 </style></head><body>
-<div class="top"><a class="back" href="../../#work">← 作品集</a><b>MCP 多服务 ReAct 智能体</b><span class="tag">规则化模型 · 离线演示</span><span class="sp">天气数据为示例值</span></div>
+<div class="top"><a class="back" href="../../#work">← 作品集</a><span class="logo">MCP</span><b>MCP 多服务 ReAct 智能体</b><span class="tag">规则化模型 · 离线演示</span><span class="sp">天气数据为示例值</span></div>
 <div class="note">模拟 ReAct 循环（思考 → 选择工具 → 观察 → 再思考）和 MCP 多服务注册：可以在右侧关停某个 Server，观察 Agent 如何跳过不可用的服务、继续完成其余步骤，并受递归上限保护。真实项目使用通义千问 + LangGraph + MCP 子进程。</div>
 <div class="wrap">
- <section class="chat"><div class="msgs" id="msgs"></div><div class="sug" id="sug"></div>
+ <nav class="appnav"><div class="brand"><i>MCP</i><div><b>ReAct Assistant</b><small>LangGraph · Qwen</small></div></div><a class="on"><span>💬</span>对话</a><a class=""><span>⧉</span>MCP Servers</a><a class=""><span>↻</span>ReAct 轨迹</a><a class=""><span>🗂</span>文件沙箱</a><div class="stat"><b>3 servers up</b><br>thread_id = session</div></nav>
+ <section class="chat"><div class="hh"><h2>One loop, many tools.</h2><div class="pl"><span>weather</span><span>file-write</span><span>amap</span><span>recursion_limit 6</span></div></div><div class="msgs" id="msgs"></div><div class="sug" id="sug"></div>
   <form class="ask" id="ask"><input type="text" id="q" placeholder="例如：查一下北京天气并保存成笔记" autocomplete="off"><button class="b p">发送</button></form></section>
  <aside>
   <div class="h">servers_config.json · MCP SERVERS</div><div class="srv" id="srv"></div>
