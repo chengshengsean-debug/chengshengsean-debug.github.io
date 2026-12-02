@@ -1444,15 +1444,6 @@ window.SITE = {
    "titleEn": "IELTS Academic 6.5 overall",
    "metaZh": "可使用英文阅读论文、文档与完成课程汇报",
    "metaEn": "Working English for papers, docs and presentations"
-  },
-  {
-   "cat": "acad",
-   "levelZh": "学业",
-   "levelEn": "Academic",
-   "titleZh": "利兹大学 · 城市数据科学与分析硕士",
-   "titleEn": "MSc Urban Data Science & Analytics, University of Leeds",
-   "metaZh": "QS 世界大学排名第 77 · 2027.09 毕业",
-   "metaEn": "QS World #77 · graduating 2027.09"
   }
  ],
  "about": {
