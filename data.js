@@ -7,18 +7,18 @@ window.SITE = {
   "phone": "+86 136 9677 0683",
   "github": "https://github.com/chengshengsean-debug",
   "githubHandle": "@chengshengsean-debug",
-  "availabilityZh": "OPEN TO INTERNSHIP · 数据分析 / AI 应用开发 · 随时到岗 · 能实习 6 个月 · 城市不限",
-  "availabilityEn": "OPEN TO INTERNSHIP · Data analytics / AI engineering · Start any time · 6 months · Any city in China",
+  "availabilityZh": "OPEN TO INTERNSHIP · 数据分析 / AI 应用开发 · 立即到岗 · 可实习 6 个月 · 全国可到岗",
+  "availabilityEn": "OPEN TO INTERNSHIP · Data Analytics / AI Engineering · Available now · 6 months · Any city in China",
   "headlineZh": [
-   "城乡规划出身，",
-   "现在做数据分析和 <em>AI Agent</em>。"
+   "让数据回答业务问题，",
+   "让 Agent 在真实业务中<em>稳定落地</em>。"
   ],
   "headlineEn": [
-   "Trained as an urban planner,",
-   "now doing data analysis and <em>AI agents</em>."
+   "Data that answers business questions,",
+   "agents that <em>hold up in production</em>."
   ],
-  "leadZh": "我在利兹大学读城市数据科学与分析硕士。今年夏天在中国电信实习，用 SQL 和 Python 给千万级存量用户做价值分层和离网原因分析。课余做了几个 Agent 和 RAG 项目，代码和测试都在 GitHub 上，其中两个不配 API Key 也能在本地跑通。",
-  "leadEn": "I'm doing an MSc in Urban Data Science & Analytics at Leeds. This summer I interned at China Telecom, using SQL and Python to segment ten-million-scale subscribers and work out why people leave. On the side I built a few agent and RAG projects; code and tests are on GitHub, and two of them run locally without an API key.",
+  "leadZh": "求职意向：数据分析 / AI 应用开发（Agent · RAG）。利兹大学城市数据科学与分析硕士在读（QS 77），安徽建筑大学城乡规划本科前 5%、安徽省优秀毕业生。具备中国电信 AI 数据分析实习经验，负责千万级存量用户价值分层、离网归因与 TeleAgent 智能陪练平台；独立完成 LangGraph RAG 教学平台、零框架 Agent Harness、MCP 多工具 Agent 等项目，均附测试与离线评测。",
+  "leadEn": "Seeking data analytics / AI application (agent · RAG) internships. MSc Urban Data Science & Analytics at Leeds (QS 77); BEng Urban Planning, top 5%, Provincial Outstanding Graduate. Interned at China Telecom on value segmentation and churn attribution for ten-million-scale subscribers and a TeleAgent coaching platform; built a LangGraph RAG tutor, a zero-framework agent harness and an MCP multi-tool agent, each with tests and offline evals.",
   "credZh": "MSc 2027 · 利兹大学 城市数据科学与分析 · QS 世界第 77",
   "credEn": "MSc 2027 · University of Leeds · Urban Data Science & Analytics · QS #77",
   "portrait": "assets/portrait.jpg"
@@ -119,8 +119,8 @@ window.SITE = {
    "c": "teal",
    "zh": "Agent 运行时与工作流编排",
    "en": "Agent runtime & orchestration",
-   "subZh": "我花时间最多的方向",
-   "subEn": "Where most of my time goes",
+   "subZh": "核心方向 · 可测试的 Agent",
+   "subEn": "Core · testable agents",
    "items": [
     "LangGraph StateGraph / 条件路由",
     "ReAct · Tool Calling",
@@ -134,8 +134,8 @@ window.SITE = {
    "c": "brown",
    "zh": "RAG 与知识库",
    "en": "RAG & knowledge bases",
-   "subZh": "回答要带出处，云端挂了能切本地",
-   "subEn": "Answers cite sources; falls back to local when the cloud fails",
+   "subZh": "可溯源 · 可降级",
+   "subEn": "Traceable · degradable",
    "items": [
     "Milvus / Chroma",
     "整句切分 · Embedding 降级",
@@ -149,8 +149,8 @@ window.SITE = {
    "c": "plum",
    "zh": "数据分析与实验",
    "en": "Analytics & experimentation",
-   "subZh": "实习里每天在用",
-   "subEn": "Used daily in my internship",
+   "subZh": "业务口径 · 统计推断",
+   "subEn": "Business metrics · inference",
    "items": [
     "SQL · pandas / NumPy · R",
     "指标体系 · 漏斗 / 留存 / 流失",
@@ -164,8 +164,8 @@ window.SITE = {
    "c": "navy",
    "zh": "全栈与空间分析",
    "en": "Full-stack & spatial",
-   "subZh": "做项目时补上的，加上本科的 GIS",
-   "subEn": "Picked up along the way, plus undergrad GIS",
+   "subZh": "工程交付 · 城市数据",
+   "subEn": "Delivery · urban data",
    "items": [
     "FastAPI / Flask · SQLModel",
     "React 19 / Vue 3 · TypeScript",
@@ -266,11 +266,11 @@ window.SITE = {
    "domainEn": "LANGGRAPH · RAG · FULL-STACK",
    "titleZh": "AI 学习伙伴：基于 RAG 与 LangGraph 的智能教学平台",
    "titleEn": "AI Learning Companion: RAG + LangGraph Teaching Platform",
-   "questionZh": "一个课程问答助手：有课程资料支撑才回答，找不到依据就换个问法再查，还是没有就直说不知道。每次问答都记进学生的掌握度。",
+   "questionZh": "如何让课程问答只在有证据时作答、证据不足时先自救再诚实拒答，并把每一次问答沉淀成可用于个性化教学的学习者状态？",
    "questionEn": "How do you make a course tutor answer only with evidence, recover before refusing, and turn every turn into learner state for personalised teaching?",
    "statusZh": "pytest 161 passed / 2 skipped · eval 4/4 · Docker + CI",
    "statusEn": "pytest 161 passed / 2 skipped · eval 4/4 · Docker + CI",
-   "designZh": "「证据不够」单独当成一条路径来设计。重新生成的次数有上限，另外写了一个模型永远不给引用的测试用例；课程内容全部放在课程包里，引擎代码里不写任何一门课。",
+   "designZh": "证据不足作为独立分支处理：改写重检与重生成分别计数并设上限，以「始终无引用」回归用例固定行为；课程知识点、Rubric 与题库全部经 CoursePack 注入，引擎不含课程代码。",
    "designEn": "Treat insufficient evidence as a first-class path: cap regeneration with its own counter and lock it with an always-uncited regression test; inject all course content via CoursePack so the engine has zero course-specific code.",
    "roleZh": "个人项目 · 全栈",
    "roleEn": "Personal · full-stack",
@@ -278,16 +278,16 @@ window.SITE = {
    "outEn": "161 tests · 4/4 eval",
    "hl": [
     [
-     "回答分三条路：有依据就引用，依据不够先改写再查，还不够就拒答",
-     "Three paths: cite, rewrite and retry, or refuse"
+     "LangGraph 条件路由：有据回答 / 改写重检 / 主动拒答三条路径",
+     "LangGraph routing: cite / rewrite-and-retry / refuse"
     ],
     [
-     "修了一个被测试替身藏起来的死循环",
-     "Fixed an infinite loop a test double had been hiding"
+     "修复测试替身掩盖的重生成死循环，加计数上限与回归用例",
+     "Fixed an unbounded regeneration loop hidden by a test double"
     ],
     [
-     "换一门课只需要放一个新的课程包目录",
-     "A new course is just a new course-pack folder"
+     "CoursePack 注入课程内容，引擎零课程硬编码",
+     "CoursePack injection: zero course code in the engine"
     ]
    ],
    "stages": [
@@ -376,17 +376,17 @@ window.SITE = {
    ],
    "diagram": "tutor",
    "case": {
-    "oneZh": "学生端能问答、做练习、跟着项目向导走；讲师端能看全班每个知识点的掌握情况和薄弱点排行。底层是一个不绑定具体课程的 LangGraph 引擎。",
+    "oneZh": "一个领域无关的 LangGraph 学习引擎 + 可插拔课程包：学生端做有据问答、训练批改、项目陪练，讲师端看掌握度矩阵、薄弱点排行与里程碑漏斗。",
     "oneEn": "A domain-agnostic LangGraph learning engine plus pluggable course packs: evidence-grounded Q&A, graded practice and project coaching for students; mastery matrix, weak-topic ranking and milestone funnel for instructors.",
-    "bgZh": "通用聊天机器人放到课程里，会编页码、答非所问，也记不住哪个学生哪里弱。讲师那边则看不到全班的整体情况。",
+    "bgZh": "通用聊天机器人在课程场景里会编造页码、答非所问，也不会记住学生哪里薄弱；讲师则看不到全班的掌握情况。",
     "bgEn": "Generic chatbots invent page numbers, drift off-topic and forget where a student is weak; instructors have no class-level view.",
-    "chZh": "难点有三个：证据不够时不能乱编，也不能太早放弃；测试全过，真实模型却可能陷进死循环；加新课不能去改引擎。",
+    "chZh": "1）证据不足时如何既不编造、也不过早放弃；2）测试替身掩盖了重生成死循环；3）新增课程不改引擎代码。",
     "chEn": "1) Neither hallucinate nor give up too early when evidence is thin; 2) a test double hid an infinite regeneration loop; 3) add courses without touching engine code.",
     "stepsZh": [
-     "问答流程是 retrieve → evidence_check，不够就 query_rewrite 再检索，最后引用作答或拒答。三条路径都有单元测试，每一步都写进 Trace，通过 SSE 推到前端。",
-     "死循环的来历：如果模型一直不输出引用标记，审核会一直打回重写。测试里用的假模型输出自带一个像引用的前缀，每次都刚好通过，所以测试没发现。我给重写单独计数、设上限，并加了一个「永远不引用」的回归测试。",
-     "知识点、评分标准、题库和里程碑都放在 CoursePack 里，加一门课就是加一个目录。学生的掌握度分三种来源记录：问答里碰到过、练习得分、讲师手动修正。",
-     "其他：已做过的题不再出、项目向导和个性化清单、简单的 token 鉴权、Docker 部署和 GitHub Actions。中途 sqlmodel 升级导致 70 个测试挂掉，锁到 0.0.25 以下后恢复。"
+     "问答状态图：retrieve → evidence_check →（不足）query_rewrite → 重检索 → cite / refuse，三条路径都可单测，每个节点写入 Agent Trace 并经 SSE 推给前端。",
+     "修复无界循环：模型持续输出缺引用标记的回答会触发无限重生成，而测试替身自带的前缀恰好通过审核、掩盖了缺陷。为重生成路径加独立计数与上限，并补「始终无引用」回归用例。",
+     "引擎 / 课程包解耦：知识点、Rubric、题库、里程碑经 CoursePack 注入，加一门课＝放一个新目录；学习者状态区分问答接触、练习成绩、讲师修正三类可信度依据。",
+     "工程配套：exclude_ids 已见题排除与自动轮换、立项向导 + 个性化清单、轻量自签 token 鉴权、Docker 部署与 GitHub Actions CI；修复依赖未锁版本导致的 70 个测试失败（sqlmodel < 0.0.25）。"
     ],
     "stepsEn": [
      "Q&A state graph: retrieve → evidence_check → (insufficient) query_rewrite → re-retrieve → cite / refuse. All three paths are unit-tested; each node is written to the agent trace and streamed over SSE.",
@@ -394,9 +394,11 @@ window.SITE = {
      "Engine / course-pack split: topics, rubric, question bank and milestones are injected via CoursePack; a new course is a new folder. Learner state separates Q&A exposure, practice scores and instructor overrides.",
      "Engineering: exclude_ids for unseen-question rotation, project wizard + personalised checklist, self-signed token auth, Docker and GitHub Actions CI; pinned sqlmodel < 0.0.25 after 70 tests broke on the latest release."
     ],
-    "boundaryZh": "说明：截图和在线 Demo 用的是假的 LLM 和 Embedding，离线运行。真实环境接的是火山方舟，没有真实用户上线过。",
+    "boundaryZh": "事实边界：截图与 Demo 使用 Mock LLM / Mock Embedding 离线运行；真实环境对接火山方舟 Ark，未做线上用户规模验证。",
     "boundaryEn": "Scope: screenshots and demo run offline with a mock LLM and mock embeddings; the real setup targets Volcengine Ark and has not been validated with live users."
-   }
+   },
+   "sumZh": "基于 LangGraph StateGraph 构建「检索 → 证据检查 → 改写重检 → 引用 / 拒答」问答链路，配合 CoursePack 课程包与学习者掌握度模型，覆盖学生问答、训练批改与讲师洞察。修复测试替身掩盖的无界重生成缺陷，后端 161 项测试通过、QA 评估 4/4。",
+   "sumEn": "A LangGraph retrieve → evidence check → rewrite → cite / refuse pipeline with course packs and a learner-mastery model, covering student Q&A, graded practice and instructor insights. Fixed an unbounded regeneration bug hidden by a test double; 161 backend tests pass, QA eval 4/4."
   },
   {
    "id": "miniclaw",
@@ -406,11 +408,11 @@ window.SITE = {
    "domainEn": "ZERO-FRAMEWORK · AGENT HARNESS",
    "titleZh": "MiniClaw：零框架终端 Agent Harness",
    "titleEn": "MiniClaw: Zero-Framework Terminal Agent Harness",
-   "questionZh": "不用任何 Agent 框架和厂商 SDK，自己从头写一个终端 Agent：改代码先在副本里改，危险操作要人批准，进程崩了能接着跑，每一步都有记录。",
+   "questionZh": "不依赖任何 Agent 框架或厂商 SDK，怎样手写一个改动可隔离、权限可审批、中断可恢复、全程可审计的 Agent 运行时？",
    "questionEn": "Without any agent framework or vendor SDK, how do you hand-write a runtime whose edits are isolated, permissions approved, crashes recoverable and every step auditable?",
    "statusZh": "pytest 516 passed / 1 skipped · evals 10/10 · 运行时仅依赖 httpx",
    "statusEn": "pytest 516 passed / 1 skipped · evals 10/10 · httpx is the only runtime dependency",
-   "designZh": "权限看工具「会碰什么」（文件、网络、子进程、密钥），不看工具名字。改动先落在沙箱副本，执行 /apply 才写回；崩溃前没跑完、又不能重复执行的调用，恢复时要人工确认。",
+   "designZh": "权限依据工具声明的能力（文件 / 网络 / 子进程 / 密钥）判定，而非工具名称；改动先写入沙箱副本，经 /apply 审批后原子写回；中断时未完成的非幂等调用须人工批准方可重放。",
    "designEn": "Decide permissions from declared capabilities, not tool names; edits land in a sandbox copy and are written back atomically only on /apply; unfinished non-idempotent calls need human approval before replay.",
    "roleZh": "个人项目 · 运行时",
    "roleEn": "Personal · runtime",
@@ -418,16 +420,16 @@ window.SITE = {
    "outEn": "516 tests · 10/10 evals",
    "hl": [
     [
-     "按工具声明的能力判断允许、询问还是拒绝",
-     "Allow / ask / deny from declared capabilities"
+     "能力声明 → ALLOW / ASK / DENY，后台任务自动收紧",
+     "Capabilities → ALLOW / ASK / DENY; background runs tighten"
     ],
     [
-     "改动先进副本，/apply 之后才写回源码",
-     "Edits land in a sandbox copy until /apply"
+     "沙箱副本 + /apply 原子写回，源码零改动",
+     "Sandbox copy + atomic /apply; source untouched"
     ],
     [
-     "崩溃恢复时，不能重复执行的操作要人批准",
-     "Non-idempotent calls need approval on resume"
+     "Checkpoint 配对检测 + 幂等声明，非幂等重放需审批",
+     "Checkpoint pairing + idempotency; approval before replay"
     ]
    ],
    "stages": [
@@ -502,17 +504,17 @@ window.SITE = {
    ],
    "diagram": "miniclaw",
    "case": {
-    "oneZh": "一个类似 Claude Code 的终端 Agent。主循环、工具调用、上下文预算、记忆、规划、权限、沙箱、技能、子 Agent、定时任务、MCP 客户端、Trace 和评测，都是仓库里自己写的代码。",
+    "oneZh": "形态类似 Claude Code 的终端通用 Agent：Agent Loop、Tool Runtime、Context 预算、Memory、Planning、Permission、Sandbox、Skills、Subagent、Scheduler、MCP 客户端、Tracing 与 Evals 全部由仓库代码实现。",
     "oneEn": "A Claude-Code-style terminal agent where the loop, tool runtime, context budget, memory, planning, permissions, sandbox, skills, subagents, scheduler, MCP client, tracing and evals are all in-repo code.",
-    "bgZh": "常见框架封装太深，默认权限也给得太大。让 Agent 直接改真实代码、或者悄悄执行高危命令，在实际工作里是不能接受的，出了事也查不清楚。",
+    "bgZh": "重型框架封装过深、默认权限过大；直接改真实代码库或静默执行高危命令在交付场景里不可接受，也难以审计。",
     "bgEn": "Heavy frameworks hide state and grant broad permissions; silently editing a real codebase or running risky commands is unacceptable and hard to audit.",
-    "chZh": "三个问题：权限按什么判断；工具已经产生副作用、结果还没存下来时进程挂了怎么办；流式输出到一半失败，怎么重试才不会重复输出。",
+    "chZh": "1）按能力而非工具名定权限；2）工具产生副作用后、结果落盘前进程中断如何恢复；3）流式输出中途失败如何重试而不重复内容。",
     "chEn": "1) Permission by capability, not tool name; 2) recover when a process dies after a side effect but before the result is saved; 3) retry streaming failures without duplicating output.",
     "stepsZh": [
-     "AgentLoop 写成显式状态机，非法的状态跳转直接报错。用 httpx 直接读 SSE 流，自己解析和拼装工具调用，每次运行有预算上限。",
-     "每个工具声明自己会碰文件、网络、子进程还是密钥，以及风险等级，统一的策略给出允许、询问或拒绝。改动只写进工作区副本，/apply 审批后用临时文件原子替换。子 Agent 只能用父 Agent 工具的交集，委派层数有限制，后台任务遇到「询问」一律拒绝。",
-     "Checkpoint 会校验摘要，并检查工具调用和结果是否成对。没配上对的调用，看它是否声明了幂等：能重放的直接重放，不能的要人批准。",
-     "流式请求在第一个事件之前被限流或超时，按指数退避加随机抖动重试，并遵守 Retry-After；一旦开始输出就不再重来。事件日志改成按事件 ID 和序号增量索引。"
+     "显式状态机：AgentLoop 非法状态转移直接报错；httpx 直连 SSE 流，手写解码与工具调用组装，单次执行有预算上限。",
+     "能力声明式权限：工具声明 filesystem / network / subprocess / secrets / risk_level，统一策略给出 ALLOW / ASK / DENY；改动只落在工作区副本，/apply 审批后临时文件原子替换写回；子 Agent 工具白名单取交集并限制委派深度；后台任务自动收紧为拒绝 ASK。",
+     "Checkpoint 完整性：校验摘要 + 工具调用 / 结果配对检测未完成调用，结合幂等性声明决定恢复策略，未完成的非幂等操作必须人工审批后才允许重放。",
+     "流式与日志性能：首个事件前的限流 / 超时按指数退避 + 抖动重试并遵循 Retry-After，开始输出后不再重启；事件日志改为事件 ID 与运行序号增量索引，保留重复与序号连续性校验。"
     ],
     "stepsEn": [
      "Explicit state machine: illegal transitions raise; SSE is decoded by hand over httpx, tool calls are assembled manually, each run has a budget.",
@@ -520,9 +522,11 @@ window.SITE = {
      "Checkpoint integrity: digests plus call/result pairing detect unfinished calls; idempotency declarations decide recovery, and unfinished non-idempotent calls need human approval before replay.",
      "Streaming & logs: rate-limit/timeouts before the first event retry with capped exponential backoff + jitter and honour Retry-After, never after output starts; the event log uses an incremental index on event id and run sequence while keeping duplicate and gap checks."
     ],
-    "boundaryZh": "说明：测试、评测和示例都用 FakeModel / ScriptedModel 离线运行，不需要 API Key。这个仓库和公开的 mini-openclaw-harness 是同一个来源。",
+    "boundaryZh": "事实边界：测试、评测与示例全部离线运行（FakeModel / ScriptedModel），不需要 API Key；仓库与公开的 mini-openclaw-harness 同源。",
     "boundaryEn": "Scope: tests, evals and examples run fully offline with FakeModel / ScriptedModel, no API key; the code shares its origin with the public mini-openclaw-harness project."
-   }
+   },
+   "sumZh": "不依赖 Agent 框架与厂商 SDK，实现 Claude Code 形态的终端 Agent 运行时：显式状态机、能力声明式权限（ALLOW / ASK / DENY）、沙箱副本 + /apply 原子写回、Checkpoint 配对校验与幂等恢复。516 项测试通过，核心评测 10/10。",
+   "sumEn": "A Claude-Code-style terminal agent runtime without frameworks or vendor SDKs: explicit state machine, capability-based permissions (allow / ask / deny), sandbox copy with atomic /apply, checkpoint pairing and idempotent recovery. 516 tests pass; core evals 10/10."
   },
   {
    "id": "mcp",
@@ -532,11 +536,11 @@ window.SITE = {
    "domainEn": "LANGGRAPH · MCP · REACT",
    "titleZh": "MCP 多服务架构 ReAct 智能体",
    "titleEn": "MCP Multi-Server ReAct Agent",
-   "questionZh": "一个 Agent 要接天气、文件、地图好几个工具。我希望加工具时不用改主流程，某个服务挂了也不影响其他的。",
+   "questionZh": "如何让一个 Agent 统一接入多个异构工具服务，新增工具不改主链路，某个服务挂掉也不拖垮整体？",
    "questionEn": "How can one agent plug into heterogeneous tool servers so that adding a tool never touches the main loop and one failing server never takes the agent down?",
    "statusZh": "19 个离线端到端测试 · 50 并发会话隔离验证 · CI",
    "statusEn": "19 offline end-to-end tests · isolation verified under 50 concurrent sessions · CI",
-   "designZh": "每个工具单独做成一个 MCP Server，在配置文件里登记，挂掉就跳过。多步工具调用改用非流式，换稳定性；会话用 session_id 隔开。",
+   "designZh": "每个工具独立为一个 MCP Server，经配置注册、故障时自动跳过；多步工具链改用非流式调用以保证稳定，同会话加锁串行、跨会话并发。",
    "designEn": "One MCP server per tool, registered by config and skipped when down; trade streaming for multi-step stability and use session_id as thread_id for isolation.",
    "roleZh": "个人项目 · 全栈",
    "roleEn": "Personal · full-stack",
@@ -544,16 +548,16 @@ window.SITE = {
    "outEn": "19 tests · 50 concurrent",
    "hl": [
     [
-     "一个工具一个 MCP Server，加工具不碰主流程",
-     "One MCP server per tool; the main loop never changes"
+     "每个工具一个 MCP Server，新增工具零改动主链路",
+     "One MCP server per tool; zero loop changes"
     ],
     [
-     "自己写了天气和文件两个服务，错误都转成能看懂的提示",
-     "Wrote weather and file servers with readable errors"
+     "自研天气 / 文件服务：超时与错误转换、路径沙箱",
+     "Custom weather & file servers with error mapping and sandbox"
     ],
     [
-     "同一会话排队执行，不同会话可以并发",
-     "Same session runs in order; sessions run in parallel"
+     "session_id 作 thread_id，同会话加锁、跨会话并发",
+     "session_id as thread_id; locked per session"
     ]
    ],
    "stages": [
@@ -632,17 +636,17 @@ window.SITE = {
    ],
    "diagram": "mcp",
    "case": {
-    "oneZh": "通义千问加 LangGraph 的 ReAct Agent，通过 MCP 接天气、文件写入和高德地图。后端 FastAPI，前端 Vue 3。",
+    "oneZh": "通义千问 + LangGraph ReAct Agent，通过 MCP 统一接入天气、文件写入、高德地图等工具，FastAPI 后端 + Vue 3 前端全栈交付。",
     "oneEn": "Qwen + LangGraph ReAct agent that reaches weather, file-writing and map tools through MCP, delivered full-stack with FastAPI and Vue 3.",
-    "bgZh": "很多多工具 Agent 把工具直接写死在主流程里，协议各不相同，维护很麻烦；外部服务一超时，整次请求就失败。",
+    "bgZh": "多工具 Agent 常把工具硬编码在主链路里，协议不一、难维护，一个外部服务超时就会让整次调用失败。",
     "bgEn": "Multi-tool agents often hard-code tools into the loop; protocols differ, maintenance hurts, and one slow service fails the whole request.",
-    "chZh": "通义千问在流式模式下做多步工具调用，会触发 LangGraph 内部的索引错误；多个用户同时用时，上下文会串。",
+    "chZh": "通义千问流式输出在多步工具调用时触发 LangGraph 内部索引错误；多用户上下文串扰。",
     "chEn": "Qwen streaming broke LangGraph's internal indexing during multi-step tool calls; user contexts leaked across sessions.",
     "stepsZh": [
-     "每个工具是一个独立的 MCP Server，在 servers_config.json 里登记。没配置或者起不来的服务直接跳过。",
-     "自己写了两个 MCP Server：一个异步查 OpenWeather，超时、404、5xx 都转成可读的错误；一个写文件，限制了路径和大小。",
-     "改成非流式调用后，多步工具链的索引错误没了。另外加了递归步数上限和请求超时。",
-     "浏览器生成的 session_id 直接当 checkpointer 的 thread_id。同一会话加锁按顺序跑，不同会话并发。接口错误按 422 / 502 / 503 / 504 区分。"
+     "MCP 多服务：每个工具是独立 MCP Server，在 servers_config.json 注册；未配置或挂掉的服务自动跳过。",
+     "自研两个 MCP Server：OpenWeather 异步查询（超时 / 404 / 5xx 转成可读错误）、带路径沙箱与大小限制的文件写入。",
+     "稳定性：改非流式调用修复多步工具链索引错误；递归步数上限防死循环；请求超时。",
+     "会话隔离：浏览器级 session_id 作为 checkpointer thread_id，同会话加锁串行、不同会话并发；接口错误分级 422 / 502 / 503 / 504。"
     ],
     "stepsEn": [
      "MCP multi-server: every tool is its own MCP server registered in servers_config.json; missing or failing servers are skipped.",
@@ -650,9 +654,11 @@ window.SITE = {
      "Stability: switched to non-streaming calls to fix the multi-step indexing error; recursion cap; request timeouts.",
      "Session isolation: a per-browser session_id is the checkpointer thread_id; one session runs serially under a lock, sessions run concurrently; errors map to 422 / 502 / 503 / 504."
     ],
-    "boundaryZh": "说明：截图里的回复文字来自脚本化的测试模型，工具调用是真实启动的 MCP 子进程。",
+    "boundaryZh": "事实边界：截图回复文本来自脚本化测试模型，工具调用为真实 MCP 子进程调用。",
     "boundaryEn": "Scope: the reply text in the screenshot comes from a scripted test model; the tool calls are real MCP subprocess calls."
-   }
+   },
+   "sumZh": "基于通义千问与 LangGraph ReAct，通过 MCP 统一接入天气、文件写入、高德地图三类工具服务；自研 2 个 MCP Server，非流式调用修复多步工具链索引错误，session_id 映射 thread_id 实现会话隔离。19 项端到端测试、50 并发会话验证。",
+   "sumEn": "Qwen + LangGraph ReAct with weather, file-write and Amap tools behind MCP; two custom MCP servers, non-streaming calls to fix a multi-step tool-chain index error, session_id as thread_id for isolation. 19 end-to-end tests; 50 concurrent sessions verified."
   },
   {
    "id": "rag",
@@ -662,11 +668,11 @@ window.SITE = {
    "domainEn": "RAG · MILVUS · CITATION",
    "titleZh": "Milvus RAG 知识库问答系统",
    "titleEn": "Milvus RAG Knowledge-Base Q&A",
-   "questionZh": "给公司内部文档做问答。文件格式很乱，云端 Embedding 时好时坏，我想让每个回答都能点回原文，检索不到靠谱内容时就别硬答。",
+   "questionZh": "企业私有文档格式杂、云端 Embedding 不稳定，怎样做到回答可溯源、服务可降级、低质量召回不进大模型？",
    "questionEn": "With messy private documents and an unreliable cloud embedding API, how do you keep answers traceable, the service degradable and weak recalls out of the LLM?",
    "statusZh": "18 个 pytest 用例跑在真实 Milvus Lite 与真实文件上 · CI",
    "statusEn": "18 pytest cases on real Milvus Lite and real files · CI",
-   "designZh": "文件格式看内容判断，不信扩展名。每段文字同时存云端和本地两份向量，云端连续出错就熔断 60 秒。相似度不够的片段不交给大模型。",
+   "designZh": "格式以文件内容而非扩展名识别；云端与本地双向量配合 60 秒熔断保证可用性；相似度低于阈值的片段不进入大模型。",
    "designEn": "Sniff format by content, not extension; dual cloud/local vectors with a 60 s breaker keep it available; chunks below the cosine threshold never reach the LLM.",
    "roleZh": "个人项目 · 全栈",
    "roleEn": "Personal · full-stack",
@@ -674,16 +680,16 @@ window.SITE = {
    "outEn": "18 tests · traceable",
    "hl": [
     [
-     "看文件内容识别格式，PDF 留页码，DOCX 留标题，CSV 按行",
-     "Formats detected from content, with page / heading / row kept"
+     "按内容嗅探格式：PDF 页码 / DOCX 标题 / CSV 行",
+     "Content sniffing keeps pages, headings and rows"
     ],
     [
-     "云端 Embedding 出错就切本地向量，60 秒后再试云端",
-     "Falls back to local vectors; retries cloud after 60 s"
+     "云端 + 本地双向量，60 s 熔断自动降级",
+     "Dual vectors with a 60 s circuit breaker"
     ],
     [
-     "相似度太低的片段直接拦下，引用能点回原文",
-     "Low-similarity chunks are blocked; citations link back"
+     "余弦阈值拦截低质量召回，引用一键回原文",
+     "Cosine gate on recall; citations jump to source"
     ]
    ],
    "stages": [
@@ -761,17 +767,17 @@ window.SITE = {
    ],
    "diagram": "rag",
    "case": {
-    "oneZh": "上传 PDF、DOCX、TXT 或 CSV，系统解析、按整句切分、向量化存进 Milvus。提问时检索并过滤低相似度片段，再让通义千问带引用回答，引用能点回原文的页码或行号。",
+    "oneZh": "上传 PDF / DOCX / TXT / CSV → 解析、整句切分、向量化入 Milvus → 检索、置信度拦截 → 通义千问带引用作答，引用可点回原文页码或行号。",
     "oneEn": "Upload PDF / DOCX / TXT / CSV → parse, sentence-aware chunking, embed into Milvus → retrieve with a confidence gate → Qwen answers with citations that jump back to page or row.",
-    "bgZh": "内部知识库问答常出三种问题：文件解析错、答案没有出处、外部服务一挂整个系统用不了。",
+    "bgZh": "私有知识库问答常见三类问题：解析错、答案无出处、外部服务一挂整个系统不可用。",
     "bgEn": "Private-KB Q&A usually fails three ways: bad parsing, answers without sources, and total outage when an external service fails.",
-    "chZh": "扩展名被改过的文件、GBK 编码的 CSV、中英文混排的切分，还有云端 Embedding 不稳定时检索不能全挂。",
+    "chZh": "伪造扩展名的文件、GBK 编码 CSV、中英混排切分；云端 Embedding 抖动时检索不能全失效。",
     "chEn": "Files with lying extensions, GBK-encoded CSVs, mixed Chinese/English chunking; retrieval must survive cloud embedding outages.",
     "stepsZh": [
-     "按文件内容判断格式：改名成 .txt 的 PDF 照样能解析，冒充 .pdf 的文本直接拒绝。PDF 保留页码，DOCX 保留标题层级和表格，CSV 每行转成「列名: 值」，GBK 编码自动识别。",
-     "切分时中英文句号都算句末，长度按一个汉字等于一个英文单词算，重叠部分也以整句为单位。",
-     "每段文字同时存一份云端 1024 维向量和一份本地 512 维向量。云端失败就用本地；失败后 60 秒内不再请求云端，之后自动恢复。",
-     "余弦相似度低于阈值的片段不交给大模型。如果全部低于阈值，就改成通用回答，并在界面上写明「知识库中未找到相关资料」。"
+     "按内容嗅探格式：改名成 .txt 的 PDF 照常解析，伪装成 .pdf 的文本直接拒绝；PDF 保留页码，DOCX 保留标题层级与表格，CSV 每行转「列名: 值」，自动识别 GBK。",
+     "中英文整句切分：同时识别中英文句末标点，按「1 汉字 = 1 英文词」计长，重叠也以整句为单位。",
+     "双向量降级 + 熔断：每个片段同时存云端 1024 维与本地 512 维向量，云端失败自动切本地；失败后 60 秒内不再请求云端，冷却后自动恢复。",
+     "置信度拦截：余弦相似度低于阈值的片段不进大模型；全部低于阈值时切换通用回答并在界面明确提示「知识库中未找到相关资料」。"
     ],
     "stepsEn": [
      "Content sniffing: a PDF renamed to .txt still parses, a text file posing as .pdf is rejected; PDFs keep page numbers, DOCX keeps headings and tables, CSV rows become 'column: value', GBK is detected.",
@@ -779,9 +785,11 @@ window.SITE = {
      "Dual vectors + circuit breaker: each chunk stores a 1024-d cloud and a 512-d local vector; retrieval falls back locally and skips the cloud for 60 s after a failure.",
      "Confidence gate: chunks under the cosine threshold never reach the LLM; if all fail, the UI says nothing relevant was found and answers generally."
     ],
-    "boundaryZh": "说明：测试里的 Embedding 用确定性哈希代替，LLM 是桩，其余都走真实流程。",
+    "boundaryZh": "事实边界：测试中 Embedding 为确定性哈希、LLM 为桩，其余均为生产路径。",
     "boundaryEn": "Scope: tests use a deterministic hashing embedder and a stub LLM; everything else is the production path."
-   }
+   },
+   "sumZh": "面向企业私有文档的 RAG 问答：按内容嗅探 PDF / DOCX / TXT / CSV 并保留页码与行号，中英文整句切分入 Milvus；云端 1024 维 + 本地 512 维双向量，60 秒熔断自动降级；余弦阈值拦截低质量召回，回答引用可回溯原文。18 项 pytest 通过。",
+   "sumEn": "RAG over private documents: content-sniffed PDF / DOCX / TXT / CSV with page and row kept, sentence chunking into Milvus; cloud 1024-d plus local 512-d vectors with a 60 s circuit breaker; cosine threshold blocks weak recalls; citations link to the source. 18 pytest cases."
   },
   {
    "id": "ab",
@@ -791,11 +799,11 @@ window.SITE = {
    "domainEn": "EXPERIMENTATION · INFERENCE",
    "titleZh": "手游 A/B 实验：关卡门槛与留存",
    "titleEn": "Mobile-Game A/B Test: Gate Position & Retention",
-   "questionZh": "手游 Cookie Cats 把第一个关卡门槛从第 30 关挪到第 40 关，要不要全量上线？",
+   "questionZh": "把第一个关卡门槛从第 30 关后移到第 40 关，该不该全量上线？",
    "questionEn": "Should the first gate move from level 30 to level 40?",
    "statusZh": "7 日留存显著下降 0.82pp（p = 0.002）· 建议不上线",
    "statusEn": "7-day retention down 0.82pp (p = 0.002) · do not ship",
-   "designZh": "先检查分流比例对不对，再看结果。留存这种比例指标用 z 检验加 Newcombe 区间，游戏局数这种长尾数据用 Mann-Whitney U；结果不显著时先算功效，再决定怎么说。",
+   "designZh": "先做 SRM 校验再解读结果；比例指标用 z 检验 + Newcombe CI，长尾指标用 Mann-Whitney U；结果不显著时先计算功效再下结论。",
    "designEn": "Check SRM before reading results; z-test with Newcombe CI for proportions, Mann-Whitney U for long tails; compute power before calling anything non-significant.",
    "roleZh": "个人项目 · 实验分析",
    "roleEn": "Personal · experimentation",
@@ -803,16 +811,16 @@ window.SITE = {
    "outEn": "no ship · p = 0.002",
    "hl": [
     [
-     "先查分流：49.6% / 50.4%，p = 0.009，没有到告警线",
-     "Checked the split first: 49.6 / 50.4%, p = 0.009"
+     "先 SRM 后结论：49.6% / 50.4%，p = 0.009",
+     "SRM first: 49.6 / 50.4, p = 0.009"
     ],
     [
-     "z 检验和 5000 次 Bootstrap 结果一致",
-     "z-test and 5,000 bootstrap draws agree"
+     "z 检验 + Newcombe CI + 5000 次 Bootstrap 交叉验证",
+     "z-test + Newcombe CI + 5,000 bootstraps"
     ],
     [
-     "1 日留存的功效只有 43%，不显著不能说明没影响",
-     "Day-1 power was only 43%"
+     "1 日留存功效仅 43%：不显著 ≠ 没影响",
+     "D1 power only 43%: non-significant ≠ no effect"
     ]
    ],
    "stages": [
@@ -900,17 +908,17 @@ window.SITE = {
    ],
    "diagram": "ab",
    "case": {
-    "oneZh": "主指标是 7 日留存，次要指标 1 日留存，护栏指标是 14 天内的游戏局数。按分流检查、显著性检验、Bootstrap、功效和最小可检测效应、Hash 分流的顺序走了一遍。",
+    "oneZh": "主指标 7 日留存、次要指标 1 日留存、护栏指标 14 天游戏局数，走完 SRM → 检验 → Bootstrap → 功效 / MDE → Hash 分流的完整实验流程。",
     "oneEn": "Primary D7 retention, secondary D1, guardrail 14-day rounds; the full SRM → tests → bootstrap → power/MDE → hash bucketing workflow.",
-    "bgZh": "产品的直觉是门槛往后挪能减少早期流失，需要数据给出一个能拍板的结论。",
+    "bgZh": "产品直觉认为门槛后移能减少早期流失，需要用数据给出能拍板的结论。",
     "bgEn": "Product intuition said a later gate would reduce early churn; the decision needed evidence.",
-    "chZh": "游戏局数长尾很严重，最大值 49,854，99 分位才 493；1 日留存不显著，但样本量其实不够。",
+    "chZh": "游戏局数严重长尾（最大 49,854 局远超 99 分位 493）；1 日留存不显著但功效不足。",
     "chEn": "Game rounds are extremely long-tailed (max 49,854 vs p99 493); D1 is non-significant but under-powered.",
     "stepsZh": [
-     "去掉 1 个异常用户。卡方检验看分流，49.6% 对 50.4%，p = 0.009，没到 p < 0.001 的告警线。",
-     "留存用双比例 z 检验加 Newcombe 置信区间，再用 5,000 次 Bootstrap 核对。7 日留存从 19.02% 降到 18.20%，95% 区间是 [−1.33, −0.31] 个百分点。",
-     "游戏局数同时用 Mann-Whitney U 和 Welch t / Bootstrap 均值差，并说明这两种检验回答的不是同一个问题。",
-     "1 日留存的功效只有 43%，所以「不显著」不能写成「没影响」。最后用 MD5 加盐演示了 Hash 分流的一致性和正交性。结论是不上线。"
+     "数据校验与 SRM：剔除 1 个异常用户；卡方检验分流 49.6% / 50.4%（p = 0.009，未触发 p < 0.001 告警）。",
+     "留存：双比例 z 检验 + Newcombe 置信区间，5,000 次 Bootstrap 交叉验证；7 日留存 19.02% → 18.20%，95% CI [−1.33, −0.31] pp。",
+     "长尾指标：Mann-Whitney U 与 Welch t / Bootstrap 均值差并用，并说明两类检验回答的问题不同。",
+     "功效与 MDE：1 日留存功效仅 43%，「不显著」不等于「无影响」；MD5 + salt Hash 分流演示一致性与正交性。"
     ],
     "stepsEn": [
      "Validation & SRM: one outlier removed; chi-square on the 49.6 / 50.4 split (p = 0.009, under the p < 0.001 alarm).",
@@ -918,9 +926,11 @@ window.SITE = {
      "Long tail: Mann-Whitney U alongside Welch t and bootstrap mean difference, explaining that they answer different questions.",
      "Power & MDE: D1 power is only 43%, so non-significant is not no-effect; MD5 + salt bucketing demonstrates consistency and orthogonality."
     ],
-    "boundaryZh": "说明：用公开数据集复现，结论只针对这次实验的样本。",
+    "boundaryZh": "事实边界：公开数据集复现，结论针对该实验样本。",
     "boundaryEn": "Scope: public dataset; conclusions apply to this experiment."
-   }
+   },
+   "sumZh": "对 Cookie Cats 9 万名玩家的关卡门槛实验（第 30 关 → 第 40 关）完成 SRM 校验、双比例 z 检验 + Newcombe CI、5,000 次 Bootstrap、Mann-Whitney U 与功效 / MDE 分析。7 日留存下降 0.82pp（p = 0.002），结论为不上线。",
+   "sumEn": "Gate-move experiment (level 30 → 40) on 90k Cookie Cats players: SRM check, two-proportion z-test with Newcombe CI, 5,000 bootstrap draws, Mann-Whitney U and power / MDE. Day-7 retention fell 0.82 pp (p = 0.002); recommendation: do not ship."
   },
   {
    "id": "insurance",
@@ -930,11 +940,11 @@ window.SITE = {
    "domainEn": "IMBALANCED ML · RISK SCORING",
    "titleZh": "车险理赔概率预测",
    "titleEn": "Auto-Insurance Claim Prediction",
-   "questionZh": "车险数据里理赔和不理赔的比例是 1:26，特征全是匿名的。我想要一个评估结果可信、能直接拿来分风险等级的理赔概率。",
+   "questionZh": "正负样本 1:26 的匿名特征数据上，怎样得到一个评估可信、能直接用于风险分层的理赔概率？",
    "questionEn": "On anonymised features with a 1:26 class ratio, how do you get a claim probability whose evaluation can be trusted and that is usable for risk tiers?",
    "statusZh": "留出集 AUC 0.627 · Top-10% 理赔率 2.0×",
    "statusEn": "Hold-out AUC 0.627 · top-10% claim rate 2.0×",
-   "designZh": "一开始就留出 20% 的数据不碰。编码、采样都只在训练折里做。评估看 AUC、AUPRC 和 Gini，不看准确率。",
+   "designZh": "先冻结 20% 留出集，所有编码与采样仅在训练折内进行；以 AUC / AUPRC / Gini 评估，不使用准确率。",
    "designEn": "Freeze a 20% hold-out first and keep every encoding and resampling step inside training folds; judge with AUC / AUPRC / Gini, never accuracy.",
    "roleZh": "个人项目 · 建模",
    "roleEn": "Personal · modelling",
@@ -942,15 +952,15 @@ window.SITE = {
    "outEn": "AUC 0.627 · 2.0×",
    "hl": [
     [
-     "发现先 SMOTE 再交叉验证造成的泄露，AUC 从 0.855 改回 0.627",
-     "Found a SMOTE-before-CV leak: 0.855 → 0.627"
+     "识别「先 SMOTE 再交叉验证」泄露：0.855 → 0.627",
+     "Caught a SMOTE-before-CV leak: 0.855 → 0.627"
     ],
     [
-     "缺失值单独当一类，另加缺失标记",
-     "Kept missingness as its own category plus a flag"
+     "缺失即信号：保留为独立类别 + 缺失标记",
+     "Missingness as signal: own category + flag"
     ],
     [
-     "折内目标编码，特征从 60 个筛到 16 个",
+     "折内目标编码 + 两轮筛选，60 → 16 特征",
      "In-fold target encoding; 60 → 16 features"
     ]
    ],
@@ -1033,17 +1043,17 @@ window.SITE = {
    ],
    "diagram": "ins",
    "case": {
-    "oneZh": "Porto Seguro 数据，训练集 59.5 万条，要预测 89.3 万条，理赔率只有 3.64%。最后输出校准过的理赔概率和风险分层。",
+    "oneZh": "Porto Seguro 数据：训练 59.5 万、待预测 89.3 万，理赔仅 3.64%；输出校准后的理赔概率与风险分层。",
     "oneEn": "Porto Seguro data: 595k training rows, 893k to score, 3.64% positives; outputs calibrated claim probabilities and risk tiers.",
-    "bgZh": "一个准确率 96.34% 的逻辑回归，效果和「全部猜不理赔」一样，所以准确率在这里没有意义。",
+    "bgZh": "准确率 96.34% 的逻辑回归与「全部预测不理赔」一模一样——准确率在这里毫无意义。",
     "bgEn": "A 96.34%-accurate logistic regression is identical to predicting 'no claim' for everyone — accuracy is meaningless here.",
-    "chZh": "最初的方案先做 SMOTE 再交叉验证，合成样本混进了验证折，AUC 被抬到 0.855。",
+    "chZh": "原方案先 SMOTE 再交叉验证，合成样本泄露进验证折，AUC 虚高到 0.855。",
     "chEn": "The original notebook ran SMOTE before cross-validation, leaking synthetic samples into validation folds and inflating AUC to 0.855.",
     "stepsZh": [
-     "先按列名规则把特征分成二元、名义、有序、连续四类，记下每列的缺失率和要不要保留，后面的清洗和编码都按这张表来。",
-     "缺失率超过 67% 的列删掉。有些离散变量缺失的人理赔率更高，就把缺失单独当一类；连续变量用中位数填，再加一个缺失标记。",
-     "20% 留出集全程不碰。104 个取值的高基数变量在折内做平滑目标编码；二阶交互先按方差、再按 XGBoost 增益筛到 16 个；ps_calc_* 这类特征单独的 AUC 不超过 0.503，直接删掉。",
-     "10 折模型取平均，校准后预测均值 3.65%，和实际一致。留出集 AUC 0.627，AUPRC 是随机水平的 1.7 倍，风险最高的 10% 保单理赔率是平均的 2.0 倍。"
+     "元数据体系：按列名规则把特征归为 binary / nominal / ordinal / interval，记录缺失率与保留决策，驱动后续清洗与编码。",
+     "缺失即信号：缺失率 > 67% 的列删除；部分离散变量缺失时理赔率更高，保留为独立类别；连续变量中位数填补 + 缺失标记。",
+     "防泄露流程：20% 留出集完全不碰；104 类高基数变量折内平滑目标编码；二阶交互经方差阈值 + XGBoost 增益筛到 16 个；ps_calc_* 单特征 AUC ≤ 0.503 直接剔除。",
+     "结果：10 折模型平均，概率校准后预测均值 3.65% 与实际一致；AUC 0.627、AUPRC 为随机水平 1.7×，风险最高 10% 保单理赔率为平均 2.0 倍。"
     ],
     "stepsEn": [
      "Metadata table: features typed as binary / nominal / ordinal / interval with missing rates and keep decisions driving cleaning and encoding.",
@@ -1051,9 +1061,11 @@ window.SITE = {
      "Leak-free protocol: untouched 20% hold-out; in-fold smoothed target encoding for a 104-level feature; interactions filtered to 16 by variance and XGBoost gain; ps_calc_* dropped (single-feature AUC ≤ 0.503).",
      "Result: averaged 10-fold models, calibrated mean 3.65% matches reality; AUC 0.627, AUPRC 1.7× random, riskiest decile claims at 2.0× average."
     ],
-    "boundaryZh": "说明：0.627 是没有泄露的真实结果，0.855 只是拿来对比的错误示范。",
+    "boundaryZh": "事实边界：AUC 0.627 是无泄露评估的真实值；0.855 仅作为泄露反例展示。",
     "boundaryEn": "Scope: 0.627 is the leak-free figure; 0.855 is shown only as the leaky counter-example."
-   }
+   },
+   "sumZh": "Porto Seguro 车险数据（59.5 万训练样本，正负比 1:26）：冻结 20% 留出集，折内目标编码与两轮特征筛选（60 → 16），10 折 XGBoost 平均并概率校准。识别并修正「先 SMOTE 后交叉验证」泄露，AUC 由 0.855 修正为 0.627，风险最高 10% 保单理赔率为均值 2.0 倍。",
+   "sumEn": "Porto Seguro claims (595k rows, 1:26): frozen 20% hold-out, in-fold target encoding, 60 → 16 features, averaged 10-fold XGBoost with calibration. Found and fixed a SMOTE-before-CV leak (AUC 0.855 → 0.627); the riskiest decile claims at 2.0× average."
   },
   {
    "id": "yelp",
@@ -1063,11 +1075,11 @@ window.SITE = {
    "domainEn": "EDA · NLP · SPATIAL",
    "titleZh": "Yelp 平台多维数据分析",
    "titleEn": "Yelp Platform Analytics",
-   "questionZh": "526 万条 Yelp 评论，我想回答几个点评平台关心的问题：星级准不准，内容主要是谁写的，差评都在抱怨什么。",
+   "questionZh": "526 万条评论里，点评平台最该关心什么：评分可信吗、内容靠谁贡献、差评在说什么？",
    "questionEn": "Across 5.26M reviews, what should a review platform care about: are ratings trustworthy, who produces content, what do bad reviews say?",
    "statusZh": "免费 Colab 约 6 分钟跑完全量 · 修复精英用户分组颠倒 bug",
    "statusEn": "Full run in ~6 min on free Colab · fixed an inverted elite-user grouping bug",
-   "designZh": "计数和趋势用全量数据算，文本分析用固定随机种子抽样。每个发现最后都落到平台或商户能做的事上。",
+   "designZh": "统计量基于全量数据精确计算，文本分析使用固定种子抽样；每项发现对应平台或商户可执行的动作。",
    "designEn": "Exact statistics on the full data, fixed-seed samples for text; every finding is translated into an action for the platform or merchant.",
    "roleZh": "个人项目 · 分析",
    "roleEn": "Personal · analytics",
@@ -1075,16 +1087,16 @@ window.SITE = {
    "outEn": "5 business angles",
    "hl": [
     [
-     "3.5 GB 数据分块读，免费 Colab 6 分钟左右跑完",
-     "3.5 GB read in chunks; about 6 minutes on free Colab"
+     "3.5 GB 分块读取，免费 Colab 约 6 分钟跑完",
+     "3.5 GB chunked; ~6 min on free Colab"
     ],
     [
-     "elite 字段里的 \"None\" 是字符串，差点把用户分组弄反",
-     "The \"None\" string in elite nearly flipped the user groups"
+     "发现 elite 字段 \"None\" 导致分组颠倒",
+     "Found the \"None\" string inverting user groups"
     ],
     [
-     "用 log-odds、VADER 和二元词组网络看差评",
-     "log-odds, VADER and bigram networks on bad reviews"
+     "log-odds + VADER + 二元词组网络读懂差评",
+     "log-odds, VADER and bigram networks on complaints"
     ]
    ],
    "stages": [
@@ -1172,17 +1184,17 @@ window.SITE = {
    ],
    "diagram": "yelp",
    "case": {
-    "oneZh": "从商户分布、评论内容、用户行为、到店时间和单店口碑五个方面做探索分析，另外对一家韩式烤肉店做了文本挖掘和情感分析。",
+    "oneZh": "从商户供给、评论内容、用户行为、到店时间、单店口碑 5 个视角做 EDA，并对一家韩式烤肉店做文本挖掘与情感分析。",
     "oneEn": "EDA from five angles — supply, content, users, visit time and single-store reputation — plus text mining on one Korean BBQ restaurant.",
-    "bgZh": "点评平台想知道星级有没有虚高、内容靠哪些人撑着、商户该改什么。",
+    "bgZh": "点评平台需要知道星级是否失真、内容依赖谁、商户该改进什么。",
     "bgEn": "A review platform needs to know whether stars are inflated, who it depends on and what merchants should fix.",
-    "chZh": "3.5 GB 的评论表在免费 Colab 上内存不够；elite 字段里的「None」是字符串，不是空值。",
+    "chZh": "3.5 GB 评论表在免费 Colab 上内存不够；elite 字段的「None」是字符串不是空值。",
     "chEn": "A 3.5 GB review table on free Colab; 'None' in the elite field is a string, not null.",
     "stepsZh": [
-     "分块读取。计数和趋势用全量精确算，文本分析用 10% 固定种子抽样。",
-     "如果用 isnull() 判断 elite，精英用户和普通用户会整组对调。改成按字符串判断，再核对了一遍。",
-     "用 log-odds 比较好评和差评的用词，VADER、AFINN、TextBlob 三种方法打情感分，再画二元词组网络看「服务」「肉」「排队」。",
-     "结果：43% 的评论是 5 星，所以 4 星其实只算中等；前 10% 的用户写了 68% 的评论；差评更长，也更容易被点「有用」；那家烤肉店的差评集中在账单、小费、优惠券和排队。"
+     "分块读取：计数、趋势用全量精确计算，文本分析用 10% 固定种子抽样。",
+     "数据排雷：用 isnull() 判断会把精英与普通用户整组颠倒，改为字符串判断并验证。",
+     "文本：log-odds 对比好差评用词，VADER / AFINN / TextBlob 打分，二元词组网络看「服务」「肉」「等位」。",
+     "结论：43% 评论 5 星、4 星只是中等水平；前 10% 用户贡献 68% 评论；差评更长、更「有用」；单店差评集中在账单、小费、优惠券与排队。"
     ],
     "stepsEn": [
      "Chunked reads: exact counts and trends on the full data, text on a fixed-seed 10% sample.",
@@ -1190,9 +1202,11 @@ window.SITE = {
      "Text: log-odds vocabulary, VADER / AFINN / TextBlob scoring, bigram networks around service, meat and waiting.",
      "Findings: 43% of reviews are 5★ so 4★ is merely average; top-10% users write 68% of reviews; negative reviews are longer and more useful; one store's complaints are about bills, tips, coupons and queues."
     ],
-    "boundaryZh": "说明：用 Yelp 公开数据集复现。",
+    "boundaryZh": "事实边界：Yelp 公开数据集复现。",
     "boundaryEn": "Scope: public Yelp dataset."
-   }
+   },
+   "sumZh": "对 Yelp 526 万条评论（3.5 GB）分块读取，从商户供给、评论内容、用户行为、到店时间、单店口碑五个维度分析；修复 elite 字段 \"None\" 字符串导致的用户分组颠倒，结合 log-odds、VADER 与二元词组网络解析差评成因。免费 Colab 约 6 分钟完成全量计算。",
+   "sumEn": "5.26M Yelp reviews (3.5 GB) read in chunks and analysed across supply, content, users, visit time and single-store reputation; fixed an elite-field \"None\" string that inverted user groups; log-odds, VADER and bigram networks on complaints. Full run in about 6 minutes on free Colab."
   }
  ],
  "internship": {
@@ -1205,13 +1219,13 @@ window.SITE = {
     "tag": "STOCK · VALUE SEGMENTATION",
     "titleZh": "存量用户价值洞察与精准经营",
     "titleEn": "Existing-User Value Insight & Precision Marketing",
-    "oneZh": "千万级融合套餐用户，数据分散在资费、宽带活跃、业务办理好几张表里。我用 SQL 把这些表关联起来，做了一个用户价值分层，找出值得重点营销的人。",
+    "oneZh": "基于千万级存量融合套餐用户的套餐资费、宽带活跃度、业务办理等多维行为数据，用 SQL 完成跨表关联与特征提取，构建用户价值分层模型，识别高价值潜力用户并优化营销策略。",
     "oneEn": "On ten-million-scale bundle subscribers' tariff, broadband activity and service history, built a SQL-based value segmentation model to find high-potential users and sharpen marketing.",
     "ptsZh": [
-     "价值信号散在不同的表里，只看套餐字段看不出用户真正值多少。我设计了一个多层筛选漏斗和加权特征，把这些零散行为折算成一个统一的价值分。",
-     "用 SQL 按实收金额、宽带是否活跃、入网时长、近半年有没有办过业务等条件一层层筛，把目标人群收窄到高潜力用户。",
-     "再用黑红名单、价格敏感度、投诉记录、拒接外呼、改过套餐等标签做一轮过滤，去掉高风险、不太会响应的用户，少做无效营销。",
-     "按语音和流量的使用占比算饱和度，给每个人打一个业务提升潜力分，最后交出能直接执行的名单和经营建议。"
+     "面对价值信号分散在套餐、宽带、业务办理等多张异构表、维度割裂的问题，设计多层级筛选漏斗与加权特征体系，把碎片化行为数据转成统一价值评分，解决单一套餐字段无法反映真实价值的问题。",
+     "设计多条件筛选逻辑并用 SQL 自动化圈人：实收金额阈值、首部宽带活跃状态、入网时长、近半年业务办理记录等，构建用户筛选漏斗，把目标群体逐层收窄到高潜力用户。",
+     "构建风险过滤规则引擎：整合黑红名单、价格敏感度、投诉记录、外呼反感、套餐变更等标签，多维交叉验证剔除高风险与低响应用户，降低无效营销触达。",
+     "基于语音与流量使用占比计算饱和度指标，构建业务提升潜力评分模型，输出可执行的用户名单与经营建议，支撑精准营销落地与存量价值保有。"
     ],
     "ptsEn": [
      "Value signals were split across tariff, broadband and service tables; designed a multi-level funnel and weighted feature system that turned fragmented behaviour into one value score.",
@@ -1224,13 +1238,13 @@ window.SITE = {
     "tag": "CHURN · ATTRIBUTION",
     "titleZh": "离网用户流失原因分析",
     "titleEn": "Churned-User Root-Cause Analysis",
-    "oneZh": "把历史派单、协议状态、语音 / 流量 / 宽带使用量这些数据合在一起，搭了一个每月跑一次的离网用户分析，看用户是被异网抢走了、根本不用了，还是对资费不满。",
+    "oneZh": "整合历史活动派单、协议状态、语音 / 流量 / 宽带使用等多源异构数据，搭建月度离网用户分析流程，从异网竞争、无使用行为、资费争议等维度还原真实流失原因。",
     "oneEn": "Combined campaign dispatches, contract status and voice / data / broadband usage into a monthly churn analysis that recovers real causes such as competitor switching, inactivity and billing disputes.",
     "ptsZh": [
-     "离网原因很杂，看单个指标判断不准。我用 pandas 把签转结果、营销记录、协议状态和使用量关联起来，写成一套规则来判定原因，结果能解释，也少了误判。",
-     "把最终签转结果和历史派单按时间对齐，看用户离网前接到过哪些营销、有没有回应，找出因为营销没用或体验差而走的人。",
-     "算了协议剩余期限、语音 / 流量 / 宽带的月环比，用来发现「协议到期没续」「用量突然掉下来」这类预警信号。",
-     "牵头定了流失原因的分类标签（异网竞争、资费争议、不再使用等），每月出一份统计报告，给挽留团队调整策略用。"
+     "离网原因复杂、单一指标难以判断真实意图：用 Python 设计多维交叉验证分析框架，pandas 关联签转结果、营销记录、协议状态与多业务使用量，构建规则化判定逻辑，解决维度割裂导致的误判，提升准确性与可解释性。",
+     "梳理最终签转结果与历史派单记录，按时间维度对齐离网前的营销触点分布与响应情况，识别营销无效或体验不佳导致流失的用户群体。",
+     "计算协议剩余期限、语音 / 流量 / 宽带月环比等衍生指标，识别「协议到期未续约」「使用量骤降」等预警特征，定位离网核心驱动因素。",
+     "主导设计流失原因分类标签体系（异网竞争、资费争议、无使用等），输出月度统计分析报告，帮助业务团队理解流失机制、优化挽留策略。"
     ],
     "ptsEn": [
      "Built a Python cross-validation framework joining sign-off results, campaign records, contract status and usage with rule-based attribution, reducing misclassification and improving explainability.",
@@ -1243,13 +1257,13 @@ window.SITE = {
     "tag": "LLM · RAG · EVAL",
     "titleZh": "AI 智能陪练平台建设",
     "titleEn": "AI Sales-Coaching Platform",
-    "oneZh": "参与做了一个基于电信 TeleAgent 大模型的营销陪练平台。用 Prompt 和知识库把业务知识喂给模型，配合 RAG 让模型扮演客户，营销人员跟它练话术。",
+    "oneZh": "基于电信 TeleAgent 大模型参与建设 AI 智能陪练平台，通过 Prompt 工程与知识库构建注入业务知识，结合 RAG 支撑模拟客户对练，推动营销培训从人工授课向 AI 辅助训练转型。",
     "oneEn": "Helped build an AI coaching platform on China Telecom's TeleAgent LLM, injecting business knowledge through prompts and a knowledge base with RAG for simulated customer role-play.",
     "ptsZh": [
-     "业务知识很复杂，直接给大模型它理解不了。我设计了结构化的知识切片和向量索引，搭了「知识大纲 → 问答对」的标注流程，又调了 Prompt 模板，让多轮对话答得更准、更前后一致。",
-     "整理业务知识大纲，做成覆盖工具使用和成交技巧的语料库，切分后做了向量化。",
-     "按客户经营的真实场景写多轮一问一答的训练数据，用 Prompt 编排模拟营销对话里的不同分支。",
-     "参与设计按对练表现评估岗位能力的办法，定了量化打分的维度，结合模型输出生成能力诊断报告。"
+     "复杂业务知识难以直接转为大模型可理解的语料：设计结构化知识切片与向量化索引方案，构建「知识大纲 → 问答对」标注流水线，并优化 Prompt 模板，提升多轮对话中的理解准确率与响应一致性。",
+     "整理业务基础知识大纲，构建覆盖工具应用能力与业务转化技巧的结构化语料库，完成知识条目切分与向量化。",
+     "设计客户经营场景下的多轮一问一答训练数据集，用 Prompt 编排模拟真实营销对话流程与话术分支。",
+     "参与构建基于对练表现的岗位能力评估机制，设计量化评分维度，结合模型输出生成能力诊断报告。"
     ],
     "ptsEn": [
      "Designed structured knowledge slicing and vector indexing plus an outline → Q&A annotation pipeline, and tuned prompt templates for multi-turn accuracy and consistency.",
@@ -1265,7 +1279,7 @@ window.SITE = {
    "tag": "RASTER · AHP · OVERLAY",
    "titleZh": "长江上游城市岸线生态敏感性评价：以重庆主城区为例",
    "titleEn": "Ecological Sensitivity of Upper-Yangtze Urban Shorelines (Chongqing)",
-   "shortZh": "7 个因子用 AHP 定权做栅格叠加，评价两江岸线的生态敏感性。后来用 Python 重写了一遍。",
+   "shortZh": "7 因子 AHP 栅格加权叠加，评价两江岸线生态敏感性；后以 Python 复现。",
    "shortEn": "Seven-factor AHP raster overlay of shoreline sensitivity; later rebuilt in Python.",
    "repo": "chongqing-shoreline-sensitivity",
    "bodyZh": "本科课程研究：7 因子 AHP 栅格叠加评价两江岸线生态敏感性。现已用 GeoPandas / Rasterio 重写为可复现流水线，并补做 300 次权重扰动与因子方向检验——方向修正后 83% 像元换了等级，权重扰动下平均稳定度 0.76。详见精选项目 08。",
@@ -1293,7 +1307,7 @@ window.SITE = {
    "tag": "POI · KDE · ELLIPSE",
    "titleZh": "广州市三星级及以上酒店空间分布分析",
    "titleEn": "Spatial Pattern of 3★+ Hotels in Guangzhou",
-   "shortZh": "用高德 POI、核密度和标准差椭圆，看星级酒店在哪里扎堆、往哪个方向扩。",
+   "shortZh": "基于高德 POI，以核密度与标准差椭圆分析星级酒店集聚与扩展方向。",
    "shortEn": "Amap POIs, KDE and a deviational ellipse on where star hotels cluster and spread.",
    "bodyZh": "爬取 2022 年高德 POI 并筛选星级酒店；标准差椭圆刻画方向与离散，分星级核密度对比热点并三维可视化。结论：多中心集聚并向外扩散，星级与空间聚合度正相关，整体南北向发展，2000 年后向南拓展。",
    "bodyEn": "2022 Amap POIs filtered to star hotels; standard-deviational ellipse for direction, KDE by star level and 3D density. Result: polycentric clustering spreading outward, higher stars cluster tighter, north–south growth with a southward shift after 2000.",
@@ -1319,7 +1333,7 @@ window.SITE = {
    "tag": "POINT PATTERN · AUTOCORRELATION",
    "titleZh": "安徽省 499 个乡村振兴示范村的空间格局",
    "titleEn": "Spatial Pattern of 499 Rural-Revitalisation Villages in Anhui",
-   "shortZh": "用最近邻指数、核密度和 Gi* 热点，看 499 个示范村是怎么分布的。",
+   "shortZh": "平均最近邻、核密度与 Gi* 热点分析 499 个示范村的空间分布。",
    "shortEn": "Nearest-neighbour, KDE and Gi* hot spots for 499 model villages.",
    "bodyZh": "逐一拾取 499 村坐标建库：平均最近邻 R = 0.83（集聚型），不平衡指数 S = 0.21；核密度识别阜阳、淮南、黄山 3 个高密度核心，Gi* 呈「大分散、小集聚」，标准差椭圆呈西北—东南走向。缓冲区叠加：84.4% 位于河流 5 km 内，48.5% 位于高速 5 km 内，80% 坡度在 0–20°。",
    "bodyEn": "Geocoded all 499 villages: nearest-neighbour R = 0.83 (clustered), imbalance S = 0.21; KDE finds three cores, Gi* shows large dispersion with small clusters, the ellipse runs NW–SE. Buffers: 84.4% within 5 km of rivers, 48.5% within 5 km of motorways, 80% on 0–20° slopes.",
@@ -1345,7 +1359,7 @@ window.SITE = {
    "tag": "URBAN DESIGN · NATIONAL 1ST PRIZE",
    "titleZh": "一水润半岛 · 创艺兴九龙：九龙半岛电厂片区更新规划设计",
    "titleEn": "Kowloon Peninsula Power-Plant District Regeneration (Chongqing)",
-   "shortZh": "全国大学生国土空间规划设计竞赛一等奖，同时拿了最佳设计奖。",
+   "shortZh": "第四届全国大学生国土空间规划设计竞赛一等奖、最佳设计奖。",
    "shortEn": "National spatial-planning design competition, 1st prize and Best Design.",
    "bodyZh": "第四届全国大学生国土空间规划设计竞赛（本科生组）一等奖、最佳设计奖。从发电流程视角组织韧性山城、TOD、慢行与工业遗产更新。",
    "bodyEn": "National 1st prize and Best Design, 4th National Spatial Planning Design Competition. Organised around the power-generation process: resilient hill city, TOD, slow mobility and industrial heritage.",
@@ -1443,14 +1457,14 @@ window.SITE = {
  ],
  "about": {
   "bioZh": [
-   "我本科学的是城乡规划，五年下来养成一个习惯：动手之前先问清楚是谁、在哪、为什么。转做数据以后，这个习惯变成先跟业务把问题和指标口径对齐，再挑方法，最后给能执行的建议。",
-   "我比较在意结论站不站得住。Yelp 项目里，一个字段的处理差点把精英用户和普通用户整组弄反；车险项目里，先过采样再交叉验证让 AUC 虚高到 0.855，改完是 0.627。做 Agent 时，我会给工具故障、并发、死循环和崩溃恢复都写离线测试。",
-   "现在想找数据分析或 AI 应用方向的实习，随时可以到岗，能实习 6 个月，城市不限。"
+   "我来自城乡规划，五年训练让我习惯先弄清「谁、在哪里、为什么」，再动手。转向数据之后，这个习惯变成了先定义业务问题与指标口径、再选方法、最后给出可执行建议。",
+   "我在意结论是否站得住：在 Yelp 数据里发现让精英 / 普通用户整组颠倒的字段 bug，在车险项目里识别「先过采样再交叉验证」的数据泄露，把 AUC 从 0.855 修正到 0.627；做 Agent 时为工具故障、并发、死循环和中断恢复写离线测试。",
+   "接下来希望在数据分析或 AI 应用岗位上，把这些方法用在真实业务里：立即到岗，可实习 6 个月，城市不限。"
   ],
   "bioEn": [
-   "I studied urban planning for five years, which left me with a habit: before doing anything, ask who, where and why. In data work that became: agree on the question and the metric definitions with the business, then pick a method, then give advice someone can act on.",
-   "I care whether a result holds up. In the Yelp project one field nearly swapped elite and regular users; in the insurance project, oversampling before cross-validation pushed AUC to 0.855 when the real figure was 0.627. For agents I write offline tests for tool failures, concurrency, loops and crash recovery.",
-   "I'm looking for a data analysis or AI application internship. I can start any time, stay six months, and work in any city."
+   "I come from urban planning, where five years taught me to pin down who, where and why before drawing anything. In data, that became: define the business question and metric first, then pick the method, then give an actionable recommendation.",
+   "I care whether a conclusion holds: I caught a field bug that inverted elite and regular Yelp users, and a SMOTE-before-CV leak that inflated an insurance AUC from 0.627 to 0.855. For agents I write offline tests for tool failures, concurrency, loops and crash recovery.",
+   "Next I want to apply this in a data analytics or AI application role: available now, for six months, any city."
   ],
   "skills": [
    [

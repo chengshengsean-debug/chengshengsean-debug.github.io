@@ -13,7 +13,7 @@ const UI = {
   cred: 'M.S. 2027 · University of Leeds 城市数据科学与分析 · QS 世界第 77', pcap: '城乡规划 ’25 → 利兹大学城市数据科学 ’27',
   capKicker: 'Core tech stack & capabilities · 核心技术栈与交付能力', capTags: '<b>立即到岗 · 6 个月</b> Agent 运行时 · RAG · 数据分析 · 空间分析',
   legG: '安徽建筑大学（本科 前 5%）2020.09 – 2025.06', legM: '利兹大学（硕士）2026.09 – 2027.09', tlHint: '带下划线的节点可悬停预览、点击跳转',
-  workTitle: '从指标定义到 Agent 交付。', workSub: '一段运营商 AI 数据分析实习，加上四个 AI 应用项目、三个数据分析 / 建模项目；每个都附代码仓库、架构流水线与完整技术复盘。',
+  workTitle: '从指标定义到 Agent 交付。', workSub: '涵盖中国电信 AI 数据分析实习、4 个 AI 应用项目与 3 个数据分析 / 建模项目的完整链路，均附代码仓库、架构流水线与技术复盘。',
  
   internTitle: '运营商数据与大模型应用落地。', internSub: '三个项目分别对应存量经营、流失挽留与 AI 培训，从多源业务数据出发，交付业务团队可直接使用的名单、报告与训练数据。',
   atlasTitle: '本科阶段的空间分析与规划设计。', atlasSub: '本科期间的空间分析课程研究与规划设计竞赛作品，点击缩略图查看。',
@@ -41,21 +41,6 @@ const UI = {
   bg: 'Context', ch: 'Challenge', steps: 'What I built', arch: 'Architecture / flow', shots: 'Screenshots', termTab: 'terminal · offline' }
 };
 UI.zh.meTag = '城乡规划 ’25 → 利兹 城市数据科学 ’27';
-Object.assign(UI.zh, { capKicker: 'STACK · 我常用的技术', capTags: '<b>随时到岗 · 6 个月</b> Agent · RAG · SQL / Python · GIS',
- tlHint: '带下划线的节点可以悬停预览，点一下会跳过去',
- workTitle: '做过的实习和项目', workSub: '第一条是中国电信的实习，后面七个是我自己做的：四个 AI 应用，三个数据分析。每个都能点开看完整过程，代码在 GitHub 上。',
- atlasTitle: '本科时做的一些东西', atlasSub: '城乡规划专业的课程研究和竞赛作品，点图可以看大图。',
- honTitle: '奖项和证书', honSub: '点证书可以看原件。', aboutTitle: '规划转数据，现在在利兹', skillsT: '技能', expT: '教育和实习经历',
- ctTitle: '有合适的实习，欢迎找我聊', ctSub: '数据分析 / AI 应用开发（Agent、RAG）实习，随时可以到岗，能实习 6 个月，城市不限。',
- design: '我的做法', caseOpen: '看完整过程 ↗', tabG: '截图', tabA: '流程和数字', bg: '为什么做', ch: '难在哪', steps: '怎么做的', arch: '流程', shots: '截图',
- mRole: '类型', mStack: '主要技术', mOut: '结果', ctaWork: '看项目 →', ctaResume: '一页简历' });
-Object.assign(UI.en, { capKicker: 'STACK · what I use', capTags: '<b>Start any time · 6 months</b> Agents · RAG · SQL / Python · GIS',
- workTitle: 'Internship and projects', workSub: 'First, my China Telecom internship. After that, seven things I built myself: four AI apps and three analytics projects. Each opens into the full write-up; code is on GitHub.',
- atlasTitle: 'Some undergraduate work', atlasSub: 'Coursework and competition entries from my planning degree. Click a picture to enlarge it.',
- honTitle: 'Awards and certificates', honSub: 'Click a certificate to see the original.', aboutTitle: 'From planning to data, now at Leeds',
- ctTitle: 'If you have an internship, let\'s talk', ctSub: 'Data analysis / AI application (agent, RAG) internships. I can start any time, stay six months, and work in any city.',
- design: 'MY CALL', caseOpen: 'Full write-up ↗', tabG: 'Screens', tabA: 'Flow & numbers', bg: 'Why', ch: 'What was hard', steps: 'How', arch: 'Flow', ctaWork: 'See projects →', ctaResume: 'One-page CV' });
-
 const T = k => UI[lang][k] ?? k;
 
 const DIAG = window.DIAG, TERM = window.TERM;
@@ -93,7 +78,7 @@ function workCard(w) {
   `<button class="stage${/\.png$/.test(g[0][0]) && !/_ui/.test(g[0][0]) ? ' ct' : ''}" data-open="${k}" data-k="0"><img loading="lazy" src="assets/${g[0][0]}" alt="${esc(g[0][1])}"><span class="ov"><span>${esc(g[0][1])}</span><em>${T('zoom')}</em></span></button>
    ${g.length > 1 ? `<div class="th">${g.map((s, j) => `<button data-t="${j}" aria-current="${j === 0}" aria-label="${esc(s[1])}"><img loading="lazy" src="assets/${s[0]}" alt=""><span>${j + 1}/${g.length}</span></button>`).join('')}</div>` : ''}`;
  return `<article class="wk rv" data-grp="${w.group}" data-k="${k}">
-  <div><div class="meta">${esc(L(w, 'domain'))} · ${w.num}</div><h3>${esc(L(w, 'title'))}</h3><p class="sum">${esc(L(w, 'question'))}</p>
+  <div><div class="meta">${esc(L(w, 'domain'))} · ${w.num}</div><h3>${esc(L(w, 'title'))}</h3><p class="sum">${esc(L(w, 'sum') || L(w, 'question'))}</p>
    <div class="ms"><div><span>${T('mRole')}</span><b>${esc(L(w, 'role'))}</b></div><div><span>${T('mStack')}</span><b>${esc(w.chips.slice(0, 3).join(' · '))}</b></div><div><span>${T('mOut')}</span><b>${esc(L(w, 'out'))}</b></div></div>
    <div class="dc"><span>${T('design')}</span><p>${esc(L(w, 'design'))}</p></div>
    <ul class="hls">${w.hl.map(h => `<li>${esc(en() ? h[1] : h[0])}</li>`).join('')}</ul>
@@ -108,13 +93,13 @@ const I = S.internship;
 function telCard() {
  const k = 'tel';
  return `<article class="wk rv tel" data-k="${k}">
-  <div><div class="meta">${en() ? 'AI DATA ANALYST INTERN · CHINA TELECOM' : 'AI 数据分析实习 · 中国电信'} · ${esc(L(I, 'date'))}</div><h3>${en() ? 'China Telecom: user segmentation, churn analysis and an AI coach' : '中国电信实习：用户分层、离网分析和 AI 陪练'}</h3>
-   <p class="sum">${en() ? 'Three months, three pieces of work: picking who to market to among ten million subscribers, finding out why people leave, and an LLM sparring partner for sales training.' : '三个月做了三件事：从千万级存量用户里挑出值得营销的人，查清楚用户为什么离网，再帮营销培训做了一个大模型陪练。'}</p>
-   <div class="ms"><div><span>${T('mRole')}</span><b>${en() ? 'Internship · analytics' : '实习 · 数据分析'}</b></div><div><span>${T('mStack')}</span><b>SQL · pandas · TeleAgent RAG</b></div><div><span>${T('mOut')}</span><b>${en() ? 'Lists · monthly reports · corpus' : '营销名单、月度报告、训练语料'}</b></div></div>
-   <div class="dc"><span>${T('design')}</span><p>${en() ? 'Turn scattered signals into one rule-based score or label the business can check line by line, before any model.' : '先用规则把好几张表的数据拼成评分和标签，业务那边能逐条看懂每个人为什么被选中，然后才考虑上模型。'}</p></div>
+  <div><div class="meta">${en() ? 'AI DATA ANALYST INTERN · CHINA TELECOM' : 'AI 数据分析实习 · 中国电信'} · ${esc(L(I, 'date'))}</div><h3>${en() ? 'Value segmentation, churn attribution and a TeleAgent coaching platform' : '存量价值分层、离网归因与 TeleAgent 智能陪练'}</h3>
+   <p class="sum">${en() ? 'Three deliveries on ten-million-scale subscriber data: who to market to, why users leave, and how to train sales staff with an LLM.' : '围绕千万级存量融合套餐用户，完成价值分层与精准营销名单、月度离网归因分析，并参与基于 TeleAgent 大模型的 AI 智能陪练平台建设（知识库切片、RAG 与多轮训练数据）。'}</p>
+   <div class="ms"><div><span>${T('mRole')}</span><b>${en() ? 'Internship · analytics' : '实习 · 业务数据分析'}</b></div><div><span>${T('mStack')}</span><b>SQL · pandas · TeleAgent RAG</b></div><div><span>${T('mOut')}</span><b>${en() ? 'Lists · monthly reports · corpus' : '用户名单 · 月度报告 · 训练语料'}</b></div></div>
+   <div class="dc"><span>${T('design')}</span><p>${en() ? 'Turn scattered signals into one rule-based score or label the business can check line by line, before any model.' : '先将分散于资费、宽带、业务办理等多张表的信号整合为可逐条核验的规则评分与标签体系，再在此基础上建模与输出名单。'}</p></div>
    <ul class="hls">${I.cases.map(c => `<li>${esc(L(c, 'title'))}</li>`).join('')}</ul>
    <div class="acts"><button class="ab" data-case="tel">${T('caseOpen')}</button></div></div>
-  <div><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${en() ? 'Three deliveries' : '三件事'}</button><button role="tab" aria-selected="false" data-tab="a">${T('tabA')}</button></div>
+  <div><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${en() ? 'Three deliveries' : '交付项目'}</button><button role="tab" aria-selected="false" data-tab="a">${T('tabA')}</button></div>
    <div class="pane" data-pane="g"><div class="tcs">${I.cases.map((c, i) => `<div class="tc"><span class="meta">0${i + 1} · ${c.tag}</span><b>${esc(L(c, 'title'))}</b><p>${esc(L(c, 'one'))}</p></div>`).join('')}</div></div>
    <div class="pane" data-pane="a" hidden>${pipe({ stages: [['多源数据接入', 'ingest'], ['SQL 跨表关联', 'join'], ['特征与指标', 'features'], ['规则引擎', 'rules'], ['分层 / 归因', 'score'], ['知识库 + RAG', 'RAG'], ['名单与报告', 'deliver']] })}<div class="chips">${['SQL', 'pandas', 'Funnel', 'Rule engine', 'Churn attribution', 'TeleAgent', 'RAG', 'Prompt'].map(c => `<span>${c}</span>`).join('')}</div></div></div>
  </article>`;
@@ -223,7 +208,7 @@ document.addEventListener('keydown', e => {
 });
 $('lbPrev').onclick = () => lbStep(-1); $('lbNext').onclick = () => lbStep(1);
 $('lang').onclick = () => { lang = en() ? 'zh' : 'en'; root.dataset.lang = lang; try { localStorage.setItem('sc-lang', lang); } catch (e) {} renderAll(); };
-$('theme').onclick = () => { const d = root.dataset.theme === 'light' ? 'dark' : 'light'; root.dataset.theme = d; try { localStorage.setItem('sc-theme', d); } catch (e) {} };
+$('theme').onclick = () => { const d = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = d; try { localStorage.setItem('sc-theme', d); } catch (e) {} };
 addEventListener('scroll', () => $('hdr').classList.toggle('sc', scrollY > 10), { passive: true });
 const links = [...document.querySelectorAll('.nav a')];
 const nio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
