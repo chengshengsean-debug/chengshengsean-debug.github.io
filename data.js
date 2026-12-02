@@ -20,7 +20,7 @@ window.SITE = {
     { v: "161", zh: "学习伙伴后端测试", en: "tutor backend tests" },
     { v: "90,189", zh: "A/B 实验玩家", en: "A/B test players" },
     { v: "5.26M", zh: "Yelp 评论分析", en: "Yelp reviews analysed" },
-    { v: "7", zh: "个开源仓库", en: "public repos" },
+    { v: "8", zh: "个开源仓库", en: "public repos" },
     { v: "5", zh: "个在线 Demo", en: "live demos" }
   ],
   method: [
@@ -329,6 +329,51 @@ window.SITE = {
         ],
         boundaryZh: "事实边界：Yelp 公开数据集复现。", boundaryEn: "Scope: public Yelp dataset."
       }
+    },
+    {
+      id: "gis", num: "08", group: "geo",
+      domainZh: "GEOPANDAS · RASTER · AHP · MONTE CARLO", domainEn: "GEOPANDAS · RASTER · AHP · MONTE CARLO",
+      titleZh: "重庆主城区长江 / 嘉陵江岸线生态敏感性：ArcGIS 研究的 Python 复现与稳健性检验", titleEn: "Chongqing Shoreline Ecological Sensitivity: ArcGIS Study Rebuilt in Python, Stress-Tested",
+      questionZh: "本科时手工在 ArcGIS 里做的 7 因子 AHP 叠加，换成代码重跑还站得住吗？结论对权重和因子方向有多敏感？",
+      questionEn: "Does my hand-built 7-factor AHP overlay from ArcGIS still hold when re-run as code — and how sensitive is it to the weights and factor directions?",
+      statusZh: "10,655 ha · 30 m 栅格 · 300 次权重扰动 · 6 个单元测试", statusEn: "10,655 ha · 30 m grid · 300 weight draws · 6 unit tests",
+      designZh: "不改论文的权重与分级，先忠实复现；再单独改一处（权重或方向）看结论动多少——把「哪个假设最要命」量化出来。", designEn: "Reproduce the paper first with its own weights and classes; then change one assumption at a time (weights or direction) and measure how far the map moves.",
+      roleZh: "个人项目 · 空间分析", roleEn: "Personal \u00b7 spatial analysis", outZh: "83% 像元随方向改变", outEn: "83% of pixels flip with direction",
+      hl: [["7 个因子统一到 CGCS2000 / 30 m 网格，EDT 距离、Renard 降雨侵蚀力全部代码化", "Seven factors on one CGCS2000 30 m grid; EDT distance and Renard erosivity in code"], ["Dirichlet 扰动 AHP 权重 300 次：平均像元稳定度 0.76", "300 Dirichlet weight draws: mean pixel stability 0.76"], ["发现两处论文摘要数字矛盾、两个近乎常数的因子", "Found contradictory abstract figures and two near-constant factors"]],
+      stages: [["研究区裁剪", "clip"], ["统一网格", "30 m grid"], ["7 因子", "factors"], ["重分类", "reclass 1–5"], ["加权叠加", "Σ C·W"], ["自然断点", "Jenks"], ["稳健性", "Monte Carlo"]],
+      chips: ["GeoPandas", "Rasterio", "SciPy EDT", "jenkspy", "Monte Carlo", "matplotlib", "pytest"],
+      metrics: [["10,655", "公顷研究区", "ha study area"], ["0.76", "平均像元稳定度", "mean pixel stability"], ["16.7%", "方向修正后同类像元", "pixel agreement after flip"], ["300", "次权重扰动", "weight draws"]],
+      repo: "chongqing-shoreline-sensitivity",
+      shots: [["cq_02_sensitivity_paper.png", "情景 A：按论文权重与方向的 Python 复现", "Scenario A: Python reproduction of the paper"], ["cq_01_factor_scores.png", "7 个单因子评分", "Seven factor scores"], ["cq_03_sensitivity_corrected.png", "情景 B：NDVI 与降雨侵蚀力方向修正", "Scenario B: NDVI and erosivity directions corrected"], ["cq_04_weight_stability.png", "±15% 权重扰动下的分级稳定度", "Class stability under ±15% weight noise"], ["cq_05_class_shares.png", "论文 / 复现 / 修正三者的五级占比", "Class shares: paper vs reproduction vs corrected"]],
+      diagram: "gis",
+      case: {
+        oneZh: "把本科课程论文《长江上游城市岸线资源生态敏感性评价——以重庆市主城区为例》从 ArcGIS 手工流程重写为一个可复现的 Python 流水线，并补上原研究没做的权重与方向检验。",
+        oneEn: "Rewrote my undergraduate ArcGIS study of shoreline ecological sensitivity in Chongqing as a reproducible Python pipeline, and added the weight and direction checks the original never ran.",
+        bgZh: "原研究用 AHP 给 7 个因子定权、栅格叠加后按自然断点分 5 级。过程全靠 ArcGIS 手点，无法复跑，也没人检查过权重和赋分方向是否合理。",
+        bgEn: "The original weighted seven factors by AHP, overlaid rasters and cut five natural-break classes — all by hand in ArcGIS, impossible to re-run, and never checked for weight or direction sensitivity.",
+        chZh: "1）DEM、土地覆盖、NDVI、降水、灾害缓冲区的坐标系和分辨率各不相同；2）原始研究区跨 105.8–110.1°E，DEM 只覆盖主城区；3）论文中英文摘要给出的五级占比互相矛盾。",
+        chEn: "1) DEM, land cover, NDVI, rainfall and hazard rings all differ in CRS and resolution; 2) the corridor polygons span 105.8–110.1°E but the DEM covers only the core city; 3) the paper's Chinese and English abstracts report different class shares.",
+        stepsZh: [
+          "研究区：两江廊道面 ∩ 主城九区（剔除边界数据里混入的宁波江北区），得到嘉陵江段 2,284 ha、长江段 8,372 ha；全部重投影到 EPSG:4544、30 m 网格。",
+          "因子：坡度 / 高程由 ASTER DEM 计算；CLCD 土地覆盖按论文表 1 映射；河流面 + 水体像元做欧氏距离变换；MODIS NDVI 双线性重采样；年降水按 Renard & Freimund (1994) 算 R 因子；灾害点多环缓冲栅格化。",
+          "叠加：论文 AHP 权重（等价于 1:2:3:3:15:7:4 / 35）加权求和，20k 像元抽样 Jenks 分 5 级，按江段统计面积。",
+          "检验：① 以论文权重为中心做 300 次 Dirichlet 扰动（约 ±15%），统计每个像元保持原等级的概率；② 把 NDVI 与降雨侵蚀力改为常规方向（植被越密、侵蚀力越强越敏感）重跑，对比逐像元一致率。"
+        ],
+        stepsEn: [
+          "Study area: corridor polygons ∩ the nine core districts (dropping a stray Ningbo Jiangbei polygon) → Jialing 2,284 ha, Yangtze 8,372 ha, all on EPSG:4544 at 30 m.",
+          "Factors: slope and elevation from ASTER DEM; CLCD land cover mapped to Table 1; Euclidean distance transform from river polygons + water pixels; MODIS NDVI resampled bilinearly; R factor from annual rainfall (Renard & Freimund 1994); hazard rings rasterised.",
+          "Overlay: the paper's AHP weights (1:2:3:3:15:7:4 / 35), Jenks on a 20k-pixel sample into five classes, areas by river segment.",
+          "Checks: (1) 300 Dirichlet draws around the weights (≈ ±15%), recording each pixel's chance of keeping its class; (2) re-run with NDVI and erosivity in the usual direction and compare pixel by pixel."
+        ],
+        boundaryZh: "事实边界：输入为课程期间收集的数据裁剪件（CLCD 替代了论文原用地分类），绝对面积与论文不完全一致；降雨侵蚀力的分级断点改用 Jenks。原论文为本科课程研究，未发表。",
+        boundaryEn: "Scope: inputs are clipped copies of the coursework data (CLCD replaces the paper's land-use classes), so absolute areas differ; erosivity breaks use Jenks. The original is undergraduate coursework, unpublished."
+      },
+      page: {
+        tableZh: ["五级占比（%）", "不敏感", "轻度", "中度", "高度", "极度"], tableEn: ["Class share (%)", "Not", "Low", "Moderate", "High", "Extreme"],
+        rows: [["论文 · 中文摘要", "Paper · Chinese abstract", "22.23", "17.70", "17.61", "20.28", "22.17"], ["论文 · 英文摘要", "Paper · English abstract", "9.23", "15.45", "31.32", "33.92", "10.09"], ["A · Python 复现", "A · Python reproduction", "5.71", "10.78", "27.87", "36.20", "19.44"], ["B · 方向修正", "B · direction-corrected", "11.76", "22.71", "30.21", "25.30", "10.02"]],
+        findZh: ["论文两个摘要数字互相矛盾；复现结果的形状（中、高度为峰）接近英文摘要。", "研究区几乎就是河道本身：距水体距离 99.99% 像元得 5 分，高程平均仅 1.14 分——14% 的权重实际上是常数，NDVI（权重 0.43）主导了结果。", "方向比权重更要命：只改 NDVI 与侵蚀力的方向，83% 像元换了等级；长江段极度敏感从 24% 降到 8%，嘉陵江段从 3% 升到 18%。", "权重扰动影响有限：平均稳定度 0.76，35% 像元在 90% 以上的抽样里保持原等级。"],
+        findEn: ["The paper's two abstracts disagree; the reproduction's shape (peak at moderate/high) matches the English one.", "The study area is essentially the river: distance-to-water scores 5 on 99.99% of pixels and elevation averages 1.14, so 14% of the weight is a constant and NDVI (w = 0.43) drives the map.", "Direction matters more than weights: flipping NDVI and erosivity changes the class of 83% of pixels; Yangtze 'extreme' falls from 24% to 8%, Jialing rises from 3% to 18%.", "Weight noise matters less: mean stability 0.76; 35% of pixels keep their class in ≥ 90% of draws."]
+      }
     }
   ],
 
@@ -373,9 +418,9 @@ window.SITE = {
 
   atlas: [
     { tag: "RASTER · AHP · OVERLAY", titleZh: "长江上游城市岸线生态敏感性评价：以重庆主城区为例", titleEn: "Ecological Sensitivity of Upper-Yangtze Urban Shorelines (Chongqing)",
-      bodyZh: "30 m DEM、NDVI、降水、土地利用与灾害数据统一到 Gauss-Kruger / CGCS2000 并重分类为 30 m 评价单元；7 个因子按自然断点 5 级赋分，AHP 定权，栅格加权叠加 S = Σ C·W。高程、用地类型、距水体距离为高敏感因子，五级敏感区面积占比 22.23% / 17.70% / 17.61% / 20.28% / 22.17%。",
-      bodyEn: "30 m DEM, NDVI, rainfall, land use and hazard layers projected to Gauss-Kruger / CGCS2000; seven factors scored in five natural-break classes, AHP weights, weighted raster overlay S = Σ C·W. Elevation, land use and distance to water dominate; the five classes cover 22.23 / 17.70 / 17.61 / 20.28 / 22.17%.",
-      imgs: [["gis-sensitivity.jpg", "综合生态敏感性分级", "Composite sensitivity"], ["gis-factors.jpg", "7 个单因子评价", "Seven factor maps"]] },
+      bodyZh: "本科课程研究：7 因子 AHP 栅格叠加评价两江岸线生态敏感性。现已用 GeoPandas / Rasterio 重写为可复现流水线，并补做 300 次权重扰动与因子方向检验——方向修正后 83% 像元换了等级，权重扰动下平均稳定度 0.76。详见精选项目 08。",
+      bodyEn: "Undergraduate study: a seven-factor AHP raster overlay of shoreline sensitivity. Now rebuilt in GeoPandas / Rasterio with 300 weight draws and a direction check — flipping two factor directions moves 83% of pixels, weight noise leaves mean stability at 0.76. See project 08.",
+      imgs: [["gis-sensitivity.jpg", "原 ArcGIS 成果：综合生态敏感性分级", "Original ArcGIS map"], ["cq_02_sensitivity_paper.png", "Python 复现", "Python reproduction"], ["cq_04_weight_stability.png", "权重扰动稳定度", "Weight stability"]], py: true },
     { tag: "POI · KDE · ELLIPSE", titleZh: "广州市三星级及以上酒店空间分布分析", titleEn: "Spatial Pattern of 3★+ Hotels in Guangzhou",
       bodyZh: "爬取 2022 年高德 POI 并筛选星级酒店；标准差椭圆刻画方向与离散，分星级核密度对比热点并三维可视化。结论：多中心集聚并向外扩散，星级与空间聚合度正相关，整体南北向发展，2000 年后向南拓展。",
       bodyEn: "2022 Amap POIs filtered to star hotels; standard-deviational ellipse for direction, KDE by star level and 3D density. Result: polycentric clustering spreading outward, higher stars cluster tighter, north–south growth with a southward shift after 2000.",
@@ -428,3 +473,32 @@ window.SITE = {
     ]
   }
 };
+
+/* tech tags for the filter bar */
+window.SITE.tags = {
+  tutor: ["Agent", "LangGraph", "RAG", "Evals", "FastAPI"],
+  miniclaw: ["Agent", "Evals", "Python"],
+  mcp: ["Agent", "MCP", "LangGraph", "FastAPI"],
+  rag: ["RAG", "Python"],
+  ab: ["Statistics", "Python"],
+  insurance: ["ML", "Statistics", "Python"],
+  yelp: ["NLP", "Spatial", "Python"],
+  gis: ["Spatial", "Statistics", "Python"]
+};
+window.SITE.tagOrder = ["Agent", "LangGraph", "RAG", "MCP", "Evals", "FastAPI", "ML", "Statistics", "NLP", "Spatial", "Python"];
+
+/* technical notes (full text in notes/*.html) */
+window.SITE.notes = [
+  { slug: "smote-leak", tag: "ML · EVALUATION", date: "2026.08", mins: 6,
+    titleZh: "AUC 0.855 是假的：一次「先 SMOTE 再交叉验证」的数据泄露", titleEn: "The 0.855 AUC was fake: a SMOTE-before-CV leak",
+    sumZh: "车险理赔数据正负样本 1:26。原方案先过采样再切折，合成样本跨进验证折，AUC 虚高 0.23。怎么发现、怎么改、改完剩下多少真实信号。",
+    sumEn: "Claims data at 1:26. Oversampling before splitting let synthetic rows cross into validation folds and inflated AUC by 0.23 — how I spotted it, fixed it, and what real signal was left." },
+  { slug: "test-double-loop", tag: "AGENT · TESTING", date: "2026.10", mins: 5,
+    titleZh: "测试全绿，线上死循环：被测试替身掩盖的重生成 bug", titleEn: "Green tests, infinite loop: a regeneration bug hidden by a test double",
+    sumZh: "LangGraph 学习伙伴里，一个从不带引用标记的回答会无限触发重生成；测试替身的固定前缀刚好通过审核，所以测试从没发现。",
+    sumEn: "In the LangGraph tutor, an answer that never carried citation markers retriggered regeneration forever; the test double's fixed prefix happened to pass review, so tests never saw it." },
+  { slug: "gis-redo", tag: "SPATIAL · REPRODUCIBILITY", date: "2026.12", mins: 7,
+    titleZh: "把本科 ArcGIS 研究重写成 Python 后，我才看见的三个假设", titleEn: "Three assumptions I only saw after rewriting my ArcGIS study in Python",
+    sumZh: "重庆岸线生态敏感性：两个近乎常数的因子、两个方向存疑的因子、两份互相矛盾的摘要数字。方向一改，83% 像元换了等级。",
+    sumEn: "Chongqing shoreline sensitivity: two near-constant factors, two factors with questionable direction, two contradictory abstracts. Flip the directions and 83% of pixels change class." }
+];

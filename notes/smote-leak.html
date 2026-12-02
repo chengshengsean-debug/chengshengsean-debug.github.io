@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUC 0.855 是假的：一次「先 SMOTE 再交叉验证」的数据泄露 · 盛成</title>
+<meta name="description" content="车险理赔预测中识别先过采样再交叉验证导致的数据泄露，AUC 从 0.855 修正为 0.627。">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../styles.css">
+<script>try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem('sc-lang');if(l)document.documentElement.dataset.lang=l}catch(e){}</script>
+</head>
+<body>
+<div class="ribbon" aria-hidden="true"></div>
+<header class="hdr" id="hdr"><div class="wrap hd">
+ <a class="brand" href="../index.html"><span class="z">S.</span><span><b id="backLink">← 盛成 · 作品集</b><small>Urban Data · AI Agent Systems</small></span></a>
+ <div class="tools"><button class="ib" id="lang" aria-label="切换语言">EN</button><button class="ib" id="theme" aria-label="切换深浅色">◐</button></div>
+</div></header>
+<main>
+<header class="ph"><div class="wrap">
+ <div class="crumb"><a href="../index.html#notes"><span class="zh">技术笔记</span><span class="en">Notes</span></a><span>/</span><span>ML · EVALUATION · 2026.08</span></div>
+ <h1><span class="zh">AUC 0.855 是假的：一次「先 SMOTE 再交叉验证」的数据泄露</span><span class="en">The 0.855 AUC was fake: a SMOTE-before-CV leak</span></h1>
+ <div class="meta2">盛成 · Sheng Cheng · <a href="../projects/insurance.html" style="color:var(--teal)"><span class="zh">相关项目 →</span><span class="en">Related project →</span></a></div>
+</div></header>
+<div class="wrap" style="padding:36px 24px 70px"><article class="doc">
+<div class="zh"><div class="tldr"><b>TL;DR</b>过采样必须只发生在训练折内部。把 SMOTE 放在交叉验证之前，合成样本会带着验证集样本的「影子」进入训练，AUC 从真实的 0.627 虚高到 0.855。</div>
+<h2>问题</h2>
+<p>Porto Seguro 车险数据：训练集 59.5 万条，理赔率 3.64%，正负样本约 1:26。在这种数据上，「全部预测不理赔」的准确率就有 96.34%，所以准确率毫无意义，我用 AUC、AUPRC 和 Gini 来评估。</p>
+<p>最初版本的方案报告了 0.855 的交叉验证 AUC。对一个匿名特征、公开榜单头部大约 0.64 的数据集来说，这个数字好得不正常。</p>
+<h2>为什么会泄露</h2>
+<p>原流程是：先对全量训练数据做 SMOTE，再切 K 折做交叉验证。SMOTE 用一个少数类样本和它的近邻插值出新样本。全量做完再切折，就会出现：验证折里的真实样本 A，它的「插值兄弟」A' 落在训练折里。模型在训练时已经见过和 A 几乎一样的点，验证自然变容易。</p>
+<pre><code><span class="c"># ✗ 泄露：先采样，后切折（简化示意）</span>
+X_res, y_res = SMOTE().fit_resample(X, y)
+cross_val_score(model, X_res, y_res, scoring="roc_auc")   <span class="o"># 0.855</span>
+
+<span class="c"># ✓ 正确：采样放进 Pipeline，只在每个训练折内拟合</span>
+pipe = imblearn.pipeline.Pipeline([("smote", SMOTE()), ("xgb", model)])
+cross_val_score(pipe, X, y, scoring="roc_auc")             <span class="g"># 与留出集一致</span></code></pre>
+<h2>我怎么改</h2>
+<ol><li><b>先冻结 20% 留出集</b>，之后所有编码、筛选、采样都不碰它。</li>
+<li><b>所有有状态的步骤都进折内</b>：104 个取值的高基数变量用折内平滑目标编码；二阶交互先按方差阈值、再按 XGBoost 增益筛到 16 个特征。</li>
+<li><b>剔除伪信号</b>：<code>ps_calc_*</code> 一类特征单独 AUC ≤ 0.503，等于随机，直接删除。</li>
+<li><b>10 折模型平均 + 概率校准</b>：校准后预测均值 3.65%，与实际 3.64% 一致。</li></ol>
+<figure><img src="../assets/ins_04_roc_pr_leaky_vs_correct.png" alt=""><figcaption>泄露评估（虚线）与正确评估的 ROC / PR 曲线。</figcaption></figure>
+<h2>剩下多少真实信号</h2>
+<p>无泄露的留出集 AUC 是 <b>0.627</b>，AUPRC 是随机水平的 1.7 倍，风险最高 10% 的保单理赔率是平均水平的 2.0 倍。数字小了很多，但这是业务上可以用来做风险分层的真实值。</p>
+<h2>我的检查清单</h2>
+<ul><li>结果好得反常时，先怀疑评估，再怀疑模型。</li>
+<li>凡是会「看数据」的步骤（缩放、编码、采样、特征筛选），都必须在切分之后、训练折之内。</li>
+<li>留一份从头到尾都没动过的留出集，用它对照交叉验证结果。</li></ul></div>
+<div class="en"><div class="tldr"><b>TL;DR</b>Resampling must happen inside training folds only. Running SMOTE before cross-validation let synthetic copies of validation rows into training and inflated AUC from a real 0.627 to 0.855.</div>
+<h2>The problem</h2>
+<p>Porto Seguro auto-insurance data: 595k training rows, 3.64% claims, roughly 1:26. Predicting "no claim" for everyone already scores 96.34% accuracy, so I judged models by AUC, AUPRC and Gini.</p>
+<p>The first version of the pipeline reported a cross-validated AUC of 0.855. On an anonymised dataset where public top scores sit around 0.64, that was too good.</p>
+<h2>Why it leaks</h2>
+<p>The original flow ran SMOTE on the full training set and only then split into K folds. SMOTE builds new minority rows by interpolating between a row and its neighbours. Split afterwards, and a real row A in the validation fold has an interpolated sibling A' in the training fold. The model has effectively seen A already.</p>
+<pre><code><span class="c"># ✗ leak: resample, then split (simplified)</span>
+X_res, y_res = SMOTE().fit_resample(X, y)
+cross_val_score(model, X_res, y_res, scoring="roc_auc")   <span class="o"># 0.855</span>
+
+<span class="c"># ✓ correct: resampling lives in the pipeline, fitted per training fold</span>
+pipe = imblearn.pipeline.Pipeline([("smote", SMOTE()), ("xgb", model)])
+cross_val_score(pipe, X, y, scoring="roc_auc")             <span class="g"># matches hold-out</span></code></pre>
+<h2>The fix</h2>
+<ol><li><b>Freeze a 20% hold-out first</b>; nothing touches it until the end.</li>
+<li><b>Every stateful step goes inside the fold</b>: in-fold smoothed target encoding for a 104-level feature; interactions filtered by variance and XGBoost gain down to 16 features.</li>
+<li><b>Drop noise</b>: the <code>ps_calc_*</code> features score AUC ≤ 0.503 on their own — random — so they go.</li>
+<li><b>Average 10 fold models and calibrate</b>: the calibrated mean is 3.65% against a real 3.64%.</li></ol>
+<figure><img src="../assets/ins_04_roc_pr_leaky_vs_correct.png" alt=""><figcaption>Leaky (dashed) vs correct ROC / PR curves.</figcaption></figure>
+<h2>How much real signal is left</h2>
+<p>Leak-free hold-out AUC is <b>0.627</b>; AUPRC is 1.7× random; the riskiest 10% of policies claim at 2.0× the average. Smaller, but it is a number the business can actually use for risk tiers.</p>
+<h2>My checklist</h2>
+<ul><li>When a result looks too good, suspect the evaluation before the model.</li>
+<li>Anything that "looks at the data" — scaling, encoding, resampling, feature selection — happens after the split, inside the training fold.</li>
+<li>Keep one untouched hold-out and compare it to the CV score.</li></ul></div>
+<nav class="pnav" style="margin-top:40px"><a href="../index.html#notes"><small>←</small><b><span class="zh">全部笔记</span><span class="en">All notes</span></b></a><a href="test-double-loop.html"><small>→</small><b><span class="zh">测试全绿，线上死循环：被测试替身掩盖的重生成 bug</span><span class="en">Green tests, infinite loop: a regeneration bug hidden by a test double</span></b></a></nav>
+</article></div>
+</main>
+<footer class="ft"><div class="wrap fw"><span><b style="color:var(--ink)">S.</b> © 2026 盛成 · Sheng Cheng</span><a href="../index.html">← Portfolio</a></div></footer>
+<script src="../notes.js"></script>
+</body>
+</html>
