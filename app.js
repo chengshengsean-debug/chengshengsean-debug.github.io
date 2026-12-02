@@ -77,30 +77,26 @@ function workCard(w) {
  const gallery = !g ? `<pre class="term">${TERM}</pre>` :
   `<button class="stage${/\.png$/.test(g[0][0]) && !/_ui/.test(g[0][0]) ? ' ct' : ''}" data-open="${k}" data-k="0"><img loading="lazy" src="assets/${g[0][0]}" alt="${esc(g[0][1])}"><span class="ov"><span>${esc(g[0][1])}</span><em>${T('zoom')}</em></span></button>
    ${g.length > 1 ? `<div class="th">${g.map((s, j) => `<button data-t="${j}" aria-current="${j === 0}" aria-label="${esc(s[1])}"><img loading="lazy" src="assets/${s[0]}" alt=""><span>${j + 1}/${g.length}</span></button>`).join('')}</div>` : ''}`;
- return `<article class="wk rv" data-grp="${w.group}" data-k="${k}">
-  <div><div class="meta">${esc(L(w, 'domain'))} · ${w.num}</div><h3>${esc(L(w, 'title'))}</h3><p class="sum">${esc(L(w, 'sum') || L(w, 'question'))}</p>
-   <div class="ms"><div><span>${T('mRole')}</span><b>${esc(L(w, 'role'))}</b></div><div><span>${T('mStack')}</span><b>${esc(w.chips.slice(0, 3).join(' · '))}</b></div><div><span>${T('mOut')}</span><b>${esc(L(w, 'out'))}</b></div></div>
-   <div class="dc"><span>${T('design')}</span><p>${esc(L(w, 'design'))}</p></div>
-   <div class="acts"><button class="ab" data-case="${w.id}">${T('caseOpen')}</button>${w.demo ? `<a class="ab t" href="${w.demo}" target="_blank" rel="noopener">${T('demo')}</a>` : ''}<a class="ab g" href="${GH + w.repo}" target="_blank" rel="noopener">GitHub ↗</a></div></div>
-  <div><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${T('tabG')}</button><button role="tab" aria-selected="false" data-tab="a">${T('tabA')}</button></div>
-   <div class="pane" data-pane="g">${gallery}</div>
-   <div class="pane" data-pane="a" hidden>${pipe(w)}${w.term ? `<pre class="term" style="margin-top:12px">${TERM}</pre>` : ''}<table class="mtab">${w.metrics.map(m => `<tr><td>${esc(m[0])}</td><td>${esc(en() ? m[2] : m[1])}</td></tr>`).join('')}<tr><td>✓</td><td>${esc(L(w, 'status'))}</td></tr></table><div class="chips">${w.chips.map(c => `<span>${esc(c)}</span>`).join('')}</div></div>
-   <div class="rx"><ul class="hls">${w.hl.map(h => `<li>${esc(en() ? h[1] : h[0])}</li>`).join('')}</ul><div class="big">${w.metrics.slice(0, 2).map(m => `<div><b class="cnt">${esc(m[0])}</b><small>${esc(en() ? m[2] : m[1])}</small></div>`).join('')}</div></div></div>
+ return `<article class="wk wc rv" data-grp="${w.group}" data-k="${k}">
+  <div class="wch"><span class="wtag">${esc(L(w, 'domain'))}</span><span class="wno">${w.num}</span></div>
+  <h3>${esc(L(w, 'title'))}</h3>
+  <p class="sum">${esc(L(w, 'question'))}</p>
+  <div class="wchips">${w.chips.slice(0, 5).map(c => `<span>${esc(c)}</span>`).join('')}</div>
+  <div class="wg">${gallery}</div>
+  <p class="wst">${esc(L(w, 'status'))}</p>
+  <div class="acts"><button class="ab" data-case="${w.id}">${T('caseOpen')}</button>${w.demo ? `<a class="ab t" href="${w.demo}" target="_blank" rel="noopener">${T('demo')}</a>` : ''}<a class="ab g" href="${GH + w.repo}" target="_blank" rel="noopener">GitHub ↗</a></div>
  </article>`;
 }
 const I = S.internship;
 function telCard() {
- const k = 'tel';
- return `<article class="wk rv tel" data-k="${k}">
-  <div><div class="meta">${en() ? 'AI DATA ANALYST INTERN · CHINA TELECOM' : 'AI 数据分析实习 · 中国电信'} · ${esc(L(I, 'date'))}</div><h3>${en() ? 'Value segmentation, churn attribution and a TeleAgent coaching platform' : '存量价值分层、离网归因与 TeleAgent 智能陪练'}</h3>
-   <p class="sum">${en() ? 'Three deliveries on ten-million-scale subscriber data: who to market to, why users leave, and how to train sales staff with an LLM.' : '围绕千万级存量融合套餐用户，完成价值分层与精准营销名单、月度离网归因分析，并参与基于 TeleAgent 大模型的 AI 智能陪练平台建设（知识库切片、RAG 与多轮训练数据）。'}</p>
-   <div class="ms"><div><span>${T('mRole')}</span><b>${en() ? 'Internship · analytics' : '实习 · 业务数据分析'}</b></div><div><span>${T('mStack')}</span><b>SQL · pandas · TeleAgent RAG</b></div><div><span>${T('mOut')}</span><b>${en() ? 'Lists · monthly reports · corpus' : '用户名单 · 月度报告 · 训练语料'}</b></div></div>
-   <div class="dc"><span>${T('design')}</span><p>${en() ? 'Turn scattered signals into one rule-based score or label the business can check line by line, before any model.' : '先将分散于资费、宽带、业务办理等多张表的信号整合为可逐条核验的规则评分与标签体系，再在此基础上建模与输出名单。'}</p></div>
-   <ul class="hls">${I.cases.map(c => `<li>${esc(L(c, 'title'))}</li>`).join('')}</ul>
-   <div class="acts"><button class="ab" data-case="tel">${T('caseOpen')}</button></div></div>
-  <div><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${en() ? 'Three deliveries' : '交付项目'}</button><button role="tab" aria-selected="false" data-tab="a">${T('tabA')}</button></div>
-   <div class="pane" data-pane="g"><div class="tcs">${I.cases.map((c, i) => `<div class="tc"><span class="meta">0${i + 1} · ${c.tag}</span><b>${esc(L(c, 'title'))}</b><p>${esc(L(c, 'one'))}</p></div>`).join('')}</div></div>
-   <div class="pane" data-pane="a" hidden>${pipe({ stages: [['多源数据接入', 'ingest'], ['SQL 跨表关联', 'join'], ['特征与指标', 'features'], ['规则引擎', 'rules'], ['分层 / 归因', 'score'], ['知识库 + RAG', 'RAG'], ['名单与报告', 'deliver']] })}<div class="chips">${['SQL', 'pandas', 'Funnel', 'Rule engine', 'Churn attribution', 'TeleAgent', 'RAG', 'Prompt'].map(c => `<span>${c}</span>`).join('')}</div></div></div>
+ return `<article class="wk wc rv tel" data-k="tel">
+  <div class="wch"><span class="wtag">${en() ? 'INTERNSHIP · CHINA TELECOM · AI DATA ANALYST' : '实习经历 · 中国电信 · AI 数据分析师'}</span><span class="wno">${esc(L(I, 'date'))}</span></div>
+  <h3>${en() ? 'Telecom user value insight, churn analysis and AI sales coaching' : '电信存量用户价值洞察、离网流失分析与 AI 智能陪练'}</h3>
+  <p class="sum">${en() ? 'How to turn ten-million-scale subscriber behaviour scattered across heterogeneous tables into executable target lists, churn explanations and LLM training data?' : '如何把分散在套餐、宽带、业务办理等多张异构表中的千万级存量用户行为数据，转化为可执行的营销名单、可解释的离网原因与大模型陪练语料？'}</p>
+  <div class="wchips">${['SQL', 'Python / pandas', 'TeleAgent', 'RAG', 'Prompt'].map(c => `<span>${c}</span>`).join('')}</div>
+  <div class="wg tcs">${I.cases.map((c, i) => `<div class="tc"><span class="meta">0${i + 1} · ${c.tag}</span><b>${esc(L(c, 'title'))}</b><p>${esc(L(c, 'one'))}</p></div>`).join('')}</div>
+  <p class="wst">${en() ? 'Value tiers + risk-filtered lists · monthly churn report · TeleAgent coaching corpus' : '价值分层与风险过滤名单 · 月度离网分析报告 · TeleAgent 陪练语料与评分体系'}</p>
+  <div class="acts"><button class="ab" data-case="tel">${T('caseOpen')}</button></div>
  </article>`;
 }
 function renderWork() {
