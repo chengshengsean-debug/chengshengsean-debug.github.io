@@ -1538,18 +1538,12 @@ window.SITE = {
     "listZh": [
      "Programming for Spatial Data Science：面向数据分析与 AI 系统的 Python 编程",
      "Data Science for Practical Applications：数据处理、探索性分析、机器学习与可视化（空间 / 时空数据）",
-     "Creative Coding for Real-World Problems：与行业伙伴合作的团队编程项目",
-     "Cities as Complex Systems：城市系统与政策对交通、住房、环境、健康的影响",
-     "Analytics for Urban Policy：数据科学支撑城市政策的方法与伦理问题（含实地考察）",
-     "Urban Data Science Project：暑期研究项目，产出代码工作簿与政策简报"
+     "Creative Coding for Real-World Problems：与行业伙伴合作的团队编程项目"
     ],
     "listEn": [
      "Programming for Spatial Data Science",
      "Data Science for Practical Applications",
-     "Creative Coding for Real-World Problems",
-     "Cities as Complex Systems",
-     "Analytics for Urban Policy",
-     "Urban Data Science Project (summer dissertation)"
+     "Creative Coding for Real-World Problems"
     ]
    },
    {
