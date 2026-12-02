@@ -55,7 +55,7 @@ window.SITE = {
     { side: "g", date: "2024.09", zh: "国土空间规划竞赛 · 国一", en: "Spatial planning · 1st", subZh: "最佳设计奖", subEn: "Best Design", img: "assets/cert-guotu.jpg", href: "#honors" },
     { side: "g", date: "2024.10", zh: "安徽省城乡规划设计研究院 · 实习", en: "Anhui Urban-Rural Planning & Design Institute · intern", subZh: "无人机影像 · 文保数据库", subEn: "Drone imagery · heritage DB", img: "assets/gis-sensitivity.jpg", href: "#about" },
     { side: "g", date: "2025.06", zh: "本科毕业 · 前 5%", en: "Graduated · top 5%", subZh: "安徽省优秀毕业生", subEn: "Provincial Outstanding Grad", img: "assets/cert-youxiu.jpg", href: "#honors" },
-    { side: "m", date: "2026.07", zh: "中国电信 · AI 数据分析", en: "China Telecom · AI analyst", subZh: "价值分层 · 流失 · 陪练", subEn: "Segmentation · churn · coaching", img: "assets/tutor_insight.jpg", href: "#internship" },
+    { side: "m", date: "2026.07", zh: "中国电信 · AI 数据分析", en: "China Telecom · AI analyst", subZh: "价值分层 · 流失 · 陪练", subEn: "Segmentation · churn · coaching", img: "assets/tutor_insight.jpg", href: "#work" },
     { side: "m", date: "2026.09", zh: "入读利兹大学 · 硕士", en: "MSc at Leeds", subZh: "城市数据科学与分析 · QS 77", subEn: "Urban Data Science · QS 77", img: "assets/hero-duo.jpg", href: "#about" }
   ],
 
@@ -474,31 +474,3 @@ window.SITE = {
   }
 };
 
-/* tech tags for the filter bar */
-window.SITE.tags = {
-  tutor: ["Agent", "LangGraph", "RAG", "Evals", "FastAPI"],
-  miniclaw: ["Agent", "Evals", "Python"],
-  mcp: ["Agent", "MCP", "LangGraph", "FastAPI"],
-  rag: ["RAG", "Python"],
-  ab: ["Statistics", "Python"],
-  insurance: ["ML", "Statistics", "Python"],
-  yelp: ["NLP", "Spatial", "Python"],
-  gis: ["Spatial", "Statistics", "Python"]
-};
-window.SITE.tagOrder = ["Agent", "LangGraph", "RAG", "MCP", "Evals", "FastAPI", "ML", "Statistics", "NLP", "Spatial", "Python"];
-
-/* technical notes (full text in notes/*.html) */
-window.SITE.notes = [
-  { slug: "smote-leak", tag: "ML · EVALUATION", date: "2026.08", mins: 6,
-    titleZh: "AUC 0.855 是假的：一次「先 SMOTE 再交叉验证」的数据泄露", titleEn: "The 0.855 AUC was fake: a SMOTE-before-CV leak",
-    sumZh: "车险理赔数据正负样本 1:26。原方案先过采样再切折，合成样本跨进验证折，AUC 虚高 0.23。怎么发现、怎么改、改完剩下多少真实信号。",
-    sumEn: "Claims data at 1:26. Oversampling before splitting let synthetic rows cross into validation folds and inflated AUC by 0.23 — how I spotted it, fixed it, and what real signal was left." },
-  { slug: "test-double-loop", tag: "AGENT · TESTING", date: "2026.10", mins: 5,
-    titleZh: "测试全绿，线上死循环：被测试替身掩盖的重生成 bug", titleEn: "Green tests, infinite loop: a regeneration bug hidden by a test double",
-    sumZh: "LangGraph 学习伙伴里，一个从不带引用标记的回答会无限触发重生成；测试替身的固定前缀刚好通过审核，所以测试从没发现。",
-    sumEn: "In the LangGraph tutor, an answer that never carried citation markers retriggered regeneration forever; the test double's fixed prefix happened to pass review, so tests never saw it." },
-  { slug: "gis-redo", tag: "SPATIAL · REPRODUCIBILITY", date: "2026.12", mins: 7,
-    titleZh: "把本科 ArcGIS 研究重写成 Python 后，我才看见的三个假设", titleEn: "Three assumptions I only saw after rewriting my ArcGIS study in Python",
-    sumZh: "重庆岸线生态敏感性：两个近乎常数的因子、两个方向存疑的因子、两份互相矛盾的摘要数字。方向一改，83% 像元换了等级。",
-    sumEn: "Chongqing shoreline sensitivity: two near-constant factors, two factors with questionable direction, two contradictory abstracts. Flip the directions and 83% of pixels change class." }
-];

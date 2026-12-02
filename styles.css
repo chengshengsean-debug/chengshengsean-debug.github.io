@@ -382,3 +382,8 @@ h1,h2,h3,h4{color:var(--ink);line-height:1.25;letter-spacing:-.01em;text-wrap:ba
 [data-lang=en] .zh,[data-lang=zh] .en,html:not([data-lang]) .en{display:none!important}
 @media (max-width:860px){.pbody{grid-template-columns:1fr}.toc{display:none}.kpis{grid-template-columns:1fr 1fr}.kpis div:nth-child(2){border-right:0}.kpis div:nth-child(-n+2){border-bottom:1px solid var(--line)}.cg2,.pnav{grid-template-columns:1fr}.tagbar{margin-top:-10px}}
 .cover img,.fig button img{max-height:620px;object-fit:contain;margin:0 auto}
+.tcs{display:grid;gap:10px}
+.tc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.tc .meta{font:600 11px var(--mono);letter-spacing:.1em;color:var(--teal)}
+.tc b{display:block;color:var(--ink);font-size:15px;margin:4px 0}
+.tc p{font-size:13.5px;color:var(--body);line-height:1.7}

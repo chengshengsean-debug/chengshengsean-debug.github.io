@@ -7,14 +7,14 @@ const L = (o, k) => o[k + (en() ? 'En' : 'Zh')] ?? o[k + 'Zh'] ?? '';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const UI = {
- zh: { brandName: '盛成 · Sheng Cheng', navWork: '精选项目', navIntern: '实习交付', navAtlas: '空间分析', navHonors: '荣誉资质', navAbout: '关于我',
+ zh: { brandName: '盛成 · Sheng Cheng', navWork: '精选交付', navIntern: '实习交付', navAtlas: '空间分析与设计', navHonors: '荣誉资质', navAbout: '关于我',
   resume: '一页简历', ctaWork: '浏览精选项目 →', ctaResume: '查看一页简历', name: '盛成 · Sheng Cheng',
   pill: '<i>利兹大学</i> 2027 届硕士（QS 77）· 安徽建筑大学 2025 届本科（前 5% · 省优秀毕业生）· 雅思 6.5',
   cred: 'M.S. 2027 · University of Leeds 城市数据科学与分析 · QS 世界第 77', pcap: '城乡规划 ’25 → 利兹大学城市数据科学 ’27',
   capKicker: 'Core tech stack & capabilities · 核心技术栈与交付能力', capTags: '<b>立即到岗 · 6 个月</b> Agent 运行时 · RAG · 数据分析 · 空间分析',
   legG: '安徽建筑大学（本科 前 5%）2020.09 – 2025.06', legM: '利兹大学（硕士）2026.09 – 2027.09', tlHint: '带下划线的节点可悬停预览、点击跳转',
-  workTitle: '从指标定义到 Agent 交付。', workSub: '四个 AI 应用项目（含 2 个仅依赖离线模型即可复现的 Agent 工程）、三个数据分析 / 建模项目和一个空间分析复现项目；每个都有代码仓库与独立详情页，AI 项目附浏览器内可试玩的 Demo。可按方向或技术标签筛选。',
-  fAll: '全部', fAi: 'AI 应用', fData: '数据分析', fGeo: '空间分析', tagAll: '全部技术', shown: '显示', detail: '项目详情页 →', navNotes: '技术笔记', notesTitle: '踩过的坑，写成笔记。', notesSub: '三篇短文，各讲一个让结论差点出错的问题：数据泄露、被测试替身掩盖的死循环、以及把 ArcGIS 研究重写成代码后才看到的假设。', read: '阅读全文 →', min: '分钟阅读',
+  workTitle: '从指标定义到 Agent 交付。', workSub: '一段运营商 AI 数据分析实习，加上四个 AI 应用项目、三个数据分析 / 建模项目和一个空间分析复现项目；每个都附代码仓库、架构流水线与完整技术复盘。',
+ 
   internTitle: '运营商数据与大模型应用落地。', internSub: '三个项目分别对应存量经营、流失挽留与 AI 培训，从多源业务数据出发，交付业务团队可直接使用的名单、报告与训练数据。',
   atlasTitle: '空间数据分析与规划研究。', atlasSub: '本科阶段的栅格叠加、点模式与空间自相关研究（重庆岸线项目已用 Python 重写复现），以及国家级一等奖规划设计作品。',
   honTitle: '竞赛荣誉、学业资质与领导力。', honSub: '点击证书查看原件；可按类别筛选。', hAll: '全部', hComp: '竞赛', hAcad: '学业', hLead: '领导力',
@@ -29,8 +29,8 @@ const UI = {
   cred: 'M.S. 2027 · University of Leeds · Urban Data Science & Analytics · QS #77', pcap: 'Urban Planning ’25 → Leeds Urban Data Science ’27',
   capKicker: 'Core tech stack & capabilities', capTags: '<b>Available now · 6 months</b> Agent runtime · RAG · analytics · spatial',
   legG: 'Anhui Jianzhu University (BEng, top 5%) 2020.09 – 2025.06', legM: 'University of Leeds (MSc) 2026.09 – 2027.09', tlHint: 'Underlined nodes preview on hover and jump on click',
-  workTitle: 'From metric definitions to shipped agents.', workSub: 'Four AI applications (two agent systems reproducible with offline models), three analytics / modelling projects and one spatial reproduction — each with a repo and its own page; AI projects include in-browser demos. Filter by area or tech tag.',
-  fAll: 'All', fAi: 'AI apps', fData: 'Analytics', fGeo: 'Spatial', tagAll: 'All tech', shown: 'Showing', detail: 'Project page →', navNotes: 'Notes', notesTitle: 'Mistakes worth writing down.', notesSub: 'Three short write-ups, each about a problem that nearly broke a conclusion: a data leak, a loop hidden by a test double, and the assumptions I only saw after rewriting an ArcGIS study as code.', read: 'Read →', min: 'min read',
+  workTitle: 'From metric definitions to shipped agents.', workSub: 'A telecom AI-analytics internship, plus four AI applications, three analytics / modelling projects and one spatial reproduction — each with a repo, pipeline and full case study.',
+ 
   internTitle: 'Telecom data and LLM applications in production.', internSub: 'Stock-user growth, churn retention and AI sales coaching — from multi-source business data to lists, reports and training data the business can use.',
   atlasTitle: 'Spatial data analysis and planning research.', atlasSub: 'Undergraduate work on raster overlay, point patterns and spatial autocorrelation (the Chongqing shoreline study is now rebuilt in Python), plus a national first-prize design.',
   honTitle: 'Competitions, academics and leadership.', honSub: 'Click a certificate to view the original; filter by category.', hAll: 'All', hComp: 'Competitions', hAcad: 'Academic', hLead: 'Leadership',
@@ -72,45 +72,46 @@ function renderTimeline() {
 }
 
 const pipe = w => `<ol class="pipe">${w.stages.map((st, i) => `<li><i>${String(i + 1).padStart(2, '0')}</i><b>${esc(en() ? st[1] : st[0])}</b><small>${esc(en() ? '' : st[1])}</small></li>`).join('')}</ol>`;
-function renderStats() { $('stats').innerHTML = S.stats.map(x => `<div class="sx"><b class="cnt">${esc(x.v)}</b><span>${esc(en() ? x.en : x.zh)}</span></div>`).join(''); }
-function renderMethod() { $('methodGrid').innerHTML = S.method.map((m, i) => `<article class="mc rv" style="--d:${i}"><span class="mn">${m.n}</span><h3>${esc(en() ? m.en : m.zh)}</h3><p>${esc(en() ? m.dEn : m.dZh)}</p></article>`).join(''); }
-let wf = 'all', tf = 'all';
-const shown = w => (wf === 'all' || wf === w.group) && (tf === 'all' || (S.tags[w.id] || []).includes(tf));
 function workCard(w) {
  const k = 'w-' + w.id, g = w.shots ? gal(k, w.shots) : null;
  const gallery = !g ? `<pre class="term">${TERM}</pre>` :
   `<button class="stage${/\.png$/.test(g[0][0]) && !/_ui/.test(g[0][0]) ? ' ct' : ''}" data-open="${k}" data-k="0"><img loading="lazy" src="assets/${g[0][0]}" alt="${esc(g[0][1])}"><span class="ov"><span>${esc(g[0][1])}</span><em>${T('zoom')}</em></span></button>
    ${g.length > 1 ? `<div class="th">${g.map((s, j) => `<button data-t="${j}" aria-current="${j === 0}" aria-label="${esc(s[1])}"><img loading="lazy" src="assets/${s[0]}" alt=""><span>${j + 1}/${g.length}</span></button>`).join('')}</div>` : ''}`;
- return `<article class="wk rv" data-grp="${w.group}" data-k="${k}" ${shown(w) ? '' : 'hidden'}>
+ return `<article class="wk rv" data-grp="${w.group}" data-k="${k}">
   <div><div class="meta">${esc(L(w, 'domain'))} · ${w.num}</div><h3>${esc(L(w, 'title'))}</h3><p class="sum">${esc(L(w, 'question'))}</p>
    <div class="ms"><div><span>${T('mRole')}</span><b>${esc(L(w, 'role'))}</b></div><div><span>${T('mStack')}</span><b>${esc(w.chips.slice(0, 3).join(' · '))}</b></div><div><span>${T('mOut')}</span><b>${esc(L(w, 'out'))}</b></div></div>
    <div class="dc"><span>${T('design')}</span><p>${esc(L(w, 'design'))}</p></div>
    <ul class="hls">${w.hl.map(h => `<li>${esc(en() ? h[1] : h[0])}</li>`).join('')}</ul>
    <div class="big">${w.metrics.slice(0, 2).map(m => `<div><b class="cnt">${esc(m[0])}</b><small>${esc(en() ? m[2] : m[1])}</small></div>`).join('')}</div>
-   <div class="acts"><button class="ab" data-case="${w.id}">${T('caseOpen')}</button>${w.demo ? `<a class="ab t" href="${w.demo}" target="_blank" rel="noopener">${T('demo')}</a>` : ''}<a class="ab g" href="${GH + w.repo}" target="_blank" rel="noopener">GitHub ↗</a><a class="ab dt" href="projects/${w.id}.html">${T('detail')}</a></div><div class="wtags">${(S.tags[w.id] || []).map(t => `<button data-tf="${t}" aria-pressed="${tf === t}">#${t}</button>`).join('')}</div></div>
+   <div class="acts"><button class="ab" data-case="${w.id}">${T('caseOpen')}</button>${w.demo ? `<a class="ab t" href="${w.demo}" target="_blank" rel="noopener">${T('demo')}</a>` : ''}<a class="ab g" href="${GH + w.repo}" target="_blank" rel="noopener">GitHub ↗</a></div></div>
   <div><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${T('tabG')}</button><button role="tab" aria-selected="false" data-tab="a">${T('tabA')}</button></div>
    <div class="pane" data-pane="g">${gallery}</div>
    <div class="pane" data-pane="a" hidden>${pipe(w)}${w.term ? `<pre class="term" style="margin-top:12px">${TERM}</pre>` : ''}<table class="mtab">${w.metrics.map(m => `<tr><td>${esc(m[0])}</td><td>${esc(en() ? m[2] : m[1])}</td></tr>`).join('')}<tr><td>✓</td><td>${esc(L(w, 'status'))}</td></tr></table><div class="chips">${w.chips.map(c => `<span>${esc(c)}</span>`).join('')}</div></div></div>
  </article>`;
 }
+const I = S.internship;
+function telCard() {
+ const k = 'tel';
+ return `<article class="wk rv tel" data-k="${k}">
+  <div><div class="meta">${en() ? 'AI DATA ANALYST INTERN · CHINA TELECOM' : 'AI 数据分析实习 · 中国电信'} · ${esc(L(I, 'date'))}</div><h3>${en() ? 'Value segmentation, churn attribution and a TeleAgent coaching platform' : '存量价值分层、离网归因与 TeleAgent 智能陪练'}</h3>
+   <p class="sum">${en() ? 'Three deliveries on ten-million-scale subscriber data: who to market to, why users leave, and how to train sales staff with an LLM.' : '在千万级存量用户数据上完成三项交付：该向谁营销、用户为什么离网、如何用大模型训练一线营销人员。'}</p>
+   <div class="ms"><div><span>${T('mRole')}</span><b>${en() ? 'Internship · analytics' : '实习 · 业务数据分析'}</b></div><div><span>${T('mStack')}</span><b>SQL · pandas · TeleAgent RAG</b></div><div><span>${T('mOut')}</span><b>${en() ? 'Lists · monthly reports · corpus' : '用户名单 · 月度报告 · 训练语料'}</b></div></div>
+   <div class="dc"><span>${T('design')}</span><p>${en() ? 'Turn scattered signals into one rule-based score or label the business can check line by line, before any model.' : '先把分散在多张表里的信号整理成业务能逐条核对的规则评分与标签体系，再谈模型。'}</p></div>
+   <ul class="hls">${I.cases.map(c => `<li>${esc(L(c, 'title'))}</li>`).join('')}</ul>
+   <div class="acts"><button class="ab" data-case="tel">${T('caseOpen')}</button></div></div>
+  <div><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${en() ? 'Three deliveries' : '三个交付项目'}</button><button role="tab" aria-selected="false" data-tab="a">${T('tabA')}</button></div>
+   <div class="pane" data-pane="g"><div class="tcs">${I.cases.map((c, i) => `<div class="tc"><span class="meta">0${i + 1} · ${c.tag}</span><b>${esc(L(c, 'title'))}</b><p>${esc(L(c, 'one'))}</p></div>`).join('')}</div></div>
+   <div class="pane" data-pane="a" hidden>${pipe({ stages: [['多源数据接入', 'ingest'], ['SQL 跨表关联', 'join'], ['特征与指标', 'features'], ['规则引擎', 'rules'], ['分层 / 归因', 'score'], ['知识库 + RAG', 'RAG'], ['名单与报告', 'deliver']] })}<div class="chips">${['SQL', 'pandas', 'Funnel', 'Rule engine', 'Churn attribution', 'TeleAgent', 'RAG', 'Prompt'].map(c => `<span>${c}</span>`).join('')}</div></div></div>
+ </article>`;
+}
 function renderWork() {
- const n = S.work.filter(shown).length;
- $('workFilter').innerHTML = [['all', 'fAll'], ['ai', 'fAi'], ['data', 'fData'], ['geo', 'fGeo']].map(([v, k]) => `<button data-wf="${v}" aria-pressed="${wf === v}">${T(k)} <i>${v === 'all' ? S.work.length : S.work.filter(w => w.group === v).length}</i></button>`).join('');
- $('tagBar').innerHTML = `<span class="tl0">${T('shown')} <b>${n}</b> / ${S.work.length}</span>` + ['all', ...S.tagOrder].map(t => `<button data-tf="${t}" aria-pressed="${tf === t}">${t === 'all' ? T('tagAll') : '#' + t}<i>${t === 'all' ? '' : S.work.filter(w => (S.tags[w.id] || []).includes(t)).length}</i></button>`).join('');
- $('workList').innerHTML = S.work.map(workCard).join('') + (n ? '' : `<p class="empty">—</p>`);
-}
-function renderNotes() {
- $('notesGrid').innerHTML = S.notes.map((n, i) => `<a class="card nt rv" style="--d:${i}" href="notes/${n.slug}.html"><div class="ch"><span class="meta">${esc(n.tag)}</span><span class="no">${n.date}</span></div><h3>${esc(L(n, 'title'))}</h3><p>${esc(L(n, 'sum'))}</p><div class="nf"><span>${n.mins} ${T('min')}</span><b>${T('read')}</b></div></a>`).join('');
-}
-function renderIntern() {
- const I = S.internship; $('orgName').textContent = L(I, 'org'); $('orgDate').textContent = L(I, 'date');
- $('internCases').innerHTML = I.cases.map((c, i) => `<article class="card rv" style="--d:${i}"><div class="ch"><span class="meta">${c.tag}</span><span class="no">0${i + 1}</span></div><h3>${esc(L(c, 'title'))}</h3><p>${esc(L(c, 'one'))}</p><ol>${(en() ? c.ptsEn : c.ptsZh).map(p => `<li>${esc(p)}</li>`).join('')}</ol></article>`).join('');
+ $('workList').innerHTML = telCard() + S.work.map(workCard).join('');
 }
 function renderAtlas() {
  $('atlasGrid').innerHTML = S.atlas.map((a, i) => { const k = 'a' + i; gal(k, a.imgs);
   return `<article class="card rv" style="--d:${i % 2}"><div class="ch"><span class="meta">${a.tag}</span><span class="no">0${i + 1}</span></div><h3>${esc(L(a, 'title'))}</h3><p>${esc(L(a, 'body'))}</p>
    <div class="ims${/board/.test(a.imgs[0][0]) ? ' bd' : ''}">${G[k].map((m, j) => `<button data-open="${k}" data-k="${j}" aria-label="${esc(m[1])}"><img loading="lazy" src="assets/${m[0]}" alt="${esc(m[1])}"></button>`).join('')}</div>
-   <div class="stl">${a.py ? (en() ? 'ArcGIS 10.8 → Python (GeoPandas · Rasterio) · <a href="projects/gis.html">project page →</a>' : 'ArcGIS 10.8 → Python（GeoPandas · Rasterio）复现 · <a href="projects/gis.html">项目详情 →</a>') : (en() ? 'ArcGIS 10.8 · undergraduate coursework' : 'ArcGIS 10.8 · 本科课程研究')}${i === 3 ? (en() ? ' · national 1st prize' : ' · 国家级一等奖') : ''}</div></article>`; }).join('');
+   <div class="stl">${a.py ? (en() ? 'ArcGIS 10.8 → Python (GeoPandas · Rasterio)' : 'ArcGIS 10.8 → Python（GeoPandas · Rasterio）复现') : (en() ? 'ArcGIS 10.8 · undergraduate coursework' : 'ArcGIS 10.8 · 本科课程研究')}${i === 3 ? (en() ? ' · national 1st prize' : ' · 国家级一等奖') : ''}</div></article>`; }).join('');
 }
 let hf = 'all';
 function renderHonors() {
@@ -153,13 +154,18 @@ function count(el) {
 }
 function observe() { document.querySelectorAll('.rv:not(.in), .tl').forEach(el => io.observe(el)); }
 
-function renderAll() { renderStatic(); renderStats(); renderMethod(); renderCaps(); renderTimeline(); renderWork(); renderNotes(); renderIntern(); renderAtlas(); renderHonors(); renderAbout(); renderResume(); observe(); }
+function renderAll() { renderStatic(); renderCaps(); renderTimeline(); renderWork(); renderAtlas(); renderHonors(); renderAbout(); renderResume(); observe(); }
 
 /* ---------- modals ---------- */
 let last = null;
 function openM(id) { last = document.activeElement; const m = $(id); m.hidden = false; requestAnimationFrame(() => m.classList.add('open')); document.body.style.overflow = 'hidden'; m.querySelector('[data-close]')?.focus(); }
 function closeM(m) { m.classList.remove('open'); setTimeout(() => { m.hidden = true; if (![...document.querySelectorAll('.modal')].some(x => !x.hidden)) document.body.style.overflow = ''; }, 180); last?.focus?.(); }
 function openCase(id) {
+ if (id === 'tel') {
+  $('caseTag').textContent = `${L(I, 'org')} · ${L(I, 'date')}`; $('caseTitle').textContent = en() ? 'Internship deliveries' : '实习交付复盘';
+  $('caseBody').innerHTML = I.cases.map((c, i) => `<h4 class="sub" style="margin-top:${i ? 22 : 0}px">0${i + 1} · ${esc(L(c, 'title'))}</h4><p class="sum">${esc(L(c, 'one'))}</p><ol class="steps">${(en() ? c.ptsEn : c.ptsZh).map(p => `<li>${esc(p)}</li>`).join('')}</ol>`).join('') + `<p class="bound">${en() ? 'Scope: internal business data; no figures or screenshots are published.' : '事实边界：涉及运营商内部业务数据，不公开具体数字与截图。'}</p>`;
+  openM('caseModal'); return;
+ }
  const w = S.work.find(x => x.id === id), c = w.case, g = w.shots ? gal('w-' + w.id, w.shots) : null;
  $('caseTag').textContent = `${w.num} · ${L(w, 'domain')}`; $('caseTitle').textContent = L(w, 'title');
  $('caseBody').innerHTML = `<p class="sum">${esc(L(c, 'one'))}</p><div class="cg2"><div class="cb"><h4>${T('bg')}</h4><p>${esc(L(c, 'bg'))}</p></div><div class="cb"><h4>${T('ch')}</h4><p>${esc(L(c, 'ch'))}</p></div></div>
@@ -169,7 +175,7 @@ function openCase(id) {
   <table class="mtab">${w.metrics.map(m => `<tr><td>${esc(m[0])}</td><td>${esc(en() ? m[2] : m[1])}</td></tr>`).join('')}</table>
   ${g ? `<h4 class="sub" style="margin-top:18px">${T('shots')}</h4><div class="mshots">${g.map((s, j) => `<button data-open="w-${w.id}" data-k="${j}" aria-label="${esc(s[1])}"><img loading="lazy" src="assets/${s[0]}" alt="${esc(s[1])}"></button>`).join('')}</div>` : `<pre class="term" style="margin-top:14px">${TERM}</pre>`}
   <p class="bound">${esc(L(c, 'boundary'))}</p>
-  <div class="acts" style="margin-top:16px">${w.demo ? `<a class="ab t" href="${w.demo}" target="_blank" rel="noopener">${T('demo')}</a>` : ''}<a class="ab g" href="${GH + w.repo}" target="_blank" rel="noopener">github.com/chengshengsean-debug/${w.repo} ↗</a><a class="ab dt" href="projects/${w.id}.html">${T('detail')}</a></div>`;
+  <div class="acts" style="margin-top:16px">${w.demo ? `<a class="ab t" href="${w.demo}" target="_blank" rel="noopener">${T('demo')}</a>` : ''}<a class="ab g" href="${GH + w.repo}" target="_blank" rel="noopener">github.com/chengshengsean-debug/${w.repo} ↗</a></div>`;
  openM('caseModal');
 }
 let cur = null, ci = 0;
@@ -186,8 +192,6 @@ document.addEventListener('click', e => {
  const tab = t.closest('[data-tab]'); if (tab) { const card = tab.closest('.wk'); card.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b === tab)); card.querySelectorAll('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== tab.dataset.tab); return; }
  const op = t.closest('[data-open]'); if (op) { cur = op.dataset.open; ci = +op.dataset.k; showLb(); openM('lb'); return; }
  const cs = t.closest('[data-case]'); if (cs) { openCase(cs.dataset.case); return; }
- const f0 = t.closest('[data-tf]'); if (f0) { tf = tf === f0.dataset.tf && f0.closest('.wtags') ? 'all' : f0.dataset.tf; renderWork(); document.querySelectorAll('#workList .wk').forEach(el => el.classList.add('in')); document.querySelectorAll('#workList .cnt').forEach(el => el.dataset.done = 1); if (f0.closest('.wtags')) $('work').scrollIntoView({ behavior: 'smooth' }); return; }
- const f1 = t.closest('[data-wf]'); if (f1) { wf = f1.dataset.wf; renderWork(); document.querySelectorAll('#workList .wk').forEach(el => el.classList.add('in')); document.querySelectorAll('#workList .cnt').forEach(el => el.dataset.done = 1); return; }
  const f2 = t.closest('[data-hf]'); if (f2) { hf = f2.dataset.hf; renderHonors(); return; }
  const tn = t.closest('.tn b'); if (tn) { document.querySelector(tn.dataset.href)?.scrollIntoView({ behavior: 'smooth' }); return; }
  if (t.closest('[data-close]')) { closeM(t.closest('.modal')); return; }
@@ -209,6 +213,6 @@ $('theme').onclick = () => { const d = root.dataset.theme === 'dark' ? 'light' :
 addEventListener('scroll', () => $('hdr').classList.toggle('sc', scrollY > 10), { passive: true });
 const links = [...document.querySelectorAll('.nav a')];
 const nio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-['work', 'internship', 'notes', 'atlas', 'honors', 'about'].forEach(id => nio.observe($(id)));
+['work', 'atlas', 'honors', 'about'].forEach(id => nio.observe($(id)));
 renderAll();
 })();
