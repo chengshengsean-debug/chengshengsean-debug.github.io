@@ -13,10 +13,10 @@ const UI = {
   cred: 'M.S. 2027 · University of Leeds 城市数据科学与分析 · QS 世界第 77', pcap: '城乡规划 ’25 → 利兹大学城市数据科学 ’27',
   capKicker: 'Core tech stack & capabilities · 核心技术栈与交付能力', capTags: '<b>立即到岗 · 6 个月</b> Agent 运行时 · RAG · 数据分析 · 空间分析',
   legG: '安徽建筑大学（本科 前 5%）2020.09 – 2025.06', legM: '利兹大学（硕士）2026.09 – 2027.09', tlHint: '带下划线的节点可悬停预览、点击跳转',
-  workTitle: '从指标定义到 Agent 交付。', workSub: '一段运营商 AI 数据分析实习，加上四个 AI 应用项目、三个数据分析 / 建模项目和一个空间分析复现项目；每个都附代码仓库、架构流水线与完整技术复盘。',
+  workTitle: '从指标定义到 Agent 交付。', workSub: '一段运营商 AI 数据分析实习，加上四个 AI 应用项目、三个数据分析 / 建模项目；每个都附代码仓库、架构流水线与完整技术复盘。',
  
   internTitle: '运营商数据与大模型应用落地。', internSub: '三个项目分别对应存量经营、流失挽留与 AI 培训，从多源业务数据出发，交付业务团队可直接使用的名单、报告与训练数据。',
-  atlasTitle: '空间数据分析与规划研究。', atlasSub: '本科阶段的栅格叠加、点模式与空间自相关研究（重庆岸线项目已用 Python 重写复现），以及国家级一等奖规划设计作品。',
+  atlasTitle: '本科阶段的空间分析与规划设计。', atlasSub: '本科期间的空间分析课程研究与规划设计竞赛作品，点击缩略图查看。',
   honTitle: '竞赛荣誉、学业资质与领导力。', honSub: '点击证书查看原件；可按类别筛选。', hAll: '全部', hComp: '竞赛', hAcad: '学业', hLead: '领导力',
   aboutTitle: '从城市规划，走向数据与 AI 应用。', meTag: 'ENTJ? · 城乡规划 ’25 → Leeds ’27', skillsT: '技能矩阵', expT: '教育与实习',
   ctTitle: '好问题，是数据与工程落地的起点。', ctSub: '数据分析 / AI 数据分析 / AI 应用开发（Agent · RAG）实习 · 立即到岗 · 可实习 6 个月 · 城市不限', copy: '复制邮箱', copied: '已复制 ✓',
@@ -29,10 +29,10 @@ const UI = {
   cred: 'M.S. 2027 · University of Leeds · Urban Data Science & Analytics · QS #77', pcap: 'Urban Planning ’25 → Leeds Urban Data Science ’27',
   capKicker: 'Core tech stack & capabilities', capTags: '<b>Available now · 6 months</b> Agent runtime · RAG · analytics · spatial',
   legG: 'Anhui Jianzhu University (BEng, top 5%) 2020.09 – 2025.06', legM: 'University of Leeds (MSc) 2026.09 – 2027.09', tlHint: 'Underlined nodes preview on hover and jump on click',
-  workTitle: 'From metric definitions to shipped agents.', workSub: 'A telecom AI-analytics internship, plus four AI applications, three analytics / modelling projects and one spatial reproduction — each with a repo, pipeline and full case study.',
+  workTitle: 'From metric definitions to shipped agents.', workSub: 'A telecom AI-analytics internship, plus four AI applications, and three analytics / modelling projects — each with a repo, pipeline and full case study.',
  
   internTitle: 'Telecom data and LLM applications in production.', internSub: 'Stock-user growth, churn retention and AI sales coaching — from multi-source business data to lists, reports and training data the business can use.',
-  atlasTitle: 'Spatial data analysis and planning research.', atlasSub: 'Undergraduate work on raster overlay, point patterns and spatial autocorrelation (the Chongqing shoreline study is now rebuilt in Python), plus a national first-prize design.',
+  atlasTitle: 'Undergraduate spatial analysis and planning.', atlasSub: 'Undergraduate spatial-analysis coursework and planning-competition work; click a thumbnail to view.',
   honTitle: 'Competitions, academics and leadership.', honSub: 'Click a certificate to view the original; filter by category.', hAll: 'All', hComp: 'Competitions', hAcad: 'Academic', hLead: 'Leadership',
   aboutTitle: 'From urban planning to data and AI applications.', meTag: 'Urban Planning ’25 → Leeds ’27', skillsT: 'Skills matrix', expT: 'Education & internships',
   ctTitle: 'Good questions are where delivery starts.', ctSub: 'Data analytics / AI data / AI application (agent · RAG) internships · available now · 6 months · any city', copy: 'Copy email', copied: 'Copied ✓',
@@ -109,9 +109,8 @@ function renderWork() {
 }
 function renderAtlas() {
  $('atlasGrid').innerHTML = S.atlas.map((a, i) => { const k = 'a' + i; gal(k, a.imgs);
-  return `<article class="card rv" style="--d:${i % 2}"><div class="ch"><span class="meta">${a.tag}</span><span class="no">0${i + 1}</span></div><h3>${esc(L(a, 'title'))}</h3><p>${esc(L(a, 'body'))}</p>
-   <div class="ims${/board/.test(a.imgs[0][0]) ? ' bd' : ''}">${G[k].map((m, j) => `<button data-open="${k}" data-k="${j}" aria-label="${esc(m[1])}"><img loading="lazy" src="assets/${m[0]}" alt="${esc(m[1])}"></button>`).join('')}</div>
-   <div class="stl">${a.py ? (en() ? 'ArcGIS 10.8 → Python (GeoPandas · Rasterio)' : 'ArcGIS 10.8 → Python（GeoPandas · Rasterio）复现') : (en() ? 'ArcGIS 10.8 · undergraduate coursework' : 'ArcGIS 10.8 · 本科课程研究')}${i === 3 ? (en() ? ' · national 1st prize' : ' · 国家级一等奖') : ''}</div></article>`; }).join('');
+  return `<article class="at rv" style="--d:${i}"><button class="atm" data-open="${k}" data-k="0" aria-label="${esc(G[k][0][1])}"><img loading="lazy" src="assets/${a.imgs[0][0]}" alt="">${a.imgs.length > 1 ? `<span>+${a.imgs.length - 1}</span>` : ''}</button>
+   <div><span class="meta">${a.tag}</span><h4>${esc(L(a, 'title'))}</h4><p>${esc(L(a, 'short'))}${a.repo ? ` <a href="${GH + a.repo}" target="_blank" rel="noopener">${en() ? 'Python version ↗' : 'Python 复现 ↗'}</a>` : ''}</p></div></article>`; }).join('');
 }
 let hf = 'all';
 function renderHonors() {
