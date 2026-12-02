@@ -13,7 +13,7 @@ const UI = {
   cred: 'M.S. 2027 · University of Leeds 城市数据科学与分析 · QS 世界第 77', pcap: '利兹大学城市数据科学硕士，2027 年 9 月毕业',
   capKicker: 'Core tech stack & capabilities · 核心技术栈与交付能力', capTags: '<b>立即到岗 · 6 个月</b> Agent 运行时 · RAG · 数据分析 · 空间分析',
   legG: '安徽建筑大学（本科 前 5%）2020.09 – 2025.06', legM: '利兹大学（硕士）2026.09 – 2027.09', tlHint: '带下划线的节点可悬停预览、点击跳转',
-  workTitle: '开源项目与数据分析', workSub: '4 个 AI 应用开源项目与 3 个数据分析 / 建模项目，均附代码仓库、在线演示与完整技术复盘。',
+  workTitle: 'AI 应用开发与数据分析项目', workSub: '4 个 AI 应用开源项目与 3 个数据分析 / 建模项目，均附代码仓库、在线演示与完整技术复盘。',
  
   internTitle: '实习经历', internSub: '三个子项目分别对应存量经营、流失挽留与 AI 培训，从多源业务数据出发，交付业务团队可直接使用的名单、报告与训练数据。',
   atlasTitle: '本科阶段的空间分析与规划设计', atlasSub: '本科期间的空间分析课程研究与规划设计竞赛作品，点击缩略图查看。',
@@ -29,7 +29,7 @@ const UI = {
   cred: 'M.S. 2027 · University of Leeds · Urban Data Science & Analytics · QS #77', pcap: 'MSc Urban Data Science, University of Leeds — graduating Sept 2027',
   capKicker: 'Core tech stack & capabilities', capTags: '<b>Available now · 6 months</b> Agent runtime · RAG · analytics · spatial',
   legG: 'Anhui Jianzhu University (BEng, top 5%) 2020.09 – 2025.06', legM: 'University of Leeds (MSc) 2026.09 – 2027.09', tlHint: 'Underlined nodes preview on hover and jump on click',
-  workTitle: 'Open-source & analytics projects', workSub: 'Four open-source AI applications and three analytics / modelling projects — each with a repo, pipeline and full case study.',
+  workTitle: 'AI application & data analytics projects', workSub: 'Four open-source AI applications and three analytics / modelling projects — each with a repo, pipeline and full case study.',
  
   internTitle: 'Internship', internSub: 'Stock-user growth, churn retention and AI sales coaching — from multi-source business data to lists, reports and training data the business can use.',
   atlasTitle: 'Undergraduate spatial analysis and planning', atlasSub: 'Undergraduate spatial-analysis coursework and planning-competition work; click a thumbnail to view.',
@@ -105,7 +105,8 @@ function renderIntern() {
  </article>`;
 }
 function renderWork() {
- $('workList').innerHTML = S.work.map(workCard).join('');
+ const grp = (g, zh, enT, n) => `<div class="wgh"><span>${n}</span><b>${en() ? enT : zh}</b><i></i><small>${S.work.filter(w => w.group === g).length} ${en() ? 'projects' : '个项目'}</small></div>` + S.work.filter(w => w.group === g).map(workCard).join('');
+ $('workList').innerHTML = grp('ai', 'AI 应用开发', 'AI application development', 'A') + grp('data', '数据分析 / 建模', 'Data analytics / modelling', 'B');
 }
 function renderAtlas() {
  $('atlasGrid').innerHTML = S.atlas.map((a, i) => { const k = 'a' + i; gal(k, a.imgs);
