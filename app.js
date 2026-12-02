@@ -9,7 +9,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const UI = {
  zh: { brandName: '盛成 · Sheng Cheng', navWork: '精选项目', navIntern: '实习交付', navAtlas: '空间分析', navHonors: '荣誉资质', navAbout: '关于我',
   resume: '一页简历', ctaWork: '浏览精选项目 →', ctaResume: '查看一页简历', name: '盛成 · Sheng Cheng',
-  pill: '<i>利兹大学</i> 2027 届硕士 · 安徽建筑大学 2025 届本科（前 5% · 省优秀毕业生）',
+  pill: '<i>利兹大学</i> 2027 届硕士（QS 77）· 安徽建筑大学 2025 届本科（前 5% · 省优秀毕业生）· 雅思 6.5',
   cred: 'M.S. 2027 · University of Leeds 城市数据科学与分析 · QS 世界第 77', pcap: '城乡规划 ’25 → 利兹大学城市数据科学 ’27',
   capKicker: 'Core tech stack & capabilities · 核心技术栈与交付能力', capTags: '<b>立即到岗 · 6 个月</b> Agent 运行时 · RAG · 数据分析 · 空间分析',
   legG: '安徽建筑大学（本科 前 5%）2020.09 – 2025.06', legM: '利兹大学（硕士）2026.09 – 2027.09', tlHint: '带下划线的节点可悬停预览、点击跳转',
@@ -21,11 +21,11 @@ const UI = {
   aboutTitle: '从城市规划，走向数据与 AI 应用。', meTag: 'ENTJ? · 城乡规划 ’25 → Leeds ’27', skillsT: '技能矩阵', expT: '教育与实习',
   ctTitle: '好问题，是数据与工程落地的起点。', ctSub: '数据分析 / AI 数据分析 / AI 应用开发（Agent · RAG）实习 · 立即到岗 · 可实习 6 个月 · 城市不限', copy: '复制邮箱', copied: '已复制 ✓',
   printPdf: '打印 / 导出 PDF', backTop: '回到顶部 ↑',
-  design: 'THE DESIGN CHOICE', caseOpen: '查看完整技术复盘 ↗', demo: '在线演示 ↗', tabG: '实机界面与图集', tabA: '架构流水线与指标表', zoom: '放大查看 ↗',
+  mRole: '项目类型', mStack: '核心技术', mOut: '关键结果', methodTitle: '我怎么做数据与 AI 项目。', methodSub: '四个习惯贯穿上面所有项目：先口径、再数据、方法互证、可测试交付。', design: 'THE DESIGN CHOICE', caseOpen: '查看完整技术复盘 ↗', demo: '在线演示 ↗', tabG: '实机界面与图集', tabA: '架构流水线与指标表', zoom: '放大查看 ↗',
   bg: '业务背景', ch: '技术挑战', steps: '关键实现', arch: '架构 / 流程', shots: '截图', termTab: 'terminal · offline' },
  en: { brandName: 'Sheng Cheng · 盛成', navWork: 'Work', navIntern: 'Internship', navAtlas: 'Spatial', navHonors: 'Honours', navAbout: 'About',
   resume: 'One-page CV', ctaWork: 'Browse selected work →', ctaResume: 'View one-page CV', name: 'Sheng Cheng · 盛成',
-  pill: '<i>University of Leeds</i> MSc ’27 · Anhui Jianzhu Univ. BEng ’25 (top 5% · Provincial Outstanding Graduate)',
+  pill: '<i>University of Leeds</i> MSc ’27 (QS 77) · Anhui Jianzhu BEng ’25 (top 5%) · IELTS 6.5',
   cred: 'M.S. 2027 · University of Leeds · Urban Data Science & Analytics · QS #77', pcap: 'Urban Planning ’25 → Leeds Urban Data Science ’27',
   capKicker: 'Core tech stack & capabilities', capTags: '<b>Available now · 6 months</b> Agent runtime · RAG · analytics · spatial',
   legG: 'Anhui Jianzhu University (BEng, top 5%) 2020.09 – 2025.06', legM: 'University of Leeds (MSc) 2026.09 – 2027.09', tlHint: 'Underlined nodes preview on hover and jump on click',
@@ -37,7 +37,7 @@ const UI = {
   aboutTitle: 'From urban planning to data and AI applications.', meTag: 'Urban Planning ’25 → Leeds ’27', skillsT: 'Skills matrix', expT: 'Education & internships',
   ctTitle: 'Good questions are where delivery starts.', ctSub: 'Data analytics / AI data / AI application (agent · RAG) internships · available now · 6 months · any city', copy: 'Copy email', copied: 'Copied ✓',
   printPdf: 'Print / PDF', backTop: 'Back to top ↑',
-  design: 'THE DESIGN CHOICE', caseOpen: 'Full case study ↗', demo: 'Live demo ↗', tabG: 'Screens & gallery', tabA: 'Pipeline & metrics', zoom: 'Zoom ↗',
+  mRole: 'Type', mStack: 'Core stack', mOut: 'Outcome', methodTitle: 'How I run data and AI work.', methodSub: 'Four habits behind every project above: definitions first, clean data, cross-checked methods, testable delivery.', design: 'THE DESIGN CHOICE', caseOpen: 'Full case study ↗', demo: 'Live demo ↗', tabG: 'Screens & gallery', tabA: 'Pipeline & metrics', zoom: 'Zoom ↗',
   bg: 'Context', ch: 'Challenge', steps: 'What I built', arch: 'Architecture / flow', shots: 'Screenshots', termTab: 'terminal · offline' }
 };
 UI.zh.meTag = '城乡规划 ’25 → 利兹 城市数据科学 ’27';
@@ -94,20 +94,25 @@ function renderTimeline() {
   <div class="pv"><img src="${t.img}" alt="" loading="lazy"></div></div>`).join('');
 }
 
+const pipe = w => `<ol class="pipe">${w.stages.map((st, i) => `<li><i>${String(i + 1).padStart(2, '0')}</i><b>${esc(en() ? st[1] : st[0])}</b><small>${esc(en() ? '' : st[1])}</small></li>`).join('')}</ol>`;
+function renderStats() { $('stats').innerHTML = S.stats.map(x => `<div class="sx"><b class="cnt">${esc(x.v)}</b><span>${esc(en() ? x.en : x.zh)}</span></div>`).join(''); }
+function renderMethod() { $('methodGrid').innerHTML = S.method.map((m, i) => `<article class="mc rv" style="--d:${i}"><span class="mn">${m.n}</span><h3>${esc(en() ? m.en : m.zh)}</h3><p>${esc(en() ? m.dEn : m.dZh)}</p></article>`).join(''); }
 let wf = 'all';
 function workCard(w) {
  const k = 'w-' + w.id, g = w.shots ? gal(k, w.shots) : null;
- const gallery = w.term ? `<pre class="term">${TERM}</pre>` :
+ const gallery = !g ? `<pre class="term">${TERM}</pre>` :
   `<button class="stage${/\.png$/.test(g[0][0]) && !/_ui/.test(g[0][0]) ? ' ct' : ''}" data-open="${k}" data-k="0"><img loading="lazy" src="assets/${g[0][0]}" alt="${esc(g[0][1])}"><span class="ov"><span>${esc(g[0][1])}</span><em>${T('zoom')}</em></span></button>
    ${g.length > 1 ? `<div class="th">${g.map((s, j) => `<button data-t="${j}" aria-current="${j === 0}" aria-label="${esc(s[1])}"><img loading="lazy" src="assets/${s[0]}" alt=""><span>${j + 1}/${g.length}</span></button>`).join('')}</div>` : ''}`;
  return `<article class="wk rv" data-grp="${w.group}" data-k="${k}" ${wf !== 'all' && wf !== w.group ? 'hidden' : ''}>
   <div><div class="meta">${esc(L(w, 'domain'))} · ${w.num}</div><h3>${esc(L(w, 'title'))}</h3><p class="sum">${esc(L(w, 'question'))}</p>
+   <div class="ms"><div><span>${T('mRole')}</span><b>${esc(L(w, 'role'))}</b></div><div><span>${T('mStack')}</span><b>${esc(w.chips.slice(0, 3).join(' · '))}</b></div><div><span>${T('mOut')}</span><b>${esc(L(w, 'out'))}</b></div></div>
    <div class="dc"><span>${T('design')}</span><p>${esc(L(w, 'design'))}</p></div>
+   <ul class="hls">${w.hl.map(h => `<li>${esc(en() ? h[1] : h[0])}</li>`).join('')}</ul>
    <div class="big">${w.metrics.slice(0, 2).map(m => `<div><b class="cnt">${esc(m[0])}</b><small>${esc(en() ? m[2] : m[1])}</small></div>`).join('')}</div>
    <div class="acts"><button class="ab" data-case="${w.id}">${T('caseOpen')}</button>${w.demo ? `<a class="ab t" href="${w.demo}" target="_blank" rel="noopener">${T('demo')}</a>` : ''}<a class="ab g" href="${GH + w.repo}" target="_blank" rel="noopener">GitHub ↗</a></div></div>
-  <div><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${w.term ? T('termTab') : T('tabG')}</button><button role="tab" aria-selected="false" data-tab="a">${T('tabA')}</button></div>
+  <div><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${T('tabG')}</button><button role="tab" aria-selected="false" data-tab="a">${T('tabA')}</button></div>
    <div class="pane" data-pane="g">${gallery}</div>
-   <div class="pane" data-pane="a" hidden><div class="dg">${DIAG[w.diagram]}</div><table class="mtab">${w.metrics.map(m => `<tr><td>${esc(m[0])}</td><td>${esc(en() ? m[2] : m[1])}</td></tr>`).join('')}<tr><td>✓</td><td>${esc(L(w, 'status'))}</td></tr></table><div class="chips">${w.chips.map(c => `<span>${esc(c)}</span>`).join('')}</div></div></div>
+   <div class="pane" data-pane="a" hidden>${pipe(w)}${w.term ? `<pre class="term" style="margin-top:12px">${TERM}</pre>` : ''}<table class="mtab">${w.metrics.map(m => `<tr><td>${esc(m[0])}</td><td>${esc(en() ? m[2] : m[1])}</td></tr>`).join('')}<tr><td>✓</td><td>${esc(L(w, 'status'))}</td></tr></table><div class="chips">${w.chips.map(c => `<span>${esc(c)}</span>`).join('')}</div></div></div>
  </article>`;
 }
 function renderWork() {
@@ -143,7 +148,7 @@ function renderResume() {
  const P = S.profile, E = en(), sec = (t, h) => `<h2>${t}</h2>${h}`;
  const item = (a, b, ul) => `<div class="ri"><b>${esc(a)}</b><span>${esc(b)}</span></div>${ul ? `<ul>${ul.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
  $('resumeSheet').innerHTML = `<div class="rs"><div class="rh"><div><h1>${E ? 'Sheng Cheng 盛成' : '盛成 Sheng Cheng'}</h1><div>${E ? 'Data Analytics / AI Application Engineering · available now · 6 months · any city' : '求职意向：数据分析 / AI 应用开发 · 立即到岗 · 可实习 6 个月 · 全国可到岗'}</div></div><small>${P.phone} · ${P.email}<br>${P.github.replace('https://', '')}</small></div>
-  ${sec(E ? 'Education' : '教育背景', item(E ? 'University of Leeds · MSc Urban Data Science & Analytics (QS #77)' : '利兹大学 · 城市数据科学与分析（硕士，QS 世界第 77）', '2026.09 – 2027.09') + item(E ? 'Anhui Jianzhu University · BEng Urban Planning · top 5% · Provincial Outstanding Graduate' : '安徽建筑大学 · 城乡规划（本科）· GPA 前 5% · 安徽省优秀毕业生', '2020.09 – 2025.06'))}
+  ${sec(E ? 'Education' : '教育背景', item(E ? 'University of Leeds · MSc Urban Data Science & Analytics (QS #77)' : '利兹大学 · 城市数据科学与分析（硕士，QS 世界第 77）', '2026.09 – 2027.09') + item(E ? 'Anhui Jianzhu University · BEng Urban Planning · top 5% · Provincial Outstanding Graduate' : '安徽建筑大学 · 城乡规划（本科）· GPA 前 5% · 安徽省优秀毕业生', '2020.09 – 2025.06') + `<div>${E ? 'IELTS Academic 6.5' : '雅思 IELTS 6.5'}</div>`)}
   ${sec(E ? 'Internship' : '实习经历', item(L(S.internship, 'org'), L(S.internship, 'date'), S.internship.cases.map(c => `${L(c, 'title')}：${L(c, 'one')}`)) + S.about.exp.slice(2, 4).map(e => item(L(e, 'title'), L(e, 'date'), [L(e, 'note')])).join(''))}
   ${sec(E ? 'Projects' : '项目经历', S.work.slice(0, 6).map(w => item(L(w, 'title'), 'github.com/chengshengsean-debug/' + w.repo, [L(w.case, 'one'), L(w, 'status')])).join(''))}
   ${sec(E ? 'Skills' : '技能', `<ul>${S.about.skills.map(s => `<li><b>${esc(E ? s[1] : s[0])}</b>：${esc(s[2])}</li>`).join('')}</ul>`)}
@@ -165,7 +170,7 @@ function count(el) {
 }
 function observe() { document.querySelectorAll('.rv:not(.in), .tl').forEach(el => io.observe(el)); }
 
-function renderAll() { renderStatic(); renderCaps(); renderTimeline(); renderWork(); renderIntern(); renderAtlas(); renderHonors(); renderAbout(); renderResume(); observe(); }
+function renderAll() { renderStatic(); renderStats(); renderMethod(); renderCaps(); renderTimeline(); renderWork(); renderIntern(); renderAtlas(); renderHonors(); renderAbout(); renderResume(); observe(); }
 
 /* ---------- modals ---------- */
 let last = null;
@@ -176,7 +181,7 @@ function openCase(id) {
  $('caseTag').textContent = `${w.num} · ${L(w, 'domain')}`; $('caseTitle').textContent = L(w, 'title');
  $('caseBody').innerHTML = `<p class="sum">${esc(L(c, 'one'))}</p><div class="cg2"><div class="cb"><h4>${T('bg')}</h4><p>${esc(L(c, 'bg'))}</p></div><div class="cb"><h4>${T('ch')}</h4><p>${esc(L(c, 'ch'))}</p></div></div>
   <div class="dc"><span>${T('design')}</span><p>${esc(L(w, 'design'))}</p></div>
-  <h4 class="sub">${T('arch')}</h4><div class="dg">${DIAG[w.diagram]}</div>
+  <h4 class="sub">${T('arch')}</h4>${pipe(w)}<div class="dg" style="margin-top:10px">${DIAG[w.diagram]}</div>
   <h4 class="sub" style="margin-top:18px">${T('steps')}</h4><ol class="steps">${(en() ? c.stepsEn : c.stepsZh).map(s => `<li>${esc(s)}</li>`).join('')}</ol>
   <table class="mtab">${w.metrics.map(m => `<tr><td>${esc(m[0])}</td><td>${esc(en() ? m[2] : m[1])}</td></tr>`).join('')}</table>
   ${g ? `<h4 class="sub" style="margin-top:18px">${T('shots')}</h4><div class="mshots">${g.map((s, j) => `<button data-open="w-${w.id}" data-k="${j}" aria-label="${esc(s[1])}"><img loading="lazy" src="assets/${s[0]}" alt="${esc(s[1])}"></button>`).join('')}</div>` : `<pre class="term" style="margin-top:14px">${TERM}</pre>`}

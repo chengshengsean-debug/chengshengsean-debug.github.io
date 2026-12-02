@@ -15,6 +15,20 @@ window.SITE = {
     portrait: "assets/portrait.jpg"
   },
 
+  stats: [
+    { v: "516", zh: "MiniClaw 自动化测试", en: "MiniClaw tests" },
+    { v: "161", zh: "学习伙伴后端测试", en: "tutor backend tests" },
+    { v: "90,189", zh: "A/B 实验玩家", en: "A/B test players" },
+    { v: "5.26M", zh: "Yelp 评论分析", en: "Yelp reviews analysed" },
+    { v: "7", zh: "个开源仓库", en: "public repos" },
+    { v: "5", zh: "个在线 Demo", en: "live demos" }
+  ],
+  method: [
+    { n: "01", zh: "定义问题与口径", en: "Frame the question", dZh: "先和业务对齐「要回答什么」，写清指标定义、时间窗与人群口径，再动数据。", dEn: "Agree on the question, then write down metric definitions, windows and cohorts before touching data." },
+    { n: "02", zh: "把数据弄干净", en: "Make the data trustworthy", dZh: "缺失、异常、编码陷阱逐个排查：Yelp 的 \"None\" 字符串、车险的缺失即信号都在这一步发现。", dEn: "Hunt missing values, outliers and encoding traps — the Yelp \"None\" string and insurance missingness were caught here." },
+    { n: "03", zh: "方法服务于结论", en: "Methods that fit", dZh: "按数据形态选方法，并用第二种方法交叉验证：z 检验配 Bootstrap，AUC 配留出集。", dEn: "Choose methods for the data shape and cross-check with a second one: z-test with bootstrap, AUC with a frozen hold-out." },
+    { n: "04", zh: "可测试地交付", en: "Ship it testable", dZh: "Agent 与 RAG 先写离线测试和评测，再接真实模型；每个结论都标出事实边界。", dEn: "For agents and RAG, offline tests and evals come before real models; every claim states its boundary." }
+  ],
   pillars: [
     { v: "516", zh: "MiniClaw 自动化测试通过", en: "MiniClaw tests passing" },
     { v: "161 + 4/4", zh: "学习伙伴后端测试 + 评估门禁", en: "Tutor backend tests + eval gate" },
@@ -54,10 +68,13 @@ window.SITE = {
       questionEn: "How do you make a course tutor answer only with evidence, recover before refusing, and turn every turn into learner state for personalised teaching?",
       statusZh: "pytest 161 passed / 2 skipped · eval 4/4 · Docker + CI", statusEn: "pytest 161 passed / 2 skipped · eval 4/4 · Docker + CI",
       designZh: "先把「证据不足」当成一等公民：给重生成路径单独计数并设上限，用「始终无引用」的回归用例锁住；再把课程内容全部经 CoursePack 注入，引擎零课程硬编码。", designEn: "Treat insufficient evidence as a first-class path: cap regeneration with its own counter and lock it with an always-uncited regression test; inject all course content via CoursePack so the engine has zero course-specific code.",
+      roleZh: "个人项目 · 全栈", roleEn: "Personal \u00b7 full-stack", outZh: "161 测试 · 4/4 评估", outEn: "161 tests \u00b7 4/4 eval",
+      hl: [["LangGraph 条件路由：有据回答 / 改写重检 / 主动拒答三条路径", "LangGraph routing: cite / rewrite-and-retry / refuse"], ["修复测试替身掩盖的重生成死循环，加计数上限与回归用例", "Fixed an unbounded regeneration loop hidden by a test double"], ["CoursePack 注入课程内容，引擎零课程硬编码", "CoursePack injection: zero course code in the engine"]],
+      stages: [["问题", "question"], ["路由", "router"], ["检索", "retrieve"], ["证据检查", "evidence_check"], ["改写重检", "rewrite ×2"], ["引用 / 拒答", "cite / refuse"], ["学习者更新", "learner_update"]],
       chips: ["LangGraph StateGraph", "Chroma", "FastAPI", "SQLModel", "React 19", "SSE"],
       metrics: [["161", "后端测试通过", "backend tests"], ["4/4", "QA 评估门禁", "QA eval gate"], ["14", "知识点", "topics"], ["42", "预置题", "questions"]],
       repo: "ai-agent-course-tutor", demo: "demos/tutor/",
-      shots: [["tutor_trace.jpg", "Agent Trace：证据不足 → 改写查询 → 重检索 → 主动拒答（Mock 模型）", "Agent trace: insufficient → rewrite → re-retrieve → refuse (mock model)"],
+      shots: [["demo-tutor.jpg", "在线 Demo：检索 → 证据检查 → 改写 → 拒答，右侧实时 Trace 与掌握度", "Live demo: retrieve → check → rewrite → refuse with live trace and mastery"], ["tutor_trace.jpg", "Agent Trace：证据不足 → 改写查询 → 重检索 → 主动拒答（Mock 模型）", "Agent trace: insufficient → rewrite → re-retrieve → refuse (mock model)"],
               ["tutor_insight.jpg", "讲师端教学洞察：知识点掌握度矩阵（演示数据）", "Instructor insights: topic mastery matrix (demo data)"],
               ["tutor_train.jpg", "训练闭环：按 Rubric 多维批改并更新掌握度（Mock 批改）", "Training loop: rubric grading updates mastery (mock grader)"]],
       diagram: "tutor",
@@ -92,9 +109,13 @@ window.SITE = {
       questionEn: "Without any agent framework or vendor SDK, how do you hand-write a runtime whose edits are isolated, permissions approved, crashes recoverable and every step auditable?",
       statusZh: "pytest 516 passed / 1 skipped · evals 10/10 · 运行时仅依赖 httpx", statusEn: "pytest 516 passed / 1 skipped · evals 10/10 · httpx is the only runtime dependency",
       designZh: "权限按「能力声明」而不是工具名判定；改动先进沙箱副本，/apply 才原子写回；未完成的非幂等调用恢复前必须人工批准。", designEn: "Decide permissions from declared capabilities, not tool names; edits land in a sandbox copy and are written back atomically only on /apply; unfinished non-idempotent calls need human approval before replay.",
+      roleZh: "个人项目 · 运行时", roleEn: "Personal \u00b7 runtime", outZh: "516 测试 · 10/10 评测", outEn: "516 tests \u00b7 10/10 evals",
+      hl: [["能力声明 → ALLOW / ASK / DENY，后台任务自动收紧", "Capabilities → ALLOW / ASK / DENY; background runs tighten"], ["沙箱副本 + /apply 原子写回，源码零改动", "Sandbox copy + atomic /apply; source untouched"], ["Checkpoint 配对检测 + 幂等声明，非幂等重放需审批", "Checkpoint pairing + idempotency; approval before replay"]],
+      stages: [["终端输入", "REPL"], ["状态机", "AgentLoop"], ["上下文预算", "Context"], ["SSE 流", "stream"], ["权限策略", "Policy"], ["沙箱执行", "Sandbox"], ["审批写回", "/apply"]],
       chips: ["Agent Loop", "Capability Policy", "Sandbox Diff", "Checkpoint", "SSE", "Evals"],
       metrics: [["516", "自动化测试", "tests"], ["10/10", "离线评测", "offline evals"], ["1", "运行时依赖", "runtime dep"], ["~9.8k", "行 Python", "lines of Python"]],
       repo: "miniclaw-agent-harness", demo: "demos/miniclaw/", term: true,
+      shots: [["demo-claw.jpg", "在线 Demo：能力矩阵、审批弹窗、沙箱 Diff 与事件流", "Live demo: capability matrix, approval modal, sandbox diff, event store"]],
       diagram: "miniclaw",
       case: {
         oneZh: "形态类似 Claude Code 的终端通用 Agent：Agent Loop、Tool Runtime、Context 预算、Memory、Planning、Permission、Sandbox、Skills、Subagent、Scheduler、MCP 客户端、Tracing 与 Evals 全部由仓库代码实现。",
@@ -127,10 +148,13 @@ window.SITE = {
       questionEn: "How can one agent plug into heterogeneous tool servers so that adding a tool never touches the main loop and one failing server never takes the agent down?",
       statusZh: "19 个离线端到端测试 · 50 并发会话隔离验证 · CI", statusEn: "19 offline end-to-end tests · isolation verified under 50 concurrent sessions · CI",
       designZh: "每个工具一个独立 MCP Server，配置注册、挂掉即跳过；用非流式调用换多步工具链稳定性，用 session_id 做 thread_id 隔离会话。", designEn: "One MCP server per tool, registered by config and skipped when down; trade streaming for multi-step stability and use session_id as thread_id for isolation.",
+      roleZh: "个人项目 · 全栈", roleEn: "Personal \u00b7 full-stack", outZh: "19 测试 · 50 并发", outEn: "19 tests \u00b7 50 concurrent",
+      hl: [["每个工具一个 MCP Server，新增工具零改动主链路", "One MCP server per tool; zero loop changes"], ["自研天气 / 文件服务：超时与错误转换、路径沙箱", "Custom weather & file servers with error mapping and sandbox"], ["session_id 作 thread_id，同会话加锁、跨会话并发", "session_id as thread_id; locked per session"]],
+      stages: [["Vue 3", "UI"], ["FastAPI", "/chat"], ["ReAct", "LangGraph"], ["工具选择", "tool call"], ["MCP 服务", "servers"], ["观察", "observe"], ["回答", "answer"]],
       chips: ["LangGraph", "MCP", "Qwen", "FastAPI", "Vue 3", "pytest"],
       metrics: [["19", "端到端测试", "e2e tests"], ["50", "并发会话验证", "concurrent sessions"], ["3", "MCP 工具服务", "MCP servers"], ["0", "新增工具改动主链路", "loop changes per new tool"]],
       repo: "mcp-react-agent", demo: "demos/mcp-agent/",
-      shots: [["mcp_ui.png", "一次请求触发 get_weather_tips → write_file 两次真实 MCP 调用（离线测试模型）", "One request triggers two real MCP calls, get_weather_tips → write_file (offline test model)"]],
+      shots: [["demo-mcp.jpg", "在线 Demo：关停某个 MCP 服务后自动跳过、路径越界被拦截", "Live demo: a down server is skipped; path escape is blocked"], ["mcp_ui.png", "一次请求触发 get_weather_tips → write_file 两次真实 MCP 调用（离线测试模型）", "One request triggers two real MCP calls, get_weather_tips → write_file (offline test model)"]],
       diagram: "mcp",
       case: {
         oneZh: "通义千问 + LangGraph ReAct Agent，通过 MCP 统一接入天气、文件写入、高德地图等工具，FastAPI 后端 + Vue 3 前端全栈交付。",
@@ -163,10 +187,13 @@ window.SITE = {
       questionEn: "With messy private documents and an unreliable cloud embedding API, how do you keep answers traceable, the service degradable and weak recalls out of the LLM?",
       statusZh: "18 个 pytest 用例跑在真实 Milvus Lite 与真实文件上 · CI", statusEn: "18 pytest cases on real Milvus Lite and real files · CI",
       designZh: "按内容而非扩展名识别格式；云端 + 本地双向量 + 60 s 熔断保证可用；低于余弦阈值的片段一律不进大模型。", designEn: "Sniff format by content, not extension; dual cloud/local vectors with a 60 s breaker keep it available; chunks below the cosine threshold never reach the LLM.",
+      roleZh: "个人项目 · 全栈", roleEn: "Personal \u00b7 full-stack", outZh: "18 测试 · 可溯源", outEn: "18 tests \u00b7 traceable",
+      hl: [["按内容嗅探格式：PDF 页码 / DOCX 标题 / CSV 行", "Content sniffing keeps pages, headings and rows"], ["云端 + 本地双向量，60 s 熔断自动降级", "Dual vectors with a 60 s circuit breaker"], ["余弦阈值拦截低质量召回，引用一键回原文", "Cosine gate on recall; citations jump to source"]],
+      stages: [["上传", "upload"], ["格式识别", "sniff"], ["整句切分", "chunk"], ["双向量", "embed ×2"], ["Milvus", "index"], ["阈值拦截", "gate"], ["带引用回答", "cite"]],
       chips: ["Milvus", "Flask", "DashScope / Qwen", "sentence-transformers", "Vue 3"],
       metrics: [["18", "pytest 用例", "tests"], ["2", "套向量（云 + 本地）", "vector sets"], ["60s", "熔断冷却", "circuit breaker"], ["4", "文档格式", "file formats"]],
       repo: "milvus-rag-qa", demo: "demos/rag-kb/",
-      shots: [["rag_ui.png", "点击引用 [1]，高亮 PDF 第 2 页原文", "Clicking citation [1] highlights page 2 of the PDF"]],
+      shots: [["demo-rag.jpg", "在线 Demo：浏览器内真实检索、阈值拦截与引用定位", "Live demo: real in-browser retrieval, threshold gate and citations"], ["rag_ui.png", "点击引用 [1]，高亮 PDF 第 2 页原文", "Clicking citation [1] highlights page 2 of the PDF"]],
       diagram: "rag",
       case: {
         oneZh: "上传 PDF / DOCX / TXT / CSV → 解析、整句切分、向量化入 Milvus → 检索、置信度拦截 → 通义千问带引用作答，引用可点回原文页码或行号。",
@@ -199,10 +226,13 @@ window.SITE = {
       questionEn: "Should the first gate move from level 30 to level 40?",
       statusZh: "7 日留存显著下降 0.82pp（p = 0.002）· 建议不上线", statusEn: "7-day retention down 0.82pp (p = 0.002) · do not ship",
       designZh: "先做 SRM 再看结果；比例指标用 z 检验 + Newcombe CI，长尾指标换 Mann-Whitney U；「不显著」先算功效再下结论。", designEn: "Check SRM before reading results; z-test with Newcombe CI for proportions, Mann-Whitney U for long tails; compute power before calling anything non-significant.",
+      roleZh: "个人项目 · 实验分析", roleEn: "Personal \u00b7 experimentation", outZh: "不上线 · p = 0.002", outEn: "no ship \u00b7 p = 0.002",
+      hl: [["先 SRM 后结论：49.6% / 50.4%，p = 0.009", "SRM first: 49.6 / 50.4, p = 0.009"], ["z 检验 + Newcombe CI + 5000 次 Bootstrap 交叉验证", "z-test + Newcombe CI + 5,000 bootstraps"], ["1 日留存功效仅 43%：不显著 ≠ 没影响", "D1 power only 43%: non-significant ≠ no effect"]],
+      stages: [["数据校验", "validate"], ["SRM", "χ²"], ["比例检验", "z + CI"], ["Bootstrap", "×5000"], ["长尾检验", "MWU"], ["功效 / MDE", "power"], ["决策", "decide"]],
       chips: ["SciPy", "statsmodels", "Bootstrap", "Power / MDE", "Hash bucketing"],
       metrics: [["90,189", "名玩家", "players"], ["−0.82pp", "7 日留存", "D7 retention"], ["0.002", "p 值", "p-value"], ["43%", "1 日留存功效", "D1 power"]],
       repo: "cookie-cats-ab-test", demo: "demos/ab-test/",
-      shots: [["ab_02_bootstrap_retention.png", "Bootstrap 留存差异分布", "Bootstrap retention differences"], ["ab_01_eda.png", "数据概览", "EDA"], ["ab_04_power_curve.png", "功效曲线", "Power curve"]],
+      shots: [["demo-ab.jpg", "在线 Demo：改数字即可实时重算 p 值、置信区间、功效与 MDE", "Live demo: recompute p, CIs, power and MDE as you type"], ["ab_02_bootstrap_retention.png", "Bootstrap 留存差异分布", "Bootstrap retention differences"], ["ab_01_eda.png", "数据概览", "EDA"], ["ab_04_power_curve.png", "功效曲线", "Power curve"]],
       diagram: "ab",
       case: {
         oneZh: "主指标 7 日留存、次要指标 1 日留存、护栏指标 14 天游戏局数，走完 SRM → 检验 → Bootstrap → 功效 / MDE → Hash 分流的完整实验流程。",
@@ -234,6 +264,9 @@ window.SITE = {
       questionEn: "On anonymised features with a 1:26 class ratio, how do you get a claim probability whose evaluation can be trusted and that is usable for risk tiers?",
       statusZh: "留出集 AUC 0.627 · Top-10% 理赔率 2.0×", statusEn: "Hold-out AUC 0.627 · top-10% claim rate 2.0×",
       designZh: "先冻结 20% 留出集，所有编码与采样只在训练折内发生；用 AUC / AUPRC / Gini 而不是准确率评估。", designEn: "Freeze a 20% hold-out first and keep every encoding and resampling step inside training folds; judge with AUC / AUPRC / Gini, never accuracy.",
+      roleZh: "个人项目 · 建模", roleEn: "Personal \u00b7 modelling", outZh: "AUC 0.627 · 2.0×", outEn: "AUC 0.627 \u00b7 2.0\u00d7",
+      hl: [["识别「先 SMOTE 再交叉验证」泄露：0.855 → 0.627", "Caught a SMOTE-before-CV leak: 0.855 → 0.627"], ["缺失即信号：保留为独立类别 + 缺失标记", "Missingness as signal: own category + flag"], ["折内目标编码 + 两轮筛选，60 → 16 特征", "In-fold target encoding; 60 → 16 features"]],
+      stages: [["元数据", "metadata"], ["冻结留出集", "hold-out"], ["缺失处理", "missing"], ["折内编码", "TE"], ["特征筛选", "16"], ["10 折 XGB", "XGBoost"], ["概率校准", "calibrate"]],
       chips: ["XGBoost", "scikit-learn", "imbalanced-learn", "Target encoding", "Calibration"],
       metrics: [["595k", "训练保单", "training policies"], ["0.627", "留出集 AUC", "hold-out AUC"], ["2.0×", "Top-10% 理赔率", "top-10% lift"], ["16", "最终特征", "final features"]],
       repo: "insurance-claim-prediction",
@@ -269,6 +302,9 @@ window.SITE = {
       questionEn: "Across 5.26M reviews, what should a review platform care about: are ratings trustworthy, who produces content, what do bad reviews say?",
       statusZh: "免费 Colab 约 6 分钟跑完全量 · 修复精英用户分组颠倒 bug", statusEn: "Full run in ~6 min on free Colab · fixed an inverted elite-user grouping bug",
       designZh: "统计量用全量精确算、文本用固定种子抽样；每个发现都翻译成平台或商户能执行的动作。", designEn: "Exact statistics on the full data, fixed-seed samples for text; every finding is translated into an action for the platform or merchant.",
+      roleZh: "个人项目 · 分析", roleEn: "Personal \u00b7 analytics", outZh: "5 个业务视角", outEn: "5 business angles",
+      hl: [["3.5 GB 分块读取，免费 Colab 约 6 分钟跑完", "3.5 GB chunked; ~6 min on free Colab"], ["发现 elite 字段 \"None\" 导致分组颠倒", "Found the \"None\" string inverting user groups"], ["log-odds + VADER + 二元词组网络读懂差评", "log-odds, VADER and bigram networks on complaints"]],
+      stages: [["读取", "load"], ["清洗", "clean"], ["供给", "supply"], ["内容", "content"], ["用户", "users"], ["时间", "time"], ["单店口碑", "store"]],
       chips: ["pandas", "seaborn", "folium", "NLTK / VADER", "TextBlob", "NetworkX"],
       metrics: [["5.26M", "条评论", "reviews"], ["68%", "评论来自前 10% 用户", "from top-10% users"], ["2.7×", "精英用户有用票", "elite useful votes"], ["0.31–0.38", "情感与星级相关", "sentiment-star ρ"]],
       repo: "yelp-review-analytics",
@@ -360,6 +396,7 @@ window.SITE = {
     { cat: "acad", levelZh: "省级", levelEn: "Provincial", titleZh: "2025 届安徽省普通高等学校优秀毕业生", titleEn: "Anhui Provincial Outstanding Graduate (2025)", metaZh: "2025.04", metaEn: "2025.04", img: "cert-youxiu.jpg" },
     { cat: "acad", levelZh: "学业", levelEn: "Academic", titleZh: "本科 GPA 专业前 5%", titleEn: "Top 5% GPA in cohort", metaZh: "安徽建筑大学 · 城乡规划", metaEn: "Anhui Jianzhu University" },
     { cat: "lead", levelZh: "领导力", levelEn: "Leadership", titleZh: "班长 · 优秀学生干部 · 三好学生", titleEn: "Class monitor · Outstanding Student Leader · Merit Student", metaZh: "多次获得校级奖学金、社会奖学金", metaEn: "Multiple university and corporate scholarships" },
+    { cat: "acad", levelZh: "语言", levelEn: "Language", titleZh: "雅思 IELTS 总分 6.5", titleEn: "IELTS Academic 6.5 overall", metaZh: "可使用英文阅读论文、文档与完成课程汇报", metaEn: "Working English for papers, docs and presentations" },
     { cat: "acad", levelZh: "学业", levelEn: "Academic", titleZh: "利兹大学 · 城市数据科学与分析硕士", titleEn: "MSc Urban Data Science & Analytics, University of Leeds", metaZh: "QS 世界大学排名第 77 · 2027.09 毕业", metaEn: "QS World #77 · graduating 2027.09" }
   ],
 
@@ -383,11 +420,11 @@ window.SITE = {
       ["空间分析", "Spatial analysis", "ArcGIS / QGIS · 核密度 · 空间自相关 · 栅格叠加 · AHP · folium"]
     ],
     exp: [
-      { dateZh: "2026.09 – 2027.09", dateEn: "2026.09 – 2027.09", titleZh: "University of Leeds · 城市数据科学与分析（硕士）", titleEn: "University of Leeds · MSc Urban Data Science & Analytics", noteZh: "QS 世界第 77", noteEn: "QS World #77" },
+      { dateZh: "2026.09 – 2027.09", dateEn: "2026.09 – 2027.09", titleZh: "University of Leeds · 城市数据科学与分析（硕士）", titleEn: "University of Leeds · MSc Urban Data Science & Analytics", noteZh: "QS 世界第 77 · 雅思 6.5 · 空间数据科学、机器学习、城市分析", noteEn: "QS World #77 · IELTS 6.5 · spatial data science, ML, urban analytics" },
       { dateZh: "2026.07 – 2026.09", dateEn: "2026.07 – 2026.09", titleZh: "中国电信 · AI 数据分析师（实习）", titleEn: "China Telecom · AI Data Analyst (intern)", noteZh: "价值分层 · 流失归因 · AI 陪练平台", noteEn: "Value segmentation · churn · AI coaching" },
       { dateZh: "2024.10 – 2024.12", dateEn: "2024.10 – 2024.12", titleZh: "安徽省城乡规划设计研究院 · 数据分析（实习）", titleEn: "Anhui Urban & Rural Planning Institute · Data intern", noteZh: "5000+ 无人机影像结构化，厘米级三维实景模型；300+ 文保单位可检索数据库", noteEn: "5,000+ drone images; cm-level 3D model; 300+ heritage-site database" },
       { dateZh: "2022.07 – 2022.09", dateEn: "2022.07 – 2022.09", titleZh: "池州市规划勘察设计研究总院 · 数据分析（实习）", titleEn: "Chizhou Planning & Survey Institute · Data intern", noteZh: "ArcGIS 二 / 三调图斑 ETL 与核查，10 幅变化专题图；人口密度、服务半径、可达性空间评估", noteEn: "ArcGIS land-survey ETL & QA, 10 change maps; accessibility-based spatial assessment" },
-      { dateZh: "2020.09 – 2025.06", dateEn: "2020.09 – 2025.06", titleZh: "安徽建筑大学 · 城乡规划（本科）", titleEn: "Anhui Jianzhu University · BEng Urban Planning", noteZh: "GPA 前 5% · 安徽省优秀毕业生", noteEn: "Top 5% · Provincial Outstanding Graduate" }
+      { dateZh: "2020.09 – 2025.06", dateEn: "2020.09 – 2025.06", titleZh: "安徽建筑大学 · 城乡规划（本科）", titleEn: "Anhui Jianzhu University · BEng Urban Planning", noteZh: "GPA 前 5% · 安徽省优秀毕业生 · 毕业设计：合肥新站区磨店老街控制性详细规划", noteEn: "Top 5% · Provincial Outstanding Graduate · thesis: regulatory plan for Modian Old Street, Hefei" }
     ]
   }
 };

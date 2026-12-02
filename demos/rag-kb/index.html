@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RAG 知识库问答 · Demo</title><link rel="stylesheet" href="../base.css">
+<title>RAG 知识库问答 · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css">
 <style>
 .wrap{display:grid;grid-template-columns:280px minmax(0,1fr) 340px;min-height:calc(100vh - 82px)}
 .col{border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0}.col:last-child{border-right:0}
@@ -13,18 +13,18 @@
 .ctrl label{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .msgs{flex:1;overflow:auto;padding:14px;display:grid;gap:12px;align-content:start}
 .m{max-width:88%;padding:10px 12px;border:1px solid var(--ln);background:var(--pn);font-size:14px}
-.m.u{justify-self:end;background:#1f3b44;border-color:#2f5560}
+.m.u{justify-self:end;background:var(--ts);border-color:rgba(31,111,139,.25)}
 .m .st{font:500 11px var(--mono);margin-bottom:4px}
-.cite{display:inline-block;font:500 11px var(--mono);background:var(--or);color:#fff;padding:0 5px;margin:0 2px;cursor:pointer;border:0}
+.cite{display:inline-block;font:600 11px var(--mono);background:var(--tl);border-radius:4px;color:#fff;padding:0 5px;margin:0 2px;cursor:pointer;border:0}
 .ask{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}.ask input{flex:1}
 .sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
 .sug button{font-size:12px;border:1px solid var(--ln);background:var(--pn);padding:3px 9px}
 .hits{overflow:auto;padding:10px;display:grid;gap:8px;align-content:start}
 .hit{border:1px solid var(--ln);background:var(--pn);padding:8px 10px;font-size:13px}
-.hit.on{border-color:var(--or);box-shadow:0 0 0 2px rgba(223,122,44,.25)}
+.hit.on{border-color:var(--or);box-shadow:0 0 0 3px rgba(138,75,42,.18)}
 .hit.low{opacity:.5}
 .hit .meta{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mu);margin-bottom:4px}
-.bar{height:4px;background:#0c171b;margin-top:6px}.bar i{display:block;height:100%;background:var(--tl)}
+.bar{height:4px;background:#eef0ee;margin-top:6px}.bar i{display:block;height:100%;background:var(--tl)}
 .log{font:11.5px/1.6 var(--mono);color:var(--mu);padding:8px 12px;border-top:1px solid var(--ln);max-height:140px;overflow:auto}
 @media(max-width:980px){.wrap{grid-template-columns:1fr}.col{border-right:0;border-bottom:1px solid var(--ln)}.msgs{min-height:300px}}
 </style></head><body>

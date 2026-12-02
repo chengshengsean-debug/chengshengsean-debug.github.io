@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 学习伙伴 · Demo</title><link rel="stylesheet" href="../base.css">
+<title>AI 学习伙伴 · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css">
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 82px)}
 .chat{display:flex;flex-direction:column;border-right:1px solid var(--ln)}
 .msgs{flex:1;overflow:auto;padding:16px;display:grid;gap:12px;align-content:start}
 .m{max-width:86%;padding:10px 12px;border:1px solid var(--ln);background:var(--pn);font-size:14px}
-.m.u{justify-self:end;background:#1f3b44;border-color:#2f5560}
+.m.u{justify-self:end;background:var(--ts);border-color:rgba(31,111,139,.25)}
 .m .st{font:500 11px var(--mono);margin-bottom:4px}
 .src{margin-top:8px;border-top:1px dashed var(--ln);padding-top:6px;font-size:12px;color:var(--mu)}
 .src b{color:var(--tl);font-weight:500}
@@ -16,12 +16,12 @@
 .h{font:500 12px var(--mono);color:var(--tl);padding:10px 12px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between}
 .graph{padding:12px;display:grid;gap:6px}
 .nd{display:flex;align-items:center;gap:8px;font:12px var(--mono);padding:6px 8px;border:1px solid var(--ln);background:var(--pn);opacity:.35;transition:.2s}
-.nd.on{opacity:1}.nd.cur{border-color:var(--or);box-shadow:0 0 0 2px rgba(223,122,44,.25)}
+.nd.on{opacity:1}.nd.cur{border-color:var(--or);box-shadow:0 0 0 3px rgba(138,75,42,.18)}
 .nd i{width:9px;height:9px;border-radius:50%;background:var(--mu);flex:none}.nd.ok i{background:var(--ok)}.nd.warn i{background:var(--or)}.nd.bad i{background:var(--bad)}
 .nd small{margin-left:auto;color:var(--mu)}
 .mast{padding:12px;display:grid;gap:7px;border-top:1px solid var(--ln)}
 .mr{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12.5px}
-.mr .bar{height:8px;background:#0c171b}.mr .bar i{display:block;height:100%;background:var(--tl);transition:width .4s}
+.mr .bar{height:8px;background:#eef0ee}.mr .bar i{display:block;height:100%;background:var(--tl);transition:width .4s}
 .mr.hot .bar i{background:var(--or)}
 .ctl{padding:10px 12px;border-top:1px solid var(--ln);font-size:12.5px;display:grid;gap:6px}
 .ctl label{display:flex;gap:8px;align-items:center}

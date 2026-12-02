@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A/B 实验计算器 · Demo</title><link rel="stylesheet" href="../base.css">
+<title>A/B 实验计算器 · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css">
 <style>
 .wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:0;min-height:calc(100vh - 80px)}
 .side{border-right:1px solid var(--ln);padding:16px;background:var(--pn)}
@@ -100,10 +100,10 @@ function draw(bs,ci){
  const c=$('cv'),W=c.clientWidth,H=c.clientHeight,dpr=devicePixelRatio||1;c.width=W*dpr;c.height=H*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,W,H);
  let mn=Math.min(...bs,0),mx=Math.max(...bs,0);const pad=(mx-mn)*.08;mn-=pad;mx+=pad;const B=60,h=new Array(B).fill(0);
  for(const v of bs)h[Math.min(B-1,Math.floor((v-mn)/(mx-mn)*B))]++;const top=Math.max(...h),X=v=>30+(v-mn)/(mx-mn)*(W-40);
- g.fillStyle='rgba(223,122,44,.13)';g.fillRect(X(ci[0]),10,X(ci[1])-X(ci[0]),H-40);
- g.fillStyle='#9fc0c6';h.forEach((k,i)=>{const x0=X(mn+i*(mx-mn)/B),x1=X(mn+(i+1)*(mx-mn)/B),bh=k/top*(H-50);g.fillRect(x0,H-30-bh,Math.max(1,x1-x0-1),bh)});
- g.strokeStyle='#e5735f';g.setLineDash([4,4]);g.beginPath();g.moveTo(X(0),8);g.lineTo(X(0),H-30);g.stroke();g.setLineDash([]);
- g.fillStyle='#8ea4a9';g.font='11px JetBrains Mono,monospace';[mn,(mn+mx)/2,mx].forEach(v=>{g.fillText((v*100).toFixed(2)+'pp',Math.min(W-60,Math.max(0,X(v)-24)),H-12)});g.fillStyle='#e5735f';g.fillText('0',X(0)+4,20);
+ g.fillStyle='rgba(31,111,139,.12)';g.fillRect(X(ci[0]),10,X(ci[1])-X(ci[0]),H-40);
+ g.fillStyle='#1f6f8b';h.forEach((k,i)=>{const x0=X(mn+i*(mx-mn)/B),x1=X(mn+(i+1)*(mx-mn)/B),bh=k/top*(H-50);g.fillRect(x0,H-30-bh,Math.max(1,x1-x0-1),bh)});
+ g.strokeStyle='#b3412f';g.setLineDash([4,4]);g.beginPath();g.moveTo(X(0),8);g.lineTo(X(0),H-30);g.stroke();g.setLineDash([]);
+ g.fillStyle='#667080';g.font='11px JetBrains Mono,monospace';[mn,(mn+mx)/2,mx].forEach(v=>{g.fillText((v*100).toFixed(2)+'pp',Math.min(W-60,Math.max(0,X(v)-24)),H-12)});g.fillStyle='#b3412f';g.fillText('0',X(0)+4,20);
 }
 document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>b.dataset.pre==='custom'?['nA','xA','nB','xB'].forEach(i=>$(i).value=''):set(P[b.dataset.pre]));
 $('run').onclick=run;['nA','xA','nB','xB','alpha','pw'].forEach(i=>$(i).addEventListener('change',run));
