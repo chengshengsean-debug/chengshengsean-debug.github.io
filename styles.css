@@ -496,3 +496,7 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 .exp .xl{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:5px}
 .exp .xl li{padding:0 0 0 14px;font-size:13px;color:var(--body);line-height:1.65}
 .exp .xl li::before{left:0;top:.6em;width:5px;height:5px;border:0;background:var(--mut)}
+.wk>div:last-child{position:static;align-self:stretch;display:flex;flex-direction:column}
+.wk .rx{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.wk .rx .hls{margin-bottom:16px}
+.wk .acts{margin-top:22px}
