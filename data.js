@@ -36,10 +36,10 @@ window.SITE = {
   ],
   timeline: [
     { side: "g", date: "2020.09", zh: "入读安徽建筑大学", en: "Joined Anhui Jianzhu Univ.", subZh: "城乡规划 · 五年制", subEn: "Urban planning (5-yr)", img: "assets/board-04.jpg", href: "#about" },
-    { side: "g", date: "2022.07", zh: "池州规划院 · 实习", en: "Chizhou institute intern", subZh: "ArcGIS 图斑 ETL", subEn: "ArcGIS parcel ETL", img: "assets/gis-factors.jpg", href: "#about" },
+    { side: "g", date: "2022.07", zh: "池州市规划勘察设计研究总院 · 实习", en: "Chizhou Planning & Survey Institute · intern", subZh: "ArcGIS 图斑 ETL", subEn: "ArcGIS parcel ETL", img: "assets/gis-factors.jpg", href: "#about" },
     { side: "g", date: "2022.12", zh: "乡村规划竞赛 · 国二", en: "Rural planning · 2nd", subZh: "中国城市规划学会", subEn: "UPSC", img: "assets/cert-xiangcun.jpg", href: "#honors" },
     { side: "g", date: "2024.09", zh: "国土空间规划竞赛 · 国一", en: "Spatial planning · 1st", subZh: "最佳设计奖", subEn: "Best Design", img: "assets/cert-guotu.jpg", href: "#honors" },
-    { side: "g", date: "2024.10", zh: "省规划设计院 · 实习", en: "Provincial institute intern", subZh: "无人机影像 · 文保数据库", subEn: "Drone imagery · heritage DB", img: "assets/gis-sensitivity.jpg", href: "#about" },
+    { side: "g", date: "2024.10", zh: "安徽省城乡规划设计研究院 · 实习", en: "Anhui Urban-Rural Planning & Design Institute · intern", subZh: "无人机影像 · 文保数据库", subEn: "Drone imagery · heritage DB", img: "assets/gis-sensitivity.jpg", href: "#about" },
     { side: "g", date: "2025.06", zh: "本科毕业 · 前 5%", en: "Graduated · top 5%", subZh: "安徽省优秀毕业生", subEn: "Provincial Outstanding Grad", img: "assets/cert-youxiu.jpg", href: "#honors" },
     { side: "m", date: "2026.07", zh: "中国电信 · AI 数据分析", en: "China Telecom · AI analyst", subZh: "价值分层 · 流失 · 陪练", subEn: "Segmentation · churn · coaching", img: "assets/tutor_insight.jpg", href: "#internship" },
     { side: "m", date: "2026.09", zh: "入读利兹大学 · 硕士", en: "MSc at Leeds", subZh: "城市数据科学与分析 · QS 77", subEn: "Urban Data Science · QS 77", img: "assets/hero-duo.jpg", href: "#about" }
