@@ -354,7 +354,7 @@ window.SITE = {
    "demo": "demos/tutor/",
    "shots": [
     [
-     "cover-tutor.jpg",
+     "ui-tutor.jpg",
      "在线 Demo：检索 → 证据检查 → 改写 → 拒答，右侧实时 Trace 与掌握度",
      "Live demo: retrieve → check → rewrite → refuse with live trace and mastery"
     ],
@@ -497,7 +497,7 @@ window.SITE = {
    "term": true,
    "shots": [
     [
-     "cover-miniclaw.jpg",
+     "ui-miniclaw.jpg",
      "在线 Demo：能力矩阵、审批弹窗、沙箱 Diff 与事件流",
      "Live demo: capability matrix, approval modal, sandbox diff, event store"
     ]
@@ -624,7 +624,7 @@ window.SITE = {
    "demo": "demos/mcp-agent/",
    "shots": [
     [
-     "cover-mcp-agent.jpg",
+     "ui-mcp-agent.jpg",
      "在线 Demo：关停某个 MCP 服务后自动跳过、路径越界被拦截",
      "Live demo: a down server is skipped; path escape is blocked"
     ],
@@ -755,7 +755,7 @@ window.SITE = {
    "demo": "demos/rag-kb/",
    "shots": [
     [
-     "cover-rag-kb.jpg",
+     "ui-rag-kb.jpg",
      "在线 Demo：浏览器内真实检索、阈值拦截与引用定位",
      "Live demo: real in-browser retrieval, threshold gate and citations"
     ],
@@ -886,7 +886,7 @@ window.SITE = {
    "demo": "demos/ab-test/",
    "shots": [
     [
-     "cover-ab-test.jpg",
+     "ui-ab-test.jpg",
      "在线 Demo：改数字即可实时重算 p 值、置信区间、功效与 MDE",
      "Live demo: recompute p, CIs, power and MDE as you type"
     ],
