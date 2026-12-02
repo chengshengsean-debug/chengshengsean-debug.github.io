@@ -3,116 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>盛成 · Sheng Cheng | Data Analytics & AI Agent Engineering</title>
-<meta name="description" content="盛成 Sheng Cheng｜利兹大学城市数据科学与分析硕士｜数据分析 / AI Agent 应用开发｜立即到岗，可实习 6 个月，全国可到岗。">
+<title>盛成 · Sheng Cheng | 数据分析与 AI Agent 应用开发</title>
+<meta name="description" content="盛成 Sheng Cheng｜利兹大学城市数据科学与分析硕士（QS 77）｜数据分析 / AI Agent 应用开发｜立即到岗，可实习 6 个月，全国可到岗。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="styles.css">
 <script>try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem('sc-lang');if(l)document.documentElement.dataset.lang=l}catch(e){}</script>
 </head>
 <body>
 <div class="ribbon" aria-hidden="true"></div>
-<header class="hdr"><div class="wrap hd">
- <a class="brand" href="#top"><span class="sq">盛</span><span class="bt"><b data-i="brand"></b><small>Data Analytics · AI Agent Engineering</small></span></a>
- <nav class="nav">
-  <a href="#work" data-i="navWork"></a><a href="#internship" data-i="navIntern"></a><a href="#atlas" data-i="navAtlas"></a><a href="#honors" data-i="navHonors"></a><a href="#about" data-i="navAbout"></a>
- </nav>
- <div class="tools">
-  <button class="ib" id="lang" aria-label="切换语言 / Switch language">EN</button>
-  <button class="ib" id="theme" aria-label="切换深浅色">◐</button>
-  <button class="ib pill" id="resumeBtn" data-i="resume"></button>
- </div>
+<header class="hdr" id="hdr"><div class="wrap hd">
+ <a class="brand" href="#top"><span class="z">S.</span><span><b data-i="brandName"></b><small>Urban Data · AI Agent Systems</small></span></a>
+ <nav class="nav"><a href="#work" data-i="navWork"></a><a href="#internship" data-i="navIntern"></a><a href="#atlas" data-i="navAtlas"></a><a href="#honors" data-i="navHonors"></a><a href="#about" data-i="navAbout"></a></nav>
+ <div class="tools"><button class="ib" id="lang" aria-label="切换语言 / Switch language">EN</button><button class="ib" id="theme" aria-label="切换深浅色">◐</button><button class="cv" data-resume><span data-i="resume"></span> ↗</button></div>
 </div></header>
 
 <main id="top">
-<section class="hero">
- <div class="ov" aria-hidden="true"></div>
- <div class="wrap hg">
-  <div class="hl">
-   <span class="badge"><i></i><span data-i="avail"></span></span>
-   <h1 id="headline"></h1>
-   <p class="lead" data-i="lead"></p>
-   <div class="cta"><a class="btn p" href="#work" data-i="ctaWork"></a><button class="btn" id="resumeBtn2" data-i="ctaResume"></button><a class="btn" target="_blank" rel="noopener" id="ghLink">GitHub ↗</a></div>
-   <div class="crow" id="contactRow"></div>
-  </div>
-  <aside class="pc">
-   <div class="lens"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(159,192,198,.5)" stroke-width=".6" stroke-dasharray="1 2"/><circle class="ring" cx="50" cy="50" r="44.5" fill="none" stroke="#9fc0c6" stroke-width="2.4" stroke-dasharray="110 300"/><circle class="ring r2" cx="50" cy="50" r="44.5" fill="none" stroke="#df7a2c" stroke-width="2.4" stroke-dasharray="70 300"/></svg><img src="assets/portrait.jpg" alt="盛成 Sheng Cheng"></div>
-   <div class="cred"><b data-i="name"></b><span data-i="cred"></span></div>
-  </aside>
+<section class="hero"><div class="wrap hg">
+ <div>
+  <div class="avail rv" style="--d:0"><span class="pulse"></span><span data-i="avail"></span></div><br>
+  <span class="pill rv" style="--d:1" id="pill"></span>
+  <h1 class="rv" style="--d:2" id="headline"></h1>
+  <p class="lead rv" style="--d:3" id="lead"></p>
+  <div class="cta rv" style="--d:4"><a class="btn p" href="#work" data-i="ctaWork"></a><button class="btn t" data-resume><span data-i="ctaResume"></span> ↗</button></div>
+  <div class="crow rv" style="--d:5" id="contactRow"></div>
+  <div class="crow2 rv" style="--d:5" id="credLine"></div>
  </div>
+ <aside class="pcard rv" style="--d:3"><div class="ph"><img src="assets/portrait.jpg" alt="盛成 Sheng Cheng"></div><b data-i="name"></b><small id="pcap"></small></aside>
+</div>
+<div class="wrap caps rv">
+ <div class="capsh"><span class="kick" data-i="capKicker"></span><span class="tagz" id="capTags"></span></div>
+ <div class="cg" id="caps"></div>
+</div>
 </section>
 
-<div class="pillars"><div class="pg" id="pillars"></div></div>
-
-<section class="tlsec"><div class="wrap">
- <div class="tlh"><span class="mono" data-i="tlKicker"></span><p data-i="tlSummary"></p></div>
- <div class="tl" id="timeline"></div>
- <p class="hint" data-i="tlHint"></p>
+<section class="tls"><div class="wrap">
+ <div class="tleg"><span><i style="background:var(--brown)"></i><span data-i="legG"></span></span><span><i style="background:var(--teal)"></i><span data-i="legM"></span></span><span class="hint" data-i="tlHint"></span></div>
+ <div class="tlx"><div class="tl" id="timeline"><div class="rail"></div></div></div>
 </div></section>
 
 <section id="work" class="sec"><div class="wrap">
- <div class="sh"><span class="idx">01</span><div><span class="kk" data-i="workKicker"></span><h2 data-i="workTitle"></h2></div><div class="flt" id="workFilter"></div></div>
+ <div class="shd rv"><div><span class="kick">01 / Selected Work</span><h2 data-i="workTitle"></h2><div class="flt" id="workFilter"></div></div><p data-i="workSub"></p></div>
  <div id="workList"></div>
 </div></section>
 
 <section id="internship" class="sec alt"><div class="wrap">
- <div class="sh"><span class="idx">02</span><div><span class="kk" data-i="internKicker"></span><h2 data-i="internTitle"></h2></div></div>
- <div class="org"><h3 id="orgName"></h3><span class="mono" id="orgDate"></span></div>
- <div class="cases" id="internCases"></div>
+ <div class="shd rv"><div><span class="kick">02 / Internship Delivery</span><h2 data-i="internTitle"></h2></div><p data-i="internSub"></p></div>
+ <div class="org rv"><b id="orgName"></b><span id="orgDate"></span></div>
+ <div class="g3" id="internCases"></div>
 </div></section>
 
 <section id="atlas" class="sec"><div class="wrap">
- <div class="sh"><span class="idx">03</span><div><span class="kk" data-i="atlasKicker"></span><h2 data-i="atlasTitle"></h2></div></div>
- <div class="atlas" id="atlasGrid"></div>
+ <div class="shd rv"><div><span class="kick">03 / Spatial Data Atlas</span><h2 data-i="atlasTitle"></h2></div><p data-i="atlasSub"></p></div>
+ <div class="g2" id="atlasGrid"></div>
 </div></section>
 
 <section id="honors" class="sec alt"><div class="wrap">
- <div class="sh"><span class="idx">04</span><div><span class="kk" data-i="honKicker"></span><h2 data-i="honTitle"></h2></div><div class="flt" id="honFilter"></div></div>
- <div class="hon" id="honGrid"></div>
+ <div class="shd rv"><div><span class="kick">04 / Honours &amp; Credentials</span><h2 data-i="honTitle"></h2><div class="flt" id="honFilter"></div></div><p data-i="honSub"></p></div>
+ <div class="g3" id="honGrid"></div>
 </div></section>
 
 <section id="about" class="sec"><div class="wrap">
- <div class="sh"><span class="idx">05</span><div><span class="kk" data-i="aboutKicker"></span><h2 data-i="aboutTitle"></h2></div></div>
- <div class="about">
-  <div class="aboutL">
-   <div class="me"><img src="assets/portrait.jpg" alt=""><div><b data-i="name"></b><small data-i="meTag"></small></div></div>
-   <div id="bio"></div>
-  </div>
-  <div class="aboutR">
-   <h3 class="sub" data-i="skillsT"></h3><dl class="skills" id="skills"></dl>
-   <h3 class="sub" data-i="expT"></h3><ol class="exp" id="exp"></ol>
-  </div>
+ <div class="shd rv"><div><span class="kick">05 / About &amp; Roadmap</span><h2 data-i="aboutTitle"></h2></div></div>
+ <div class="ab2">
+  <div class="rv"><div class="me"><img src="assets/portrait.jpg" alt=""><div><b data-i="name"></b><small data-i="meTag"></small></div></div><div id="bio"></div><h3 class="sub" data-i="skillsT"></h3><dl id="skills"></dl></div>
+  <div class="rv" style="--d:1"><h3 class="sub" data-i="expT"></h3><ol class="exp" id="exp"></ol></div>
  </div>
 </div></section>
 
-<section class="contact"><div class="wrap ct">
- <div><span class="mono">LET'S STAY IN TOUCH</span><h2 data-i="ctTitle"></h2><p data-i="ctSub"></p></div>
+<section class="contact"><div class="wrap rv">
+ <span class="kick">Let's stay in touch</span><h2 data-i="ctTitle"></h2><p data-i="ctSub"></p>
  <div class="cl" id="ctLinks"></div>
 </div></section>
 </main>
-<footer class="ft"><div class="wrap fw"><span>© 2026 盛成 · Sheng Cheng</span><span><button class="lnk" id="resumeBtn3" data-i="resume"></button> · <button class="lnk" id="printBtn" data-i="printPdf"></button> · <a href="#top" data-i="backTop"></a></span></div></footer>
+<footer class="ft"><div class="wrap fw"><span>© 2026 盛成 · Sheng Cheng · Leeds / China</span><span><button data-resume data-i="resume"></button> · <button id="printBtn" data-i="printPdf"></button> · <a href="#top" data-i="backTop"></a></span></div></footer>
 
-<!-- case modal -->
-<div class="modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
- <div class="mbox wide">
-  <div class="mhead"><div><span class="kk" id="caseTag"></span><h3 id="caseTitle"></h3></div><button class="x" data-close aria-label="关闭">✕</button></div>
-  <div class="mbody" id="caseBody"></div>
- </div>
-</div>
-<!-- lightbox -->
-<div class="modal lb" id="lb" role="dialog" aria-modal="true" aria-label="图片预览" hidden>
- <button class="x" data-close aria-label="关闭">✕</button>
- <img id="lbImg" alt="">
- <div class="lbbar"><button id="lbPrev" aria-label="上一张">‹</button><span id="lbCap"></span><button id="lbNext" aria-label="下一张">›</button></div>
-</div>
-<!-- resume -->
-<div class="modal" id="resumeModal" role="dialog" aria-modal="true" aria-label="一页简历" hidden>
- <div class="mbox paper">
-  <div class="mhead noprint"><h3 data-i="resume"></h3><div><button class="btn sm" id="printResume" data-i="printPdf"></button><button class="x" data-close aria-label="关闭">✕</button></div></div>
-  <div class="mbody" id="resumeSheet"></div>
- </div>
-</div>
+<div class="modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden><div class="mbox">
+ <div class="mhead"><div><span class="kick" id="caseTag"></span><h3 id="caseTitle"></h3></div><button class="x" data-close aria-label="关闭">✕</button></div><div class="mbody" id="caseBody"></div></div></div>
+<div class="modal lb" id="lb" role="dialog" aria-modal="true" aria-label="图片预览" hidden><button class="x" data-close aria-label="关闭">✕</button><img id="lbImg" alt=""><div class="lbbar"><button id="lbPrev" aria-label="上一张">‹</button><span id="lbCap"></span><button id="lbNext" aria-label="下一张">›</button></div></div>
+<div class="modal" id="resumeModal" role="dialog" aria-modal="true" aria-label="一页简历" hidden><div class="mbox paper">
+ <div class="mhead noprint"><h3 data-i="resume"></h3><div style="display:flex;gap:8px"><button class="ab" id="printResume" data-i="printPdf"></button><button class="x" data-close aria-label="关闭">✕</button></div></div><div class="mbody" id="resumeSheet"></div></div></div>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
