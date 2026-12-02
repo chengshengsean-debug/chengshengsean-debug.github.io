@@ -19,7 +19,7 @@ const UI = {
   atlasTitle: '本科阶段的空间分析与规划设计。', atlasSub: '本科期间的空间分析课程研究与规划设计竞赛作品，点击缩略图查看。',
   honTitle: '竞赛荣誉、学业资质与领导力。', honSub: '点击证书查看原件；可按类别筛选。', hAll: '全部', hComp: '竞赛', hAcad: '学业', hLead: '领导力',
   aboutTitle: '从城市规划，走向数据与 AI 应用。', meTag: 'ENTJ? · 城乡规划 ’25 → Leeds ’27', skillsT: '技能矩阵', expT: '教育与实习',
-  ctTitle: '期待在数据分析与 AI 应用开发岗位上与你合作。', ctSub: '数据分析 / AI 应用开发实习 · 立即到岗 · 可实习 6 个月 · 城市不限', copy: '复制邮箱', copied: '已复制 ✓',
+  ctTitle: '期待在数据分析与 AI 应用开发岗位上与你合作。', ctSub: '数据分析 / AI 应用开发实习 · 立即到岗 · 可实习 6 个月', copy: '复制邮箱', copied: '已复制 ✓',
   printPdf: '打印 / 导出 PDF', backTop: '回到顶部 ↑',
   mRole: '项目类型', mStack: '核心技术', mOut: '关键结果', methodTitle: '我怎么做数据与 AI 项目。', methodSub: '四个习惯贯穿上面所有项目：先口径、再数据、方法互证、可测试交付。', design: 'THE DESIGN CHOICE', caseOpen: '查看完整技术复盘 ↗', demo: '在线演示 ↗', tabG: '实机界面与图集', tabA: '架构流水线与指标表', zoom: '放大查看 ↗',
   bg: '业务背景', ch: '技术挑战', steps: '关键实现', arch: '架构 / 流程', shots: '截图', termTab: 'terminal · offline' },
@@ -35,7 +35,7 @@ const UI = {
   atlasTitle: 'Undergraduate spatial analysis and planning.', atlasSub: 'Undergraduate spatial-analysis coursework and planning-competition work; click a thumbnail to view.',
   honTitle: 'Competitions, academics and leadership.', honSub: 'Click a certificate to view the original; filter by category.', hAll: 'All', hComp: 'Competitions', hAcad: 'Academic', hLead: 'Leadership',
   aboutTitle: 'From urban planning to data and AI applications.', meTag: 'Urban Planning ’25 → Leeds ’27', skillsT: 'Skills matrix', expT: 'Education & internships',
-  ctTitle: 'Looking forward to working with you.', ctSub: 'Data analytics / AI application development internships · available now · 6 months · any city in China', copy: 'Copy email', copied: 'Copied ✓',
+  ctTitle: 'Looking forward to working with you.', ctSub: 'Data analytics / AI application development internships · available now · 6 months', copy: 'Copy email', copied: 'Copied ✓',
   printPdf: 'Print / PDF', backTop: 'Back to top ↑',
   mRole: 'Type', mStack: 'Core stack', mOut: 'Outcome', methodTitle: 'How I run data and AI work.', methodSub: 'Four habits behind every project above: definitions first, clean data, cross-checked methods, testable delivery.', design: 'THE DESIGN CHOICE', caseOpen: 'Full case study ↗', demo: 'Live demo ↗', tabG: 'Screens & gallery', tabA: 'Pipeline & metrics', zoom: 'Zoom ↗',
   bg: 'Context', ch: 'Challenge', steps: 'What I built', arch: 'Architecture / flow', shots: 'Screenshots', termTab: 'terminal · offline' }
@@ -125,7 +125,7 @@ function renderAbout() {
 function renderResume() {
  const P = S.profile, E = en(), sec = (t, h) => `<h2>${t}</h2>${h}`;
  const item = (a, b, ul) => `<div class="ri"><b>${esc(a)}</b><span>${esc(b)}</span></div>${ul ? `<ul>${ul.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
- $('resumeSheet').innerHTML = `<div class="rs"><div class="rh"><div><h1>${E ? 'Sheng Cheng 盛成' : '盛成 Sheng Cheng'}</h1><div>${E ? 'Data Analytics / AI Application Engineering · available now · 6 months · any city' : '求职意向：数据分析 / AI 应用开发 · 立即到岗 · 可实习 6 个月 · 全国可到岗'}</div></div><small>${P.phone} · ${P.email}<br>${P.github.replace('https://', '')}</small></div>
+ $('resumeSheet').innerHTML = `<div class="rs"><div class="rh"><div><h1>${E ? 'Sheng Cheng 盛成' : '盛成 Sheng Cheng'}</h1><div>${E ? 'Data Analytics / AI Application Engineering · available now · 6 months' : '求职意向：数据分析 / AI 应用开发 · 立即到岗 · 可实习 6 个月'}</div></div><small>${P.phone} · ${P.email}<br>${P.github.replace('https://', '')}</small></div>
   ${sec(E ? 'Education' : '教育背景', item(E ? 'University of Leeds · MSc Urban Data Science & Analytics (QS #77)' : '利兹大学 · 城市数据科学与分析（硕士，QS 世界第 77）', '2026.09 – 2027.09') + item(E ? 'Anhui Jianzhu University · BEng Urban Planning · top 5% · Provincial Outstanding Graduate' : '安徽建筑大学 · 城乡规划（本科）· GPA 前 5% · 安徽省优秀毕业生', '2020.09 – 2025.06') + `<div>${E ? 'IELTS Academic 6.5' : '雅思 IELTS 6.5'}</div>`)}
   ${sec(E ? 'Internship' : '实习经历', item(L(S.internship, 'org'), L(S.internship, 'date'), S.internship.cases.map(c => `${L(c, 'title')}：${L(c, 'one')}`)) + S.about.exp.slice(2, 4).map(e => item(L(e, 'title'), L(e, 'date'), [L(e, 'note')])).join(''))}
   ${sec(E ? 'Projects' : '项目经历', S.work.slice(0, 6).map(w => item(L(w, 'title'), 'github.com/chengshengsean-debug/' + w.repo, [L(w.case, 'one'), L(w, 'status')])).join(''))}

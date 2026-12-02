@@ -7,8 +7,8 @@ window.SITE = {
   "phone": "+86 136 9677 0683",
   "github": "https://github.com/chengshengsean-debug",
   "githubHandle": "@chengshengsean-debug",
-  "availabilityZh": "OPEN TO INTERNSHIP · 数据分析 / AI 应用开发 · 立即到岗 · 可实习 6 个月 · 全国可到岗",
-  "availabilityEn": "OPEN TO INTERNSHIP · Data Analytics / AI Engineering · Available now · 6 months · Any city in China",
+  "availabilityZh": "OPEN TO INTERNSHIP · 数据分析 / AI 应用开发 · 立即到岗 · 可实习 6 个月",
+  "availabilityEn": "OPEN TO INTERNSHIP · Data Analytics / AI Engineering · Available now · 6 months",
   "headlineZh": [
    "让数据回答业务问题，",
    "让 Agent 在真实业务中<em>稳定落地</em>。"
@@ -1450,12 +1450,12 @@ window.SITE = {
   "bioZh": [
    "利兹大学城市数据科学与分析硕士在读（QS 77），本科毕业于安徽建筑大学城乡规划专业，GPA 前 5%。",
    "在中国电信担任 AI 数据分析师实习期间，基于 SQL / Python 完成千万级存量用户价值分层与离网流失原因分析，并参与基于 TeleAgent 大模型的 AI 智能陪练平台建设。项目方面独立完成 RAG 知识问答系统、MCP 多工具 ReAct Agent、终端 Agent Harness 与 LangGraph 教学平台等 AI 应用开发，以及 A/B 测试、车险理赔预测等数据分析项目。",
-   "求职方向：数据分析 / AI 应用开发。可立即到岗，实习 6 个月，城市不限。"
+   "求职方向：数据分析 / AI 应用开发。可立即到岗，实习 6 个月。"
   ],
   "bioEn": [
    "MSc Urban Data Science & Analytics at the University of Leeds (QS 77); BEng Urban Planning, Anhui Jianzhu University, top 5%.",
    "As an AI data analyst intern at China Telecom I built value segmentation and churn-cause analysis for ten-million-scale subscribers with SQL / Python and helped build a TeleAgent-based AI coaching platform. I have also built a RAG Q&A system, an MCP multi-tool ReAct agent, a terminal agent harness and a LangGraph teaching platform, plus A/B testing and claim-prediction analyses.",
-   "Looking for: data analytics / AI application development. Available now, 6 months, any city in China."
+   "Looking for: data analytics / AI application development. Available now, 6 months."
   ],
   "skills": [
    [
