@@ -28,7 +28,7 @@
 .log{font:11.5px/1.6 var(--mono);color:var(--mu);padding:8px 12px;border-top:1px solid var(--ln);max-height:140px;overflow:auto}
 @media(max-width:980px){.wrap{grid-template-columns:1fr}.col{border-right:0;border-bottom:1px solid var(--ln)}.msgs{min-height:300px}}
 .wrap{grid-template-columns:180px 260px minmax(0,1fr) 320px!important}
-html{--frame:linear-gradient(135deg,#0e7490,#0b1220)}
+html{--frame-x:linear-gradient(135deg,#0e7490,#0b1220)}
 </style></head><body>
 <div class="top"><a class="back" href="../../#work">← 作品集</a><span class="logo">RAG</span><b>Milvus RAG 知识库问答</b><span class="tag">浏览器内真实检索</span><span class="sp">示例文档为虚构内容，仅用于演示</span></div>
 <div class="note">切分、向量化（TF-IDF 余弦，代替线上 Embedding）、相似度阈值拦截、引用溯源都在浏览器里实际运行；可以上传自己的 .txt / .csv 试试。生产版本使用 Milvus + DashScope，本页不调用任何外部接口。</div>
@@ -45,7 +45,7 @@ html{--frame:linear-gradient(135deg,#0e7490,#0b1220)}
   </div>
   <div class="log" id="log"></div>
  </section>
- <section class="col"><div class="hh"><h2>Answers you can trace.</h2><div class="pl"><span>Milvus</span><span>Top-K</span><span>τ threshold</span><span>citations [n]</span></div></div>
+ <section class="col"><div class="hh"><h2>Answers you can trace.</h2><div class="pl"><span>Milvus</span><span>Top-K</span><span>τ threshold</span><span>citations [n]</span></div><div class="kpi"><div><b>18</b><small>pytest cases</small></div><div><b>60 s</b><small>circuit breaker</small></div><div><b>1024 + 512</b><small>dual vectors</small></div><div><b>[n]</b><small>click-to-source</small></div></div></div>
   <div class="h"><span>CHAT</span><span>点击 [n] 查看原文</span></div>
   <div class="msgs" id="msgs"></div>
   <div class="sug" id="sug"></div>

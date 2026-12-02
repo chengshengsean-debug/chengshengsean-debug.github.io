@@ -90,7 +90,7 @@ function workCard(w) {
 const I = S.internship;
 function telCard() {
  return `<article class="wk wc rv tel" data-k="tel">
-  <div class="wch"><span class="wtag">${en() ? 'INTERNSHIP · CHINA TELECOM · AI DATA ANALYST' : '实习经历 · 中国电信 · AI 数据分析师'}</span><span class="wno">${esc(L(I, 'date'))}</span></div>
+  <div class="wch"><span class="wtag">${en() ? 'INTERNSHIP · CHINA TELECOM · AI DATA ANALYST' : '实习经历 · 中国电信 · AI 数据分析师（SQL + PYTHON + LLM）'}</span><span class="wno">${esc(L(I, 'date'))}</span></div>
   <h3>${en() ? 'Telecom user value insight, churn analysis and AI sales coaching' : '电信存量用户价值洞察、离网流失分析与 AI 智能陪练'}</h3>
   <p class="sum">${en() ? 'How to turn ten-million-scale subscriber behaviour scattered across heterogeneous tables into executable target lists, churn explanations and LLM training data?' : '如何把分散在套餐、宽带、业务办理等多张异构表中的千万级存量用户行为数据，转化为可执行的营销名单、可解释的离网原因与大模型陪练语料？'}</p>
   <div class="wchips">${['SQL', 'Python / pandas', 'TeleAgent', 'RAG', 'Prompt'].map(c => `<span>${c}</span>`).join('')}</div>

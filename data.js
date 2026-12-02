@@ -262,8 +262,8 @@ window.SITE = {
    "id": "tutor",
    "num": "01",
    "group": "ai",
-   "domainZh": "LANGGRAPH · RAG · FULL-STACK",
-   "domainEn": "LANGGRAPH · RAG · FULL-STACK",
+   "domainZh": "GITHUB 开源项目 · AI-AGENT-COURSE-TUTOR（LANGGRAPH + RAG）",
+   "domainEn": "OPEN-SOURCE PROJECT · AI-AGENT-COURSE-TUTOR (LANGGRAPH + RAG)",
    "titleZh": "AI 学习伙伴：基于 RAG 与 LangGraph 的智能教学平台",
    "titleEn": "AI Learning Companion: RAG + LangGraph Teaching Platform",
    "questionZh": "如何让课程问答只在有证据时作答、证据不足时先自救再诚实拒答，并把每一次问答沉淀成可用于个性化教学的学习者状态？",
@@ -354,7 +354,7 @@ window.SITE = {
    "demo": "demos/tutor/",
    "shots": [
     [
-     "ui-tutor.jpg",
+     "ui2-tutor.jpg",
      "在线 Demo：检索 → 证据检查 → 改写 → 拒答，右侧实时 Trace 与掌握度",
      "Live demo: retrieve → check → rewrite → refuse with live trace and mastery"
     ],
@@ -404,8 +404,8 @@ window.SITE = {
    "id": "miniclaw",
    "num": "02",
    "group": "ai",
-   "domainZh": "ZERO-FRAMEWORK · AGENT HARNESS",
-   "domainEn": "ZERO-FRAMEWORK · AGENT HARNESS",
+   "domainZh": "GITHUB 开源项目 · MINICLAW-AGENT-HARNESS（ZERO-FRAMEWORK）",
+   "domainEn": "OPEN-SOURCE PROJECT · MINICLAW-AGENT-HARNESS (ZERO-FRAMEWORK)",
    "titleZh": "MiniClaw：零框架终端 Agent Harness",
    "titleEn": "MiniClaw: Zero-Framework Terminal Agent Harness",
    "questionZh": "不依赖任何 Agent 框架或厂商 SDK，怎样手写一个改动可隔离、权限可审批、中断可恢复、全程可审计的 Agent 运行时？",
@@ -497,7 +497,7 @@ window.SITE = {
    "term": true,
    "shots": [
     [
-     "ui-miniclaw.jpg",
+     "ui2-miniclaw.jpg",
      "在线 Demo：能力矩阵、审批弹窗、沙箱 Diff 与事件流",
      "Live demo: capability matrix, approval modal, sandbox diff, event store"
     ]
@@ -532,8 +532,8 @@ window.SITE = {
    "id": "mcp",
    "num": "03",
    "group": "ai",
-   "domainZh": "LANGGRAPH · MCP · REACT",
-   "domainEn": "LANGGRAPH · MCP · REACT",
+   "domainZh": "GITHUB 开源实战 · MCP-REACT-AGENT（LANGGRAPH + MCP）",
+   "domainEn": "OPEN-SOURCE BUILD · MCP-REACT-AGENT (LANGGRAPH + MCP)",
    "titleZh": "MCP 多服务架构 ReAct 智能体",
    "titleEn": "MCP Multi-Server ReAct Agent",
    "questionZh": "如何让一个 Agent 统一接入多个异构工具服务，新增工具不改主链路，某个服务挂掉也不拖垮整体？",
@@ -624,7 +624,7 @@ window.SITE = {
    "demo": "demos/mcp-agent/",
    "shots": [
     [
-     "ui-mcp-agent.jpg",
+     "ui2-mcp-agent.jpg",
      "在线 Demo：关停某个 MCP 服务后自动跳过、路径越界被拦截",
      "Live demo: a down server is skipped; path escape is blocked"
     ],
@@ -664,8 +664,8 @@ window.SITE = {
    "id": "rag",
    "num": "04",
    "group": "ai",
-   "domainZh": "RAG · MILVUS · CITATION",
-   "domainEn": "RAG · MILVUS · CITATION",
+   "domainZh": "GITHUB 开源实战 · RAG PRIVATE KNOWLEDGE BASE（MILVUS）",
+   "domainEn": "OPEN-SOURCE BUILD · RAG PRIVATE KNOWLEDGE BASE (MILVUS)",
    "titleZh": "Milvus RAG 知识库问答系统",
    "titleEn": "Milvus RAG Knowledge-Base Q&A",
    "questionZh": "企业私有文档格式杂、云端 Embedding 不稳定，怎样做到回答可溯源、服务可降级、低质量召回不进大模型？",
@@ -755,7 +755,7 @@ window.SITE = {
    "demo": "demos/rag-kb/",
    "shots": [
     [
-     "ui-rag-kb.jpg",
+     "ui2-rag-kb.jpg",
      "在线 Demo：浏览器内真实检索、阈值拦截与引用定位",
      "Live demo: real in-browser retrieval, threshold gate and citations"
     ],
@@ -795,8 +795,8 @@ window.SITE = {
    "id": "ab",
    "num": "05",
    "group": "data",
-   "domainZh": "EXPERIMENTATION · INFERENCE",
-   "domainEn": "EXPERIMENTATION · INFERENCE",
+   "domainZh": "数据分析项目 · COOKIE CATS A/B TEST（STATISTICS）",
+   "domainEn": "ANALYTICS PROJECT · COOKIE CATS A/B TEST (STATISTICS)",
    "titleZh": "手游 A/B 实验：关卡门槛与留存",
    "titleEn": "Mobile-Game A/B Test: Gate Position & Retention",
    "questionZh": "把第一个关卡门槛从第 30 关后移到第 40 关，该不该全量上线？",
@@ -886,7 +886,7 @@ window.SITE = {
    "demo": "demos/ab-test/",
    "shots": [
     [
-     "ui-ab-test.jpg",
+     "ui2-ab-test.jpg",
      "在线 Demo：改数字即可实时重算 p 值、置信区间、功效与 MDE",
      "Live demo: recompute p, CIs, power and MDE as you type"
     ],
@@ -936,8 +936,8 @@ window.SITE = {
    "id": "insurance",
    "num": "06",
    "group": "data",
-   "domainZh": "IMBALANCED ML · RISK SCORING",
-   "domainEn": "IMBALANCED ML · RISK SCORING",
+   "domainZh": "数据建模项目 · INSURANCE CLAIM PREDICTION（XGBOOST）",
+   "domainEn": "MODELLING PROJECT · INSURANCE CLAIM PREDICTION (XGBOOST)",
    "titleZh": "车险理赔概率预测",
    "titleEn": "Auto-Insurance Claim Prediction",
    "questionZh": "正负样本 1:26 的匿名特征数据上，怎样得到一个评估可信、能直接用于风险分层的理赔概率？",
@@ -1076,8 +1076,8 @@ window.SITE = {
    "id": "yelp",
    "num": "07",
    "group": "data",
-   "domainZh": "EDA · NLP · SPATIAL",
-   "domainEn": "EDA · NLP · SPATIAL",
+   "domainZh": "数据分析项目 · YELP REVIEW ANALYTICS（EDA + NLP）",
+   "domainEn": "ANALYTICS PROJECT · YELP REVIEW ANALYTICS (EDA + NLP)",
    "titleZh": "Yelp 平台多维数据分析",
    "titleEn": "Yelp Platform Analytics",
    "questionZh": "526 万条评论里，点评平台最该关心什么：评分可信吗、内容靠谁贡献、差评在说什么？",

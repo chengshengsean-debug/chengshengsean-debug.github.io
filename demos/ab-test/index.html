@@ -21,7 +21,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 8px;b
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--ln)}.cards{grid-template-columns:repeat(2,1fr)}}
 .wrap{grid-template-columns:180px 320px minmax(0,1fr)!important}
-html{--frame:linear-gradient(135deg,#facc15,#1d4ed8)}
+html{--frame-x:linear-gradient(135deg,#facc15,#1d4ed8)}
 </style></head><body>
 <div class="top"><a class="back" href="../../#work">← 作品集</a><span class="logo">A/B</span><b>A/B 实验分析计算器</b><span class="tag">浏览器内真实计算</span><span class="sp">默认数据：Cookie Cats 公开数据集（gate_30 vs gate_40）</span></div>
 <div class="note">所有统计量（SRM 卡方、双比例 z 检验、Wald / Newcombe 置信区间、Bootstrap、功效与 MDE）都在你的浏览器里实时计算。改数字，结论随之更新。</div>
@@ -39,7 +39,7 @@ html{--frame:linear-gradient(135deg,#facc15,#1d4ed8)}
   <div class="row" style="margin-top:8px"><label>Bootstrap 次数<input id="nb" type="number" value="5000" step="500"></label><label>SRM 告警线<input id="srm" type="number" value="0.001" step="0.001"></label></div>
   <button class="b p" id="run" style="width:100%;margin-top:14px">重新计算</button>
  </aside>
- <main class="main"><div class="hh"><h2>Ship gate_40 or not?</h2><div class="pl"><span>SRM χ²</span><span>z + Newcombe</span><span>Bootstrap ×5000</span><span>Power / MDE</span></div></div>
+ <main class="main"><div class="hh"><h2>Ship gate_40 or not?</h2><div class="pl"><span>SRM χ²</span><span>z + Newcombe</span><span>Bootstrap ×5000</span><span>Power / MDE</span></div><div class="kpi"><div><b>90,189</b><small>players</small></div><div><b>−0.82 pp</b><small>D7 retention</small></div><div><b>p = 0.002</b><small>two-proportion z</small></div><div><b>NO SHIP</b><small>decision</small></div></div></div>
   <div class="cards">
    <div class="cd"><b id="rA">–</b><span>A 转化率</span></div><div class="cd"><b id="rB">–</b><span>B 转化率</span></div>
    <div class="cd hl"><b id="dd">–</b><span>差值（B − A）</span></div><div class="cd hl"><b id="pp">–</b><span>双侧 p 值</span></div>
