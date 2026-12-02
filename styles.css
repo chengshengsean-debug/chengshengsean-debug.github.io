@@ -486,3 +486,13 @@ body{font-family:var(--sans);letter-spacing:-.005em}
 .at .meta{color:var(--mut)}
 .hls li::before{border-color:var(--ink)!important}
 @media (max-width:860px){.hg{grid-template-columns:1fr}.lens{width:220px;height:220px}}
+/* hero v3: code-editor backdrop, slate not pure black */
+.hero{background:#0d1117;--bg:#0d1117;--card:rgba(22,27,34,.72);--line:#30363d}
+.hbg{background:url(assets/hero-ide.jpg) 0 0/cover no-repeat;filter:none;opacity:.9;inset:-6% -4% -6% 18%;transform:perspective(1800px) rotateY(-9deg) rotateX(4deg);transform-origin:100% 50%;border-radius:18px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.hbg::after{background:linear-gradient(90deg,#0d1117 0%,rgba(13,17,23,.9) 22%,rgba(13,17,23,.55) 52%,rgba(13,17,23,.18) 100%),linear-gradient(0deg,#0d1117 0%,transparent 30%),linear-gradient(180deg,rgba(13,17,23,.6) 0%,transparent 25%);border-radius:18px}
+.cc{background:rgba(22,27,34,.78);backdrop-filter:blur(8px);border-color:#30363d}
+.lens img{filter:none}
+@media (max-width:860px){.hbg{inset:0;transform:none;opacity:.5}}
+.exp .xl{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:5px}
+.exp .xl li{padding:0 0 0 14px;font-size:13px;color:var(--body);line-height:1.65}
+.exp .xl li::before{left:0;top:.6em;width:5px;height:5px;border:0;background:var(--mut)}

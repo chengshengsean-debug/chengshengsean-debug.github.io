@@ -376,17 +376,17 @@ window.SITE = {
    ],
    "diagram": "tutor",
    "case": {
-    "oneZh": "一个领域无关的 LangGraph 学习引擎 + 可插拔课程包：学生端做有据问答、训练批改、项目陪练，讲师端看掌握度矩阵、薄弱点排行与里程碑漏斗。",
+    "oneZh": "主导设计并搭建基于课程资料检索与学习者画像的 AI 学习伙伴平台，采用 FastAPI、LangGraph、Chroma、SQLModel 与 React 技术栈，实现课程问答、训练批改、项目进度管理和教学洞察的一体化 MVP，交付覆盖 4 个课程模块、14 个知识点、42 道预置题和 6 个项目里程碑的完整功能链路。",
     "oneEn": "A domain-agnostic LangGraph learning engine plus pluggable course packs: evidence-grounded Q&A, graded practice and project coaching for students; mastery matrix, weak-topic ranking and milestone funnel for instructors.",
     "bgZh": "通用聊天机器人在课程场景里会编造页码、答非所问，也不会记住学生哪里薄弱；讲师则看不到全班的掌握情况。",
     "bgEn": "Generic chatbots invent page numbers, drift off-topic and forget where a student is weak; instructors have no class-level view.",
     "chZh": "1）证据不足时如何既不编造、也不过早放弃；2）测试替身掩盖了重生成死循环；3）新增课程不改引擎代码。",
     "chEn": "1) Neither hallucinate nor give up too early when evidence is thin; 2) a test double hid an infinite regeneration loop; 3) add courses without touching engine code.",
     "stepsZh": [
-     "问答状态图：retrieve → evidence_check →（不足）query_rewrite → 重检索 → cite / refuse，三条路径都可单测，每个节点写入 Agent Trace 并经 SSE 推给前端。",
-     "修复无界循环：模型持续输出缺引用标记的回答会触发无限重生成，而测试替身自带的前缀恰好通过审核、掩盖了缺陷。为重生成路径加独立计数与上限，并补「始终无引用」回归用例。",
-     "引擎 / 课程包解耦：知识点、Rubric、题库、里程碑经 CoursePack 注入，加一门课＝放一个新目录；学习者状态区分问答接触、练习成绩、讲师修正三类可信度依据。",
-     "工程配套：exclude_ids 已见题排除与自动轮换、立项向导 + 个性化清单、轻量自签 token 鉴权、Docker 部署与 GitHub Actions CI；修复依赖未锁版本导致的 70 个测试失败（sqlmodel < 0.0.25）。"
+     "基于 LangGraph 构建带条件路由的问答状态图，实现资料来源定位与证据分级机制，设计证据不足时的查询改写与重检索回环以及达到上限后的拒答分支，使系统具备有证据回答、检索恢复和主动拒答三条可测试路径，支持按节点定位问题并通过离线评估验证拒答与引用来源关联行为。",
+     "针对模型持续输出缺失引用标记导致重生成无限循环的问题，且测试替身自带的前缀恰好通过审核检查从而掩盖缺陷，为回答重生成路径增加独立计数与循环上限，补充始终输出无引用文本的回归测试用例，确保异常路径具备明确终止条件。",
+     "设计学习引擎与课程包解耦架构，通过统一 CoursePack 对象注入知识点、评分标准、题库和里程碑，使课程内容维护与引擎开发分离；构建区分问答接触、练习成绩和讲师修正三类可信度依据的学习者状态模型，驱动个性化选题、回答深浅调整与讲师端掌握度分布、薄弱点排行等教学洞察。",
+     "定位并修复选题重复返回同题问题，前端记录本轮已展示题目并通过 exclude_ids 传递后端排除已见题，实现知识点耗尽后自动轮换；将模糊的进度自述改造为立项向导与个性化项目清单，同时完成执行轨迹记录、SSE 事件接口、自动化测试、CI 与容器化部署等工程配套。"
     ],
     "stepsEn": [
      "Q&A state graph: retrieve → evidence_check → (insufficient) query_rewrite → re-retrieve → cite / refuse. All three paths are unit-tested; each node is written to the agent trace and streamed over SSE.",
@@ -504,17 +504,17 @@ window.SITE = {
    ],
    "diagram": "miniclaw",
    "case": {
-    "oneZh": "形态类似 Claude Code 的终端通用 Agent：Agent Loop、Tool Runtime、Context 预算、Memory、Planning、Permission、Sandbox、Skills、Subagent、Scheduler、MCP 客户端、Tracing 与 Evals 全部由仓库代码实现。",
+    "oneZh": "独立设计并实现不依赖 Agent 框架的轻量级终端 Agent Harness，基于 httpx 直连大模型 HTTP 流式接口，手写 Agent Loop 显式状态机、工具调用组装与执行预算控制，打通模型交互、工具执行、权限审批、持久化与审计的完整运行链路，核心运行时仅依赖 1 个第三方库，覆盖 516 项自动化测试。",
     "oneEn": "A Claude-Code-style terminal agent where the loop, tool runtime, context budget, memory, planning, permissions, sandbox, skills, subagents, scheduler, MCP client, tracing and evals are all in-repo code.",
     "bgZh": "重型框架封装过深、默认权限过大；直接改真实代码库或静默执行高危命令在交付场景里不可接受，也难以审计。",
     "bgEn": "Heavy frameworks hide state and grant broad permissions; silently editing a real codebase or running risky commands is unacceptable and hard to audit.",
     "chZh": "1）按能力而非工具名定权限；2）工具产生副作用后、结果落盘前进程中断如何恢复；3）流式输出中途失败如何重试而不重复内容。",
     "chEn": "1) Permission by capability, not tool name; 2) recover when a process dies after a side effect but before the result is saved; 3) retry streaming failures without duplicating output.",
     "stepsZh": [
-     "显式状态机：AgentLoop 非法状态转移直接报错；httpx 直连 SSE 流，手写解码与工具调用组装，单次执行有预算上限。",
-     "能力声明式权限：工具声明 filesystem / network / subprocess / secrets / risk_level，统一策略给出 ALLOW / ASK / DENY；改动只落在工作区副本，/apply 审批后临时文件原子替换写回；子 Agent 工具白名单取交集并限制委派深度；后台任务自动收紧为拒绝 ASK。",
-     "Checkpoint 完整性：校验摘要 + 工具调用 / 结果配对检测未完成调用，结合幂等性声明决定恢复策略，未完成的非幂等操作必须人工审批后才允许重放。",
-     "流式与日志性能：首个事件前的限流 / 超时按指数退避 + 抖动重试并遵循 Retry-After，开始输出后不再重启；事件日志改为事件 ID 与运行序号增量索引，保留重复与序号连续性校验。"
+     "设计工具能力声明与统一权限策略机制，将文件、Shell、Git、网页检索等工具的风险操作统一纳入 ALLOW、ASK、DENY 三级审批，结合工作区副本与临时文件原子替换写回，实现执行、检查、应用三步可控的文件修改流程，并通过工具白名单取交集与委派深度限制，将子 Agent 委派和后台无人值守任务纳入权限传播控制。",
+     "针对进程可能在工具产生副作用后、结果落盘前中断导致状态不一致的问题，设计基于校验摘要的 Checkpoint 完整性检查，通过工具调用与结果配对检测识别未完成调用，结合工具幂等性声明判断恢复策略，对未完成的非幂等操作强制人工审批后才允许恢复会话。",
+     "优化流式执行稳定性与审计日志性能：首个流式事件发出前对限流、超时等可重试异常采用带上限的指数退避与随机抖动重试并遵循服务端重试等待指示，开始输出后不再自动重启流；为事件日志实现事件 ID 与运行序号的增量索引缓存，保留重复事件与序号连续性校验。",
+     "搭建基于 FakeModel 与脚本化模型的离线评测与故障注入验证体系，无需真实 API Key 即可稳定复现限流恢复、认证失败、网络异常等场景，基础离线 Evals 共 10 项全部通过，并接入 CI 实现系统行为的可重复验证。"
     ],
     "stepsEn": [
      "Explicit state machine: illegal transitions raise; SSE is decoded by hand over httpx, tool calls are assembled manually, each run has a budget.",
@@ -636,17 +636,17 @@ window.SITE = {
    ],
    "diagram": "mcp",
    "case": {
-    "oneZh": "通义千问 + LangGraph ReAct Agent，通过 MCP 统一接入天气、文件写入、高德地图等工具，FastAPI 后端 + Vue 3 前端全栈交付。",
+    "oneZh": "主导开发基于 LangGraph + 通义千问的多工具 ReAct Agent 系统，面向用户自然语言驱动的复杂任务场景，支持天气查询、文件写入、地图导航等多步骤工具协同执行，实现从用户意图理解到任务落地的端到端自动化。",
     "oneEn": "Qwen + LangGraph ReAct agent that reaches weather, file-writing and map tools through MCP, delivered full-stack with FastAPI and Vue 3.",
     "bgZh": "多工具 Agent 常把工具硬编码在主链路里，协议不一、难维护，一个外部服务超时就会让整次调用失败。",
     "bgEn": "Multi-tool agents often hard-code tools into the loop; protocols differ, maintenance hurts, and one slow service fails the whole request.",
     "chZh": "通义千问流式输出在多步工具调用时触发 LangGraph 内部索引错误；多用户上下文串扰。",
     "chEn": "Qwen streaming broke LangGraph's internal indexing during multi-step tool calls; user contexts leaked across sessions.",
     "stepsZh": [
-     "MCP 多服务：每个工具是独立 MCP Server，在 servers_config.json 注册；未配置或挂掉的服务自动跳过。",
-     "自研两个 MCP Server：OpenWeather 异步查询（超时 / 404 / 5xx 转成可读错误）、带路径沙箱与大小限制的文件写入。",
-     "稳定性：改非流式调用修复多步工具链索引错误；递归步数上限防死循环；请求超时。",
-     "会话隔离：浏览器级 session_id 作为 checkpointer thread_id，同会话加锁串行、不同会话并发；接口错误分级 422 / 502 / 503 / 504。"
+     "针对 Agent 接入多个异构工具服务的扩展性难题，引入 MCP 多服务架构统一管理各工具节点，解决不同工具协议不一致、难以统一维护的问题，新增工具无需改动主链路逻辑。",
+     "独立开发天气查询与文件写入两个 MCP Server，对接 OpenWeather API 完成异步天气查询能力建设，定位并解决推理链路中流式输出引发的稳定性问题，保障 Agent 多步推理的可靠运行。",
+     "基于 FastAPI 设计后端聊天服务，针对多用户并发场景下上下文串扰问题，通过会话隔离机制保障不同用户对话状态的独立性与一致性。",
+     "使用 Vue 3 独立完成前端聊天界面开发，引入富文本渲染方案提升 AI 回复可读性，并对接口异常进行分级处理，完成项目前后端全链路联调与交付。"
     ],
     "stepsEn": [
      "MCP multi-server: every tool is its own MCP server registered in servers_config.json; missing or failing servers are skipped.",
@@ -767,17 +767,17 @@ window.SITE = {
    ],
    "diagram": "rag",
    "case": {
-    "oneZh": "上传 PDF / DOCX / TXT / CSV → 解析、整句切分、向量化入 Milvus → 检索、置信度拦截 → 通义千问带引用作答，引用可点回原文页码或行号。",
+    "oneZh": "主导设计并实现完整 RAG 管线，支持用户上传 PDF、DOCX、TXT、CSV 等多格式私有文档，经向量化后存入 Milvus 向量数据库，实现基于企业私有知识库的自然语言智能问答能力。",
     "oneEn": "Upload PDF / DOCX / TXT / CSV → parse, sentence-aware chunking, embed into Milvus → retrieve with a confidence gate → Qwen answers with citations that jump back to page or row.",
     "bgZh": "私有知识库问答常见三类问题：解析错、答案无出处、外部服务一挂整个系统不可用。",
     "bgEn": "Private-KB Q&A usually fails three ways: bad parsing, answers without sources, and total outage when an external service fails.",
     "chZh": "伪造扩展名的文件、GBK 编码 CSV、中英混排切分；云端 Embedding 抖动时检索不能全失效。",
     "chEn": "Files with lying extensions, GBK-encoded CSVs, mixed Chinese/English chunking; retrieval must survive cloud embedding outages.",
     "stepsZh": [
-     "按内容嗅探格式：改名成 .txt 的 PDF 照常解析，伪装成 .pdf 的文本直接拒绝；PDF 保留页码，DOCX 保留标题层级与表格，CSV 每行转「列名: 值」，自动识别 GBK。",
-     "中英文整句切分：同时识别中英文句末标点，按「1 汉字 = 1 英文词」计长，重叠也以整句为单位。",
-     "双向量降级 + 熔断：每个片段同时存云端 1024 维与本地 512 维向量，云端失败自动切本地；失败后 60 秒内不再请求云端，冷却后自动恢复。",
-     "置信度拦截：余弦相似度低于阈值的片段不进大模型；全部低于阈值时切换通用回答并在界面明确提示「知识库中未找到相关资料」。"
+     "针对不同格式文档解析不一致的问题，设计多格式自动识别加载策略，结合语义感知文本切分方案对中英文混合内容进行处理，提升向量化质量与检索召回效果。",
+     "针对外部 Embedding 服务不稳定的问题，设计降级容错机制，当云端服务不可用时自动切换至本地模型，保障系统在依赖异常时仍可持续提供服务。",
+     "基于 Flask 封装文档管理与问答查询接口，结合检索置信度评估对低质量召回结果进行识别与拦截，对无相关上下文的问题自动切换通用回答策略，有效降低模型幻觉。",
+     "使用 Vue 3 完成前端界面开发，支持文档拖拽上传与知识库集合管理，AI 回答支持引用来源追溯展示，用户可定位每条回答对应的原始文档内容，完成前后端全链路联调与交付。"
     ],
     "stepsEn": [
      "Content sniffing: a PDF renamed to .txt still parses, a text file posing as .pdf is rejected; PDFs keep page numbers, DOCX keeps headings and tables, CSV rows become 'column: value', GBK is detected.",
@@ -908,17 +908,17 @@ window.SITE = {
    ],
    "diagram": "ab",
    "case": {
-    "oneZh": "主指标 7 日留存、次要指标 1 日留存、护栏指标 14 天游戏局数，走完 SRM → 检验 → Bootstrap → 功效 / MDE → Hash 分流的完整实验流程。",
+    "oneZh": "针对手游 Cookie Cats 进度门槛位置调整的产品假设，基于 90,189 名玩家的 A/B 实验数据，以游戏回合数、1 日留存、7 日留存为核心评估指标，搭建完整的 Python 实验分析流程，将产品直觉转化为可量化的决策依据。",
     "oneEn": "Primary D7 retention, secondary D1, guardrail 14-day rounds; the full SRM → tests → bootstrap → power/MDE → hash bucketing workflow.",
     "bgZh": "产品直觉认为门槛后移能减少早期流失，需要用数据给出能拍板的结论。",
     "bgEn": "Product intuition said a later gate would reduce early churn; the decision needed evidence.",
     "chZh": "游戏局数严重长尾（最大 49,854 局远超 99 分位 493）；1 日留存不显著但功效不足。",
     "chEn": "Game rounds are extremely long-tailed (max 49,854 vs p99 493); D1 is non-significant but under-powered.",
     "stepsZh": [
-     "数据校验与 SRM：剔除 1 个异常用户；卡方检验分流 49.6% / 50.4%（p = 0.009，未触发 p < 0.001 告警）。",
-     "留存：双比例 z 检验 + Newcombe 置信区间，5,000 次 Bootstrap 交叉验证；7 日留存 19.02% → 18.20%，95% CI [−1.33, −0.31] pp。",
-     "长尾指标：Mann-Whitney U 与 Welch t / Bootstrap 均值差并用，并说明两类检验回答的问题不同。",
-     "功效与 MDE：1 日留存功效仅 43%，「不显著」不等于「无影响」；MD5 + salt Hash 分流演示一致性与正交性。"
+     "游戏行为数据存在严重长尾分布，sum_gamerounds 最大值达 49,854，远超 99 分位数 493，直接使用均值比较容易得出误导性结论；识别并剔除极端异常值，结合正态性与方差齐性检验结果选用 Mann-Whitney U 非参数检验。",
+     "针对留存率这一比例型指标，使用两总体比例 Z 检验结合 Bootstrap 重抽样验证，将统计结论从单一 p-value 扩展为方向一致性与稳定性的综合判断。",
+     "分析发现 gate_40 方案未能带来预期提升：游戏回合数无显著差异，1 日留存下降 0.59 个百分点且 Bootstrap 显示其有 96.8% 的概率劣于对照组，7 日留存显著下降 0.82 个百分点且置信区间不含 0。",
+     "基于多维统计验证结果，给出不建议全量上线 gate_40 的产品决策建议，并提出后续针对不同用户分层设计差异化门槛位置实验的方向。"
     ],
     "stepsEn": [
      "Validation & SRM: one outlier removed; chi-square on the 49.6 / 50.4 split (p = 0.009, under the p < 0.001 alarm).",
@@ -1184,17 +1184,17 @@ window.SITE = {
    ],
    "diagram": "yelp",
    "case": {
-    "oneZh": "从商户供给、评论内容、用户行为、到店时间、单店口碑 5 个视角做 EDA，并对一家韩式烤肉店做文本挖掘与情感分析。",
+    "oneZh": "整合 Yelp 6 张异构数据表完成系统性 EDA，通过 Pandas 多表 merge 与 groupby 聚合处理结构化字段、非结构化文本与半结构化好友列表并存的数据格式。",
     "oneEn": "EDA from five angles — supply, content, users, visit time and single-store reputation — plus text mining on one Korean BBQ restaurant.",
     "bgZh": "点评平台需要知道星级是否失真、内容依赖谁、商户该改进什么。",
     "bgEn": "A review platform needs to know whether stars are inflated, who it depends on and what merchants should fix.",
     "chZh": "3.5 GB 评论表在免费 Colab 上内存不够；elite 字段的「None」是字符串不是空值。",
     "chEn": "A 3.5 GB review table on free Colab; 'None' in the elite field is a string, not null.",
     "stepsZh": [
-     "分块读取：计数、趋势用全量精确计算，文本分析用 10% 固定种子抽样。",
-     "数据排雷：用 isnull() 判断会把精英与普通用户整组颠倒，改为字符串判断并验证。",
-     "文本：log-odds 对比好差评用词，VADER / AFINN / TextBlob 打分，二元词组网络看「服务」「肉」「等位」。",
-     "结论：43% 评论 5 星、4 星只是中等水平；前 10% 用户贡献 68% 评论；差评更长、更「有用」；单店差评集中在账单、小费、优惠券与排队。"
+     "面对百万级用户数据，通过字段筛选与分块读取控制内存占用，识别出 59,106 种商家类别，发现约 80% 用户评论数仅 2 条左右的长尾分布，为用户贡献分层提供数据基础。",
+     "搭建全球、区域、城市三级商家地理可视化体系，对 Las Vegas 等四城进行分星级热力动画分析，发现高低评分商家无显著空间聚集规律，为本地商家选址策略提供参考。",
+     "从 10 万条评论中聚合 Top 活跃用户画像，以 useful、funny、cool 三项互动指标设置 100 至 1000 梯度阈值分析评论质量，并通过 Folium 时间热力图还原高价值用户跨城市评论轨迹。",
+     "基于 pivot_table 聚合全量签到数据构建活跃度矩阵，识别出周末晚间为平台签到核心峰值，转化为商家促销排期和平台活动投放建议。"
     ],
     "stepsEn": [
      "Chunked reads: exact counts and trends on the full data, text on a fixed-seed 10% sample.",
@@ -1457,14 +1457,14 @@ window.SITE = {
  ],
  "about": {
   "bioZh": [
-   "我来自城乡规划，五年训练让我习惯先弄清「谁、在哪里、为什么」，再动手。转向数据之后，这个习惯变成了先定义业务问题与指标口径、再选方法、最后给出可执行建议。",
-   "我在意结论是否站得住：在 Yelp 数据里发现让精英 / 普通用户整组颠倒的字段 bug，在车险项目里识别「先过采样再交叉验证」的数据泄露，把 AUC 从 0.855 修正到 0.627；做 Agent 时为工具故障、并发、死循环和中断恢复写离线测试。",
-   "接下来希望在数据分析或 AI 应用岗位上，把这些方法用在真实业务里：立即到岗，可实习 6 个月，城市不限。"
+   "利兹大学城市数据科学与分析硕士在读（QS 77），本科毕业于安徽建筑大学城乡规划专业，GPA 前 5%。",
+   "在中国电信担任 AI 数据分析师实习期间，基于 SQL / Python 完成千万级存量用户价值分层与离网流失原因分析，并参与基于 TeleAgent 大模型的 AI 智能陪练平台建设。项目方面独立完成 RAG 知识问答系统、MCP 多工具 ReAct Agent、终端 Agent Harness 与 LangGraph 教学平台等 AI 应用开发，以及 A/B 测试、车险理赔预测等数据分析项目。",
+   "求职方向：数据分析 / AI 应用开发。可立即到岗，实习 6 个月，城市不限。"
   ],
   "bioEn": [
-   "I come from urban planning, where five years taught me to pin down who, where and why before drawing anything. In data, that became: define the business question and metric first, then pick the method, then give an actionable recommendation.",
-   "I care whether a conclusion holds: I caught a field bug that inverted elite and regular Yelp users, and a SMOTE-before-CV leak that inflated an insurance AUC from 0.627 to 0.855. For agents I write offline tests for tool failures, concurrency, loops and crash recovery.",
-   "Next I want to apply this in a data analytics or AI application role: available now, for six months, any city."
+   "MSc Urban Data Science & Analytics at the University of Leeds (QS 77); BEng Urban Planning, Anhui Jianzhu University, top 5%.",
+   "As an AI data analyst intern at China Telecom I built value segmentation and churn-cause analysis for ten-million-scale subscribers with SQL / Python and helped build a TeleAgent-based AI coaching platform. I have also built a RAG Q&A system, an MCP multi-tool ReAct agent, a terminal agent harness and a LangGraph teaching platform, plus A/B testing and claim-prediction analyses.",
+   "Looking for: data analytics / AI application development. Available now, 6 months, any city in China."
   ],
   "skills": [
    [
@@ -1504,40 +1504,66 @@ window.SITE = {
     "dateEn": "2026.09 – 2027.09",
     "titleZh": "University of Leeds · 城市数据科学与分析（硕士）",
     "titleEn": "University of Leeds · MSc Urban Data Science & Analytics",
-    "noteZh": "QS 世界第 77 · 雅思 6.5 · 空间数据科学、机器学习、城市分析",
-    "noteEn": "QS World #77 · IELTS 6.5 · spatial data science, ML, urban analytics"
+    "noteZh": "QS 世界第 77 · 雅思 6.5",
+    "noteEn": "QS World #77 · IELTS 6.5",
+    "listZh": [
+     "Programming for Spatial Data Science：面向数据分析与 AI 系统的 Python 编程",
+     "Data Science for Practical Applications：数据处理、探索性分析、机器学习与可视化（空间 / 时空数据）",
+     "Creative Coding for Real-World Problems：与行业伙伴合作的团队编程项目",
+     "Cities as Complex Systems：城市系统与政策对交通、住房、环境、健康的影响",
+     "Analytics for Urban Policy：数据科学支撑城市政策的方法与伦理问题（含实地考察）",
+     "Urban Data Science Project：暑期研究项目，产出代码工作簿与政策简报"
+    ],
+    "listEn": [
+     "Programming for Spatial Data Science",
+     "Data Science for Practical Applications",
+     "Creative Coding for Real-World Problems",
+     "Cities as Complex Systems",
+     "Analytics for Urban Policy",
+     "Urban Data Science Project (summer dissertation)"
+    ]
    },
    {
     "dateZh": "2026.07 – 2026.09",
     "dateEn": "2026.07 – 2026.09",
     "titleZh": "中国电信 · AI 数据分析师（实习）",
     "titleEn": "China Telecom · AI Data Analyst (intern)",
-    "noteZh": "价值分层 · 流失归因 · AI 陪练平台",
-    "noteEn": "Value segmentation · churn · AI coaching"
+    "noteZh": "负责存量用户价值洞察、离网流失原因分析与 AI 智能陪练平台三个项目：",
+    "noteEn": "Three projects:",
+    "listZh": [
+     "存量用户价值洞察与精准经营：基于千万级融合套餐用户多维行为数据，用 SQL 完成跨表关联与特征提取，构建价值分层模型、多层级筛选漏斗与风险过滤规则引擎，输出可执行的营销名单与经营建议",
+     "离网用户流失原因分析：整合派单记录、协议状态与语音 / 流量 / 宽带使用数据，基于 Python 构建月度离网分析流程与流失原因标签体系，输出月度统计分析报告",
+     "AI 智能陪练平台：基于电信 TeleAgent 大模型，负责知识大纲整理、结构化切片与向量化、多轮问答训练数据设计与 Prompt 编排，参与能力评估评分体系设计"
+    ],
+    "listEn": [
+     "Value segmentation & targeting on ten-million-scale bundle users (SQL, funnel, risk-filter rules)",
+     "Monthly churn-reason analysis and labelling (Python / pandas)",
+     "TeleAgent-based AI sales-coaching platform: knowledge slicing, RAG, multi-turn training data, prompts"
+    ]
    },
    {
     "dateZh": "2024.10 – 2024.12",
     "dateEn": "2024.10 – 2024.12",
     "titleZh": "安徽省城乡规划设计研究院 · 数据分析（实习）",
     "titleEn": "Anhui Urban & Rural Planning Institute · Data intern",
-    "noteZh": "5000+ 无人机影像结构化，厘米级三维实景模型；300+ 文保单位可检索数据库",
-    "noteEn": "5,000+ drone images; cm-level 3D model; 300+ heritage-site database"
+    "noteZh": "无人机影像结构化与三维实景建模；文保单位数据库搭建",
+    "noteEn": "Drone imagery processing; heritage-site database"
    },
    {
     "dateZh": "2022.07 – 2022.09",
     "dateEn": "2022.07 – 2022.09",
     "titleZh": "池州市规划勘察设计研究总院 · 数据分析（实习）",
     "titleEn": "Chizhou Planning & Survey Institute · Data intern",
-    "noteZh": "ArcGIS 二 / 三调图斑 ETL 与核查，10 幅变化专题图；人口密度、服务半径、可达性空间评估",
-    "noteEn": "ArcGIS land-survey ETL & QA, 10 change maps; accessibility-based spatial assessment"
+    "noteZh": "ArcGIS 土地调查数据 ETL 与图斑核查",
+    "noteEn": "ArcGIS land-survey ETL and QA"
    },
    {
     "dateZh": "2020.09 – 2025.06",
     "dateEn": "2020.09 – 2025.06",
     "titleZh": "安徽建筑大学 · 城乡规划（本科）",
     "titleEn": "Anhui Jianzhu University · BEng Urban Planning",
-    "noteZh": "GPA 前 5% · 安徽省优秀毕业生 · 毕业设计：合肥新站区磨店老街控制性详细规划",
-    "noteEn": "Top 5% · Provincial Outstanding Graduate · thesis: regulatory plan for Modian Old Street, Hefei"
+    "noteZh": "GPA 前 5% · 安徽省优秀毕业生",
+    "noteEn": "Top 5% · Provincial Outstanding Graduate"
    }
   ]
  }
