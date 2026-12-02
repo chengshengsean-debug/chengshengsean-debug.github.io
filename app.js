@@ -7,21 +7,21 @@ const L = (o, k) => o[k + (en() ? 'En' : 'Zh')] ?? o[k + 'Zh'] ?? '';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const UI = {
- zh: { brandName: '盛成 · Sheng Cheng', navWork: '项目经历', navIntern: '实习交付', navAtlas: '空间分析与设计', navHonors: '荣誉资质', navAbout: '关于我',
+ zh: { brandName: '盛成 · Sheng Cheng', navWork: '项目经历', navIntern: '实习经历', navAtlas: '空间分析与设计', navHonors: '荣誉资质', navAbout: '关于我',
   resume: '一页简历', ctaWork: '查看项目经历 →', ctaResume: '查看一页简历', name: '盛成 · Sheng Cheng',
   pill: '<i>利兹大学</i> 2027 届硕士（QS 77）· 安徽建筑大学 2025 届本科（前 5% · 省优秀毕业生）· 雅思 6.5',
   cred: 'M.S. 2027 · University of Leeds 城市数据科学与分析 · QS 世界第 77', pcap: '城乡规划 ’25 → 利兹大学城市数据科学 ’27',
   capKicker: 'Core tech stack & capabilities · 核心技术栈与交付能力', capTags: '<b>立即到岗 · 6 个月</b> Agent 运行时 · RAG · 数据分析 · 空间分析',
   legG: '安徽建筑大学（本科 前 5%）2020.09 – 2025.06', legM: '利兹大学（硕士）2026.09 – 2027.09', tlHint: '带下划线的节点可悬停预览、点击跳转',
-  workTitle: '项目经历。', workSub: '涵盖中国电信 AI 数据分析实习、4 个 AI 应用项目与 3 个数据分析 / 建模项目的完整链路，均附代码仓库、架构流水线与技术复盘。',
+  workTitle: '开源项目与数据分析', workSub: '4 个 AI 应用开源项目与 3 个数据分析 / 建模项目，均附代码仓库、在线演示与完整技术复盘。',
  
-  internTitle: '运营商数据与大模型应用落地。', internSub: '三个项目分别对应存量经营、流失挽留与 AI 培训，从多源业务数据出发，交付业务团队可直接使用的名单、报告与训练数据。',
-  atlasTitle: '本科阶段的空间分析与规划设计。', atlasSub: '本科期间的空间分析课程研究与规划设计竞赛作品，点击缩略图查看。',
-  honTitle: '竞赛荣誉、学业资质与领导力。', honSub: '点击证书查看原件；可按类别筛选。', hAll: '全部', hComp: '竞赛', hAcad: '学业', hLead: '领导力',
-  aboutTitle: '从城市规划，走向数据与 AI 应用。', meTag: 'ENTJ? · 城乡规划 ’25 → Leeds ’27', skillsT: '技能矩阵', expT: '教育与实习',
-  ctTitle: '期待在数据分析与 AI 应用开发岗位上与你合作。', ctSub: '数据分析 / AI 应用开发实习 · 立即到岗 · 可实习 6 个月', copy: '复制邮箱', copied: '已复制 ✓',
+  internTitle: '实习经历', internSub: '三个子项目分别对应存量经营、流失挽留与 AI 培训，从多源业务数据出发，交付业务团队可直接使用的名单、报告与训练数据。',
+  atlasTitle: '本科阶段的空间分析与规划设计', atlasSub: '本科期间的空间分析课程研究与规划设计竞赛作品，点击缩略图查看。',
+  honTitle: '竞赛荣誉、学业资质与领导力', honSub: '点击证书查看原件；可按类别筛选。', hAll: '全部', hComp: '竞赛', hAcad: '学业', hLead: '领导力',
+  aboutTitle: '从城市规划，走向数据与 AI 应用', meTag: 'ENTJ? · 城乡规划 ’25 → Leeds ’27', skillsT: '技能矩阵', expT: '教育与实习',
+  ctTitle: '期待在数据分析与 AI 应用开发岗位上与你合作', ctSub: '数据分析 / AI 应用开发实习 · 立即到岗 · 可实习 6 个月', copy: '复制邮箱', copied: '已复制 ✓',
   printPdf: '打印 / 导出 PDF', backTop: '回到顶部 ↑',
-  mRole: '项目类型', mStack: '核心技术', mOut: '关键结果', methodTitle: '我怎么做数据与 AI 项目。', methodSub: '四个习惯贯穿上面所有项目：先口径、再数据、方法互证、可测试交付。', design: 'THE DESIGN CHOICE', caseOpen: '查看完整技术复盘 ↗', demo: '在线演示 ↗', tabG: '实机界面与图集', tabA: '架构流水线与指标表', zoom: '放大查看 ↗',
+  mRole: '项目类型', mStack: '核心技术', mOut: '关键结果', methodTitle: '我怎么做数据与 AI 项目', methodSub: '四个习惯贯穿上面所有项目：先口径、再数据、方法互证、可测试交付。', design: 'THE DESIGN CHOICE', caseOpen: '查看完整技术复盘 ↗', demo: '在线演示 ↗', tabG: '实机界面与图集', tabA: '架构流水线与指标表', zoom: '放大查看 ↗',
   bg: '业务背景', ch: '技术挑战', steps: '关键实现', arch: '架构 / 流程', shots: '截图', termTab: 'terminal · offline' },
  en: { brandName: 'Sheng Cheng · 盛成', navWork: 'Projects', navIntern: 'Internship', navAtlas: 'Spatial', navHonors: 'Honours', navAbout: 'About',
   resume: 'One-page CV', ctaWork: 'See projects →', ctaResume: 'View one-page CV', name: 'Sheng Cheng · 盛成',
@@ -29,15 +29,15 @@ const UI = {
   cred: 'M.S. 2027 · University of Leeds · Urban Data Science & Analytics · QS #77', pcap: 'Urban Planning ’25 → Leeds Urban Data Science ’27',
   capKicker: 'Core tech stack & capabilities', capTags: '<b>Available now · 6 months</b> Agent runtime · RAG · analytics · spatial',
   legG: 'Anhui Jianzhu University (BEng, top 5%) 2020.09 – 2025.06', legM: 'University of Leeds (MSc) 2026.09 – 2027.09', tlHint: 'Underlined nodes preview on hover and jump on click',
-  workTitle: 'Projects.', workSub: 'A telecom AI-analytics internship, plus four AI applications, and three analytics / modelling projects — each with a repo, pipeline and full case study.',
+  workTitle: 'Open-source & analytics projects', workSub: 'Four open-source AI applications and three analytics / modelling projects — each with a repo, pipeline and full case study.',
  
-  internTitle: 'Telecom data and LLM applications in production.', internSub: 'Stock-user growth, churn retention and AI sales coaching — from multi-source business data to lists, reports and training data the business can use.',
-  atlasTitle: 'Undergraduate spatial analysis and planning.', atlasSub: 'Undergraduate spatial-analysis coursework and planning-competition work; click a thumbnail to view.',
-  honTitle: 'Competitions, academics and leadership.', honSub: 'Click a certificate to view the original; filter by category.', hAll: 'All', hComp: 'Competitions', hAcad: 'Academic', hLead: 'Leadership',
-  aboutTitle: 'From urban planning to data and AI applications.', meTag: 'Urban Planning ’25 → Leeds ’27', skillsT: 'Skills matrix', expT: 'Education & internships',
-  ctTitle: 'Looking forward to working with you.', ctSub: 'Data analytics / AI application development internships · available now · 6 months', copy: 'Copy email', copied: 'Copied ✓',
+  internTitle: 'Internship', internSub: 'Stock-user growth, churn retention and AI sales coaching — from multi-source business data to lists, reports and training data the business can use.',
+  atlasTitle: 'Undergraduate spatial analysis and planning', atlasSub: 'Undergraduate spatial-analysis coursework and planning-competition work; click a thumbnail to view.',
+  honTitle: 'Competitions, academics and leadership', honSub: 'Click a certificate to view the original; filter by category.', hAll: 'All', hComp: 'Competitions', hAcad: 'Academic', hLead: 'Leadership',
+  aboutTitle: 'From urban planning to data and AI applications', meTag: 'Urban Planning ’25 → Leeds ’27', skillsT: 'Skills matrix', expT: 'Education & internships',
+  ctTitle: 'Looking forward to working with you', ctSub: 'Data analytics / AI application development internships · available now · 6 months', copy: 'Copy email', copied: 'Copied ✓',
   printPdf: 'Print / PDF', backTop: 'Back to top ↑',
-  mRole: 'Type', mStack: 'Core stack', mOut: 'Outcome', methodTitle: 'How I run data and AI work.', methodSub: 'Four habits behind every project above: definitions first, clean data, cross-checked methods, testable delivery.', design: 'THE DESIGN CHOICE', caseOpen: 'Full case study ↗', demo: 'Live demo ↗', tabG: 'Screens & gallery', tabA: 'Pipeline & metrics', zoom: 'Zoom ↗',
+  mRole: 'Type', mStack: 'Core stack', mOut: 'Outcome', methodTitle: 'How I run data and AI work', methodSub: 'Four habits behind every project above: definitions first, clean data, cross-checked methods, testable delivery.', design: 'THE DESIGN CHOICE', caseOpen: 'Full case study ↗', demo: 'Live demo ↗', tabG: 'Screens & gallery', tabA: 'Pipeline & metrics', zoom: 'Zoom ↗',
   bg: 'Context', ch: 'Challenge', steps: 'What I built', arch: 'Architecture / flow', shots: 'Screenshots', termTab: 'terminal · offline' }
 };
 UI.zh.meTag = '城乡规划 ’25 → 利兹 城市数据科学 ’27';
@@ -68,7 +68,7 @@ S.timeline.forEach(t => { t.Zh = t.zh; t.En = t.en; });
 function renderTimeline() {
  $('timeline').innerHTML = '<div class="rail"></div>' + S.timeline.map(t => `<div class="tn ${t.side}"><span class="dot"></span>
   <div class="tlb"><span class="d">${t.date}</span><b tabindex="0" role="link" data-href="${t.href}">${esc(L(t, ''))}</b><span class="s">${esc(L(t, 'sub'))}</span></div>
-  <div class="pv"><img src="${t.img}" alt="" loading="lazy"></div></div>`).join('');
+  <div class="pv"><p>${esc(L(t, 'tip'))}</p></div></div>`).join('');
 }
 
 const pipe = w => `<ol class="pipe">${w.stages.map((st, i) => `<li><i>${String(i + 1).padStart(2, '0')}</i><b>${esc(en() ? st[1] : st[0])}</b><small>${esc(en() ? '' : st[1])}</small></li>`).join('')}</ol>`;
@@ -88,19 +88,24 @@ function workCard(w) {
  </article>`;
 }
 const I = S.internship;
-function telCard() {
- return `<article class="wk wc rv tel" data-k="tel">
-  <div class="wch"><span class="wtag">${en() ? 'INTERNSHIP · CHINA TELECOM · AI DATA ANALYST' : '实习经历 · 中国电信 · AI 数据分析师（SQL + PYTHON + LLM）'}</span><span class="wno">${esc(L(I, 'date'))}</span></div>
-  <h3>${en() ? 'Telecom user value insight, churn analysis and AI sales coaching' : '电信存量用户价值洞察、离网流失分析与 AI 智能陪练'}</h3>
-  <p class="sum">${en() ? 'How to turn ten-million-scale subscriber behaviour scattered across heterogeneous tables into executable target lists, churn explanations and LLM training data?' : '如何把分散在套餐、宽带、业务办理等多张异构表中的千万级存量用户行为数据，转化为可执行的营销名单、可解释的离网原因与大模型陪练语料？'}</p>
-  <div class="wchips">${['SQL', 'Python / pandas', 'TeleAgent', 'RAG', 'Prompt'].map(c => `<span>${c}</span>`).join('')}</div>
-  <div class="wg tcs">${I.cases.map((c, i) => `<div class="tc"><span class="meta">0${i + 1} · ${c.tag}</span><b>${esc(L(c, 'title'))}</b><p>${esc(L(c, 'one'))}</p></div>`).join('')}</div>
-  <p class="wst">${en() ? 'Value tiers + risk-filtered lists · monthly churn report · TeleAgent coaching corpus' : '价值分层与风险过滤名单 · 月度离网分析报告 · TeleAgent 陪练语料与评分体系'}</p>
-  <div class="acts"><button class="ab" data-case="tel">${T('caseOpen')}</button></div>
+function renderIntern() {
+ const k = 'tel'; gal(k, [['tel-a.jpg', '存量用户价值洞察：多层级筛选漏斗、加权评分与风险过滤（示意界面）', 'Value insight: funnel, weighted score and risk filter (illustrative)'], ['tel-b.jpg', '离网归因流程与 TeleAgent 陪练平台（示意界面）', 'Churn attribution and TeleAgent coaching (illustrative)']]);
+ const g = G[k];
+ $('internCard').innerHTML = `<article class="wk ic rv" data-k="${k}">
+  <div class="il"><div class="meta">${en() ? 'AI DATA ANALYST · CHINA TELECOM' : 'AI 数据分析师 · 中国电信'} · ${esc(L(I, 'date'))}</div>
+   <h3>${en() ? 'Telecom stock-user value insight, churn attribution & TeleAgent AI coaching' : '电信存量用户价值洞察、离网归因与 TeleAgent 智能陪练'}</h3>
+   <p class="sum">${en() ? 'On ten-million-scale bundle subscribers: SQL cross-table joins and a weighted value score narrow users through a 4-layer funnel and a risk-filter rule engine into executable target lists; a Python framework attributes monthly churn to competitor switching, billing disputes or inactivity; and a TeleAgent-based RAG coaching platform turns business knowledge into multi-turn training data.' : '面向千万级存量融合套餐用户：以 SQL 跨表关联与加权价值评分，经 4 层筛选漏斗与风险过滤规则引擎输出可执行营销名单；基于 Python 构建月度离网归因流程，按异网竞争、资费争议、无使用行为等维度还原流失原因；并参与基于 TeleAgent 大模型的 RAG 智能陪练平台，把业务知识转化为多轮对练语料与能力诊断。'}</p>
+   <div class="dc"><span>${T('design')}</span><p>${en() ? 'Unify keys and time grain first (user_id + billing month), aggregate log-level data with window functions, then score; every rule stays traceable so the business can check why a user is on the list.' : '先统一主键与时间粒度（user_id + 账期），日志级数据用窗口函数按月聚合后再评分；每条规则可逐条追溯，业务能核对每个用户入选名单的原因。'}</p></div>
+   <div class="big"><div><b>千万级</b><small>${en() ? 'bundle subscribers' : '融合套餐存量用户'}</small></div><div><b>4 层</b><small>${en() ? 'funnel + risk rules' : '筛选漏斗 + 风险规则'}</small></div></div>
+   <div class="acts"><button class="ab" data-case="tel">${T('caseOpen')}</button></div></div>
+  <div class="ir"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="g">${T('tabG')}</button><button role="tab" aria-selected="false" data-tab="a">${en() ? 'Three workstreams' : '三个子项目'}</button></div>
+   <div class="pane" data-pane="g"><button class="stage" data-open="${k}" data-k="0"><img src="assets/${g[0][0]}" alt="${esc(g[0][1])}"><span class="ov"><span>${esc(g[0][1])}</span><em>${T('zoom')}</em></span></button>
+    <div class="th">${g.map((s, j) => `<button data-t="${j}" aria-current="${j === 0}" aria-label="${esc(s[1])}"><img src="assets/${s[0]}" alt=""><span>${j + 1}/${g.length}</span></button>`).join('')}</div></div>
+   <div class="pane tcs" data-pane="a" hidden>${I.cases.map((c, i) => `<div class="tc"><span class="meta">0${i + 1} · ${c.tag}</span><b>${esc(L(c, 'title'))}</b><p>${esc(L(c, 'one'))}</p></div>`).join('')}</div></div>
  </article>`;
 }
 function renderWork() {
- $('workList').innerHTML = telCard() + S.work.map(workCard).join('');
+ $('workList').innerHTML = S.work.map(workCard).join('');
 }
 function renderAtlas() {
  $('atlasGrid').innerHTML = S.atlas.map((a, i) => { const k = 'a' + i; gal(k, a.imgs);
@@ -148,7 +153,7 @@ function count(el) {
 }
 function observe() { document.querySelectorAll('.rv:not(.in), .tl').forEach(el => io.observe(el)); }
 
-function renderAll() { renderStatic(); renderCaps(); renderTimeline(); renderWork(); renderAtlas(); renderHonors(); renderAbout(); renderResume(); observe(); }
+function renderAll() { renderStatic(); renderCaps(); renderTimeline(); renderWork(); renderIntern(); renderAtlas(); renderHonors(); renderAbout(); renderResume(); observe(); }
 
 /* ---------- modals ---------- */
 let last = null;
@@ -207,6 +212,6 @@ $('theme').onclick = () => { const d = root.dataset.theme === 'dark' ? 'light' :
 addEventListener('scroll', () => $('hdr').classList.toggle('sc', scrollY > 10), { passive: true });
 const links = [...document.querySelectorAll('.nav a')];
 const nio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-['work', 'atlas', 'honors', 'about'].forEach(id => nio.observe($(id)));
+['internship', 'work', 'atlas', 'honors', 'about'].forEach(id => nio.observe($(id)));
 renderAll();
 })();

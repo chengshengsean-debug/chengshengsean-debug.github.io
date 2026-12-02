@@ -11,11 +11,11 @@ window.SITE = {
   "availabilityEn": "OPEN TO INTERNSHIP · Data Analytics / AI Engineering · Available now · 6 months",
   "headlineZh": [
    "让数据回答业务问题，",
-   "让 Agent 在真实业务中<em>稳定落地</em>。"
+   "让 Agent 在真实业务中<em>稳定落地</em>"
   ],
   "headlineEn": [
    "Data that answers business questions,",
-   "agents that <em>hold up in production</em>."
+   "agents that <em>hold up in production</em>"
   ],
   "leadZh": "求职意向：数据分析 / AI 应用开发（Agent · RAG）。利兹大学城市数据科学与分析硕士在读（QS 77），安徽建筑大学城乡规划本科前 5%、安徽省优秀毕业生。具备中国电信 AI 数据分析实习经验，负责千万级存量用户价值分层、离网归因与 TeleAgent 智能陪练平台；独立完成 LangGraph RAG 教学平台、零框架 Agent Harness、MCP 多工具 Agent 等项目，均附测试与离线评测。",
   "leadEn": "Seeking data analytics / AI application (agent · RAG) internships. MSc Urban Data Science & Analytics at Leeds (QS 77); BEng Urban Planning, top 5%, Provincial Outstanding Graduate. Interned at China Telecom on value segmentation and churn attribution for ten-million-scale subscribers and a TeleAgent coaching platform; built a LangGraph RAG tutor, a zero-framework agent harness and an MCP multi-tool agent, each with tests and offline evals.",
@@ -184,7 +184,9 @@ window.SITE = {
    "subZh": "城乡规划 · 五年制",
    "subEn": "Urban planning (5-yr)",
    "img": "assets/board-04.jpg",
-   "href": "#about"
+   "href": "#about",
+   "tipZh": "五年制城乡规划，系统训练空间分析、GIS 与城市系统思维，后来成为做城市数据和业务分析的底子。",
+   "tipEn": "Five-year planning degree: spatial analysis, GIS and systems thinking — the base for later data work."
   },
   {
    "side": "g",
@@ -194,7 +196,9 @@ window.SITE = {
    "subZh": "ArcGIS 图斑 ETL",
    "subEn": "ArcGIS parcel ETL",
    "img": "assets/gis-factors.jpg",
-   "href": "#about"
+   "href": "#about",
+   "tipZh": "ArcGIS 处理三个区域二调 / 三调土地数据 ETL 与图斑核查，产出 10 幅变化专题图，第一次把空间数据当作数据工程来做。",
+   "tipEn": "ArcGIS ETL and QA on land-survey data for three districts; 10 change maps — spatial data treated as data engineering."
   },
   {
    "side": "g",
@@ -204,7 +208,9 @@ window.SITE = {
    "subZh": "中国城市规划学会",
    "subEn": "UPSC",
    "img": "assets/cert-xiangcun.jpg",
-   "href": "#honors"
+   "href": "#honors",
+   "tipZh": "全国村庄规划方案竞赛二等奖：从人口、产业、用地数据出发做村庄发展判断，再落到方案。",
+   "tipEn": "National rural-planning 2nd prize: from population, industry and land data to a village plan."
   },
   {
    "side": "g",
@@ -214,7 +220,9 @@ window.SITE = {
    "subZh": "最佳设计奖",
    "subEn": "Best Design",
    "img": "assets/cert-guotu.jpg",
-   "href": "#honors"
+   "href": "#honors",
+   "tipZh": "全国国土空间规划设计竞赛一等奖 + 最佳设计奖：以发电流程组织片区更新，带团队把分析结论落成完整方案。",
+   "tipEn": "National spatial-planning 1st prize and Best Design: led the team from analysis to a full regeneration scheme."
   },
   {
    "side": "g",
@@ -224,7 +232,9 @@ window.SITE = {
    "subZh": "无人机影像 · 文保数据库",
    "subEn": "Drone imagery · heritage DB",
    "img": "assets/gis-sensitivity.jpg",
-   "href": "#about"
+   "href": "#about",
+   "tipZh": "5000+ 张无人机影像采集、清洗与结构化，构建厘米级三维实景模型；整合 300+ 文保单位属性数据搭建可检索数据库。",
+   "tipEn": "5,000+ drone images structured into a cm-level 3D model; 300+ heritage sites in a searchable database."
   },
   {
    "side": "g",
@@ -234,7 +244,9 @@ window.SITE = {
    "subZh": "安徽省优秀毕业生",
    "subEn": "Provincial Outstanding Grad",
    "img": "assets/cert-youxiu.jpg",
-   "href": "#honors"
+   "href": "#honors",
+   "tipZh": "GPA 专业前 5%，安徽省优秀毕业生；本科阶段完成从规划设计向数据分析的方法积累。",
+   "tipEn": "Top 5% GPA, Provincial Outstanding Graduate; the methods groundwork for moving into data."
   },
   {
    "side": "m",
@@ -244,7 +256,9 @@ window.SITE = {
    "subZh": "价值分层 · 流失 · 陪练",
    "subEn": "Segmentation · churn · coaching",
    "img": "assets/tutor_insight.jpg",
-   "href": "#work"
+   "href": "#work",
+   "tipZh": "千万级存量用户价值分层与圈人、月度离网归因、TeleAgent 智能陪练平台：第一次把 SQL / Python / 大模型同时用在真实业务里。",
+   "tipEn": "Value segmentation for ten-million subscribers, monthly churn attribution and a TeleAgent coaching platform — SQL, Python and LLMs on real business."
   },
   {
    "side": "m",
@@ -254,7 +268,9 @@ window.SITE = {
    "subZh": "城市数据科学与分析 · QS 77",
    "subEn": "Urban Data Science · QS 77",
    "img": "assets/hero-duo.jpg",
-   "href": "#about"
+   "href": "#about",
+   "tipZh": "城市数据科学与分析硕士（QS 77）：空间数据科学编程、机器学习与城市政策分析，同时持续做 Agent / RAG 开源项目。",
+   "tipEn": "MSc Urban Data Science & Analytics (QS 77): spatial data science, ML and policy analytics, alongside agent / RAG projects."
   }
  ],
  "work": [
