@@ -11,13 +11,13 @@ window.SITE = {
   "availabilityEn": "OPEN TO INTERNSHIP · Data Analytics / AI Engineering · Available now · 6 months",
   "headlineZh": [
    "让数据回答业务问题，",
-   "让 AI 应用从 Demo",
-   "<em>走向生产级落地</em>"
+   "让 AI 应用在真实业务中",
+   "<em>可控、可靠地运行</em>"
   ],
   "headlineEn": [
    "Data that answers business questions,",
-   "AI applications that go from demo",
-   "<em>to production</em>"
+   "AI applications that run in real business",
+   "<em>controlled and reliable</em>"
   ],
   "leadZh": "求职意向：数据分析 / AI 应用开发（Agent · RAG）。利兹大学城市数据科学与分析硕士在读（QS 77），安徽建筑大学城乡规划本科前 5%、安徽省优秀毕业生。具备中国电信 AI 数据分析实习经验，负责千万级存量用户价值分层、离网归因与 TeleAgent 智能陪练平台；独立完成 LangGraph RAG 教学平台、零框架 Agent Harness、MCP 多工具 Agent 等项目，均附测试与离线评测。",
   "leadEn": "Seeking data analytics / AI application (agent · RAG) internships. MSc Urban Data Science & Analytics at Leeds (QS 77); BEng Urban Planning, top 5%, Provincial Outstanding Graduate. Interned at China Telecom on value segmentation and churn attribution for ten-million-scale subscribers and a TeleAgent coaching platform; built a LangGraph RAG tutor, a zero-framework agent harness and an MCP multi-tool agent, each with tests and offline evals.",
