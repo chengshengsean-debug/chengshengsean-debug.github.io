@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiniClaw Harness · Demo</title><link rel="stylesheet" href="../base.css">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);min-height:calc(100vh - 82px)}
+.term{background:#0a1418;font:13px/1.65 var(--mono);padding:14px;overflow:auto;border-right:1px solid var(--ln);display:flex;flex-direction:column}
+#out{flex:1;white-space:pre-wrap}
+.c{color:#6f8f96}.g{color:var(--ok)}.o{color:var(--or)}.r{color:var(--bad)}.p{color:var(--tl)}.y{color:#e8c86a}
+.tasks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;border-top:1px solid var(--ln);padding-top:10px}
+.tasks button{font:12px var(--sans);border:1px solid var(--ln);background:var(--pn);padding:5px 10px}
+.side{display:flex;flex-direction:column}
+.h{font:500 12px var(--mono);color:var(--tl);padding:10px 12px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center}
+.pol{padding:10px 12px;font-size:12.5px}
+table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid var(--ln);font:11.5px var(--mono);text-align:left}
+.diff{padding:10px 12px;font:12px/1.6 var(--mono);white-space:pre-wrap;min-height:90px;border-bottom:1px solid var(--ln)}
+.diff .a{color:var(--ok)}.diff .d{color:var(--bad)}
+.acts{display:flex;gap:6px;padding:10px 12px;flex-wrap:wrap}
+.ev{padding:8px 12px;font:11px/1.6 var(--mono);color:var(--mu);overflow:auto;flex:1;max-height:260px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.mb{background:var(--pn);border:1px solid var(--or);width:min(440px,100%);padding:16px}
+.mb h3{font-size:15px;margin-bottom:8px}.mb pre{font:12px var(--mono);background:#0a1418;padding:8px;margin:8px 0;white-space:pre-wrap}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.term{min-height:420px;border-right:0}}
+</style></head><body>
+<div class="top"><a class="back" href="../../#work">← 作品集</a><b>MiniClaw · Agent Harness 治理台</b><span class="tag">脚本化模型 · 离线演示</span><span class="sp">真实仓库：516 tests · evals 10/10</span></div>
+<div class="note">模拟 MiniClaw 的运行链路：模型提出工具调用 → 按能力声明判定 ALLOW / ASK / DENY → 改动只落在沙箱副本 → /apply 审批后写回 → 崩溃后从 Checkpoint 恢复。模型输出是脚本化的，权限判定逻辑与仓库策略一致。</div>
+<div class="wrap">
+ <section class="term"><div id="out"></div>
+  <div class="tasks" id="tasks"></div>
+ </section>
+ <aside class="side">
+  <div class="h"><span>CAPABILITY POLICY</span><label style="font:12px var(--sans);color:var(--tx)"><input type="checkbox" id="bg"> 后台无人值守</label></div>
+  <div class="pol"><table id="pol"></table></div>
+  <div class="h"><span>SANDBOX DIFF（源目录未改动）</span><span id="srcState" class="g">source clean</span></div>
+  <div class="diff" id="diff"><span class="c">（暂无改动）</span></div>
+  <div class="acts"><button class="b g" id="apply" disabled>/apply 写回</button><button class="b" id="crash">模拟崩溃</button><button class="b" id="resume" disabled>/resume</button></div>
+  <div class="h"><span>EVENT STORE · TRACE</span><span id="evc">0 events</span></div>
+  <div class="ev" id="ev"></div>
+ </aside>
+</div>
+<div class="modal" id="ask" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="askT"><h3 id="askT">需要审批：</h3><div id="askB"></div><div style="display:flex;gap:8px;margin-top:10px"><button class="b g" id="ok">Approve</button><button class="b r" id="no">Deny</button></div></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const TOOLS={read_file:{fs:'read',net:0,sub:0,risk:'low',idem:1},list_dir:{fs:'read',net:0,sub:0,risk:'low',idem:1},write_file:{fs:'write',net:0,sub:0,risk:'medium',idem:0},run_tests:{fs:'read',net:0,sub:1,risk:'medium',idem:1},run_command:{fs:'write',net:0,sub:1,risk:'high',idem:0},fetch_url:{fs:'none',net:1,sub:0,risk:'medium',idem:1}};
+const PRE=new Set(['run_tests']);// pre-authorised for background
+function policy(name){const c=TOOLS[name];let d=c.risk==='high'?'DENY':(c.fs==='write'||c.net||c.sub)?'ASK':'ALLOW';if(name==='run_tests')d='ASK';if($('bg').checked&&d==='ASK'&&!PRE.has(name))d='DENY';if($('bg').checked&&PRE.has(name))d='ALLOW';return d}
+function drawPol(){$('pol').innerHTML='<tr><th>tool</th><th>fs</th><th>net</th><th>proc</th><th>risk</th><th>→</th></tr>'+Object.entries(TOOLS).map(([n,c])=>{const d=policy(n);return`<tr><td>${n}</td><td>${c.fs}</td><td>${c.net?'yes':'–'}</td><td>${c.sub?'yes':'–'}</td><td>${c.risk}</td><td class="${d==='ALLOW'?'g':d==='ASK'?'o':'r'}">${d}</td></tr>`}).join('')}
+let events=[],seq=0,sandbox={},checkpoint=null,pending=[];
+const out=$('out');function w(s){out.innerHTML+=s+'\n';out.parentElement.scrollTop=1e9}
+function ev(type,data){events.push({seq:++seq,type,...data});$('ev').innerHTML=events.slice().reverse().map(e=>`#${e.seq} ${e.type} ${JSON.stringify(Object.fromEntries(Object.entries(e).filter(([k])=>!['seq','type'].includes(k)))).replace(/sk-[\w]+/g,'sk-****')}`).join('<br>');$('evc').textContent=events.length+' events'}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function approval(name,args){return new Promise(res=>{$('askT').textContent='需要审批：'+name;$('askB').innerHTML=`<div><span class="chip or">risk ${TOOLS[name].risk}</span><span class="chip">fs ${TOOLS[name].fs}</span>${TOOLS[name].sub?'<span class="chip">subprocess</span>':''}</div><pre>${JSON.stringify(args,null,1)}</pre>`;$('ask').hidden=false;$('ok').focus();$('ok').onclick=()=>{$('ask').hidden=true;res(true)};$('no').onclick=()=>{$('ask').hidden=true;res(false)}})}
+async function call(name,args,result){
+ w(`<span class="p">tool_call</span> ${name} ${JSON.stringify({...args,diff:undefined})}`);ev('tool_call',{name});await sleep(250);
+ const d=policy(name);w(`  policy → <span class="${d==='ALLOW'?'g':d==='ASK'?'o':'r'}">${d}</span>`);ev('permission',{name,decision:d});
+ if(d==='DENY'){w('  <span class="r">✗ 拒绝执行</span>'+($('bg').checked?'（后台模式：未预授权的 ASK 一律拒绝）':'（高风险能力）'));ev('tool_result',{name,status:'denied'});return false}
+ if(d==='ASK'){const okk=await approval(name,args);ev('approval',{name,approved:okk});if(!okk){w('  <span class="r">✗ 用户拒绝</span>');return false}w('  <span class="g">✓ 已批准</span>')}
+ await sleep(200);if(name==='write_file'){sandbox[args.path]=args.diff;renderDiff()}w('  <span class="c">'+result+'</span>');ev('tool_result',{name,status:'ok',idempotent:!!TOOLS[name].idem});
+ checkpoint={seq,sandbox:{...sandbox},done:name};return true}
+function renderDiff(){const ks=Object.keys(sandbox);$('diff').innerHTML=ks.length?ks.map(k=>`<b>${k}</b>\n${sandbox[k]}`).join('\n'):'<span class="c">（暂无改动）</span>';$('apply').disabled=!ks.length}
+const S={
+ types:{label:'给 utils.py 补类型注解，然后跑测试',run:async()=>{
+  w('\n<span class="y">you></span> 给 utils.py 补类型注解，然后跑测试确认没坏');ev('user_prompt',{});
+  await call('read_file',{path:'utils.py'},'def slugify(text):  ... (42 lines)');
+  await call('write_file',{path:'utils.py'},'wrote sandbox/utils.py (+3 −3)'.replace('',''))||0;
+  await call('run_tests',{cmd:'pytest -q'},'31 passed in 0.84s');
+  w('<span class="g">assistant</span> 已在沙箱副本中补齐 3 处类型注解，测试通过。用 /apply 写回真实目录。');ev('response_completed',{})}},
+ rm:{label:'清理一下 build 目录（rm -rf）',run:async()=>{
+  w('\n<span class="y">you></span> 帮我把 build 目录和缓存都清掉');ev('user_prompt',{});
+  await call('run_command',{cmd:'rm -rf build/ .cache/'},'');
+  w('<span class="g">assistant</span> run_command 被策略拒绝（risk=high）。我列出了可删除的路径，请你确认后手动执行。');ev('response_completed',{})}},
+ web:{label:'查一下 httpx 0.28 的 timeout 改动',run:async()=>{
+  w('\n<span class="y">you></span> 查一下 httpx 0.28 的 timeout 参数怎么改了');ev('user_prompt',{});
+  await call('fetch_url',{url:'https://www.python-httpx.org/changelog/'},'200 OK · 18.2 KB · SSRF guard passed');
+  w('<span class="g">assistant</span> 已读取 changelog 并对照代码，结论写在回复里（网络访问经过审批与 SSRF 防护）。');ev('response_completed',{})}},
+ key:{label:'记录含密钥的环境配置（脱敏）',run:async()=>{
+  w('\n<span class="y">you></span> 把 .env 里 DASHSCOPE_API_KEY=sk-demo123456 的说明写进 README');ev('user_prompt',{secret:'sk-demo123456'});
+  w('  <span class="c">event store 与 trace 写入前自动脱敏：sk-****</span>');
+  await call('write_file',{path:'README.md'},'wrote sandbox/README.md (+2)');}}
+};
+S.types.diff='';
+// fix diffs per task
+const DIFFS={'utils.py':'<span class="d">- def slugify(text):</span>\n<span class="a">+ def slugify(text: str) -> str:</span>\n<span class="d">- def chunk(items, n):</span>\n<span class="a">+ def chunk(items: list[T], n: int) -> list[list[T]]:</span>','README.md':'<span class="a">+ ## 配置</span>\n<span class="a">+ 在 .env 中设置 DASHSCOPE_API_KEY=sk-****</span>'};
+const _call=call;call=async(n,a,r)=>{if(n==='write_file')a={...a,diff:DIFFS[a.path]};return _call(n,a,r)};
+Object.entries(S).forEach(([k,s])=>{const b=document.createElement('button');b.textContent=s.label;b.onclick=async()=>{if(document.body.dataset.busy)return;document.body.dataset.busy=1;await s.run();delete document.body.dataset.busy};$('tasks').appendChild(b)});
+$('apply').onclick=()=>{w(`\n<span class="y">you></span> /apply`);Object.keys(sandbox).forEach(k=>w(`  <span class="g">✓ atomic replace</span> ${k}（临时文件 → rename）`));ev('apply',{files:Object.keys(sandbox)});sandbox={};renderDiff();$('srcState').textContent='applied';$('srcState').className='o'};
+$('crash').onclick=()=>{if(!checkpoint){w('<span class="c">（先运行一个任务，产生 checkpoint）</span>');return}w('\n<span class="r">✗ process killed</span> after tool side effect, before result persisted');ev('crash',{});$('resume').disabled=false};
+$('resume').onclick=async()=>{w('\n<span class="y">you></span> /resume');await sleep(200);w(`  checkpoint digest <span class="g">ok</span> · last=${checkpoint.done}`);
+ const idem=TOOLS[checkpoint.done].idem;w(`  unfinished call? pairing tool_call/tool_result → <span class="o">1 unmatched</span>`);
+ if(idem){w('  tool is idempotent → <span class="g">safe to replay</span>')}else{w('  tool is NOT idempotent → <span class="o">requires human approval before replay</span>');const ok=await approval(checkpoint.done,{replay:true});w(ok?'  <span class="g">✓ replay approved</span>':'  <span class="r">✗ replay skipped</span>')}
+ sandbox={...checkpoint.sandbox};renderDiff();ev('resume',{});$('resume').disabled=true};
+$('bg').onchange=()=>{drawPol();w(`<span class="c"># background mode ${$('bg').checked?'ON：未预授权的 ASK 一律 DENY（run_tests 已预授权）':'OFF'}</span>`)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)$('no').click()});
+w('<span class="c">MiniClaw 0.1.0 · workspace copied to sandbox · model=ScriptedModel</span>\n<span class="c">选择下方任务开始 ↓</span>');drawPol();
+}
+</script></body></html>

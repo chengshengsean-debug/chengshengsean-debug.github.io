@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A/B 实验计算器 · Demo</title><link rel="stylesheet" href="../base.css">
+<style>
+.wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:0;min-height:calc(100vh - 80px)}
+.side{border-right:1px solid var(--ln);padding:16px;background:var(--pn)}
+.side h3{font-size:13px;color:var(--tl);margin:12px 0 6px;font-family:var(--mono)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:12px;color:var(--mu);display:block}
+label input{width:100%;margin-top:2px}
+.main{padding:16px;display:grid;gap:14px;align-content:start}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cd{border:1px solid var(--ln);background:var(--pn);padding:10px 12px}
+.cd b{display:block;font:500 22px var(--mono)}.cd span{font-size:12px;color:var(--mu)}
+.cd.hl{border-color:var(--or)}
+.verdict{border-left:4px solid var(--or);background:var(--pn);padding:10px 14px;font-size:14.5px}
+.panel{border:1px solid var(--ln);background:var(--pn);padding:12px}
+.panel h4{font:500 12px var(--mono);color:var(--tl);margin-bottom:8px}
+canvas{width:100%;height:220px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 8px;border-bottom:1px solid var(--ln);text-align:right;font-family:var(--mono)}th:first-child,td:first-child{text-align:left;font-family:var(--sans)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--ln)}.cards{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="top"><a class="back" href="../../#work">← 作品集</a><b>A/B 实验分析计算器</b><span class="tag">浏览器内真实计算</span><span class="sp">默认数据：Cookie Cats 公开数据集（gate_30 vs gate_40）</span></div>
+<div class="note">所有统计量（SRM 卡方、双比例 z 检验、Wald / Newcombe 置信区间、Bootstrap、功效与 MDE）都在你的浏览器里实时计算。改数字，结论随之更新。</div>
+<div class="wrap">
+ <aside class="side">
+  <h3>指标预设</h3>
+  <div class="seg"><button class="b" data-pre="d7">7 日留存</button><button class="b" data-pre="d1">1 日留存</button><button class="b" data-pre="custom">清空自定义</button></div>
+  <h3>对照组 A（gate_30）</h3>
+  <div class="row"><label>样本量 n<input id="nA" type="number" min="1"></label><label>转化数 x<input id="xA" type="number" min="0"></label></div>
+  <h3>实验组 B（gate_40）</h3>
+  <div class="row"><label>样本量 n<input id="nB" type="number" min="1"></label><label>转化数 x<input id="xB" type="number" min="0"></label></div>
+  <h3>检验设置</h3>
+  <div class="row"><label>显著性 α<input id="alpha" type="number" step="0.01" value="0.05"></label><label>目标功效 1−β<input id="pw" type="number" step="0.05" value="0.8"></label></div>
+  <div class="row" style="margin-top:8px"><label>Bootstrap 次数<input id="nb" type="number" value="5000" step="500"></label><label>SRM 告警线<input id="srm" type="number" value="0.001" step="0.001"></label></div>
+  <button class="b p" id="run" style="width:100%;margin-top:14px">重新计算</button>
+ </aside>
+ <main class="main">
+  <div class="cards">
+   <div class="cd"><b id="rA">–</b><span>A 转化率</span></div><div class="cd"><b id="rB">–</b><span>B 转化率</span></div>
+   <div class="cd hl"><b id="dd">–</b><span>差值（B − A）</span></div><div class="cd hl"><b id="pp">–</b><span>双侧 p 值</span></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+  <div class="panel"><h4>BOOTSTRAP 差值分布 · 95% 区间（阴影）</h4><canvas id="cv"></canvas></div>
+  <div class="panel"><h4>统计明细</h4><table id="tbl"></table></div>
+ </main>
+</div>
+<script>
+{
+const P={d7:[44700,8502,45489,8279],d1:[44700,20034,45489,20119]};
+const $=id=>document.getElementById(id);
+function set(p){[$('nA').value,$('xA').value,$('nB').value,$('xB').value]=p;run()}
+// normal CDF / inverse
+function phi(z){const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p}
+function zq(p){// Acklam
+ const a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-.00778489400243029,-.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[.00778469570904146,.32246712907004,2.445134137143,3.75440866190742];
+ const q=p<.02425?Math.sqrt(-2*Math.log(p)):p>1-.02425?Math.sqrt(-2*Math.log(1-p)):null;
+ if(q!==null&&p<.5)return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+ if(q!==null)return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+ const r=p-.5,s=r*r;return(((((a[0]*s+a[1])*s+a[2])*s+a[3])*s+a[4])*s+a[5])*r/(((((b[0]*s+b[1])*s+b[2])*s+b[3])*s+b[4])*s+1)}
+function wilson(x,n,z){const p=x/n,den=1+z*z/n,c=(p+z*z/(2*n))/den,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/den;return[c-h,c+h]}
+function rnorm(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const pct=v=>(v*100).toFixed(2)+'%',pp=v=>(v*100>=0?'+':'')+(v*100).toFixed(2)+' pp';
+function run(){
+ const nA=+$('nA').value,xA=+$('xA').value,nB=+$('nB').value,xB=+$('xB').value,al=+$('alpha').value,pw=+$('pw').value,NB=Math.min(20000,Math.max(200,+$('nb').value)),sl=+$('srm').value;
+ if(!(nA>0&&nB>0&&xA>=0&&xB>=0&&xA<=nA&&xB<=nB)){$('verdict').textContent='请输入有效的样本量与转化数（0 ≤ x ≤ n）。';return}
+ const pA=xA/nA,pB=xB/nB,d=pB-pA,pool=(xA+xB)/(nA+nB),se0=Math.sqrt(pool*(1-pool)*(1/nA+1/nB)),z=d/se0,p=2*(1-phi(Math.abs(z)));
+ const zc=zq(1-al/2),se=Math.sqrt(pA*(1-pA)/nA+pB*(1-pB)/nB),wald=[d-zc*se,d+zc*se];
+ const [lA,uA]=wilson(xA,nA,zc),[lB,uB]=wilson(xB,nB,zc);
+ const newc=[d-Math.sqrt((pB-lB)**2+(uA-pA)**2),d+Math.sqrt((uB-pB)**2+(pA-lA)**2)];
+ // SRM chi-square vs 50/50
+ const N=nA+nB,e=N/2,chi=((nA-e)**2+(nB-e)**2)/e,psrm=2*(1-phi(Math.sqrt(chi)));
+ // power at observed effect & MDE at current n
+ const zb=zq(pw),power=phi(Math.abs(d)/se-zc),mde=(zc+zb)*Math.sqrt(pA*(1-pA)*(1/nA+1/nB));
+ const nNeed=Math.ceil(((zc+zb)**2*(pA*(1-pA)+pB*(1-pB)))/(d*d||1e-12));
+ // bootstrap (normal approx to binomial resampling)
+ const bs=new Float64Array(NB);let worse=0;
+ for(let i=0;i<NB;i++){const a=(xA+rnorm()*Math.sqrt(nA*pA*(1-pA)))/nA,b=(xB+rnorm()*Math.sqrt(nB*pB*(1-pB)))/nB;bs[i]=b-a;if(b<a)worse++}
+ const so=[...bs].sort((a,b)=>a-b),q=f=>so[Math.floor(f*(NB-1))],bci=[q(al/2),q(1-al/2)];
+ $('rA').textContent=pct(pA);$('rB').textContent=pct(pB);$('dd').textContent=pp(d);$('pp').textContent=p<1e-4?p.toExponential(1):p.toFixed(4);
+ const sig=p<al,srmBad=psrm<sl;
+ $('verdict').innerHTML=(srmBad?`<b style="color:var(--bad)">⚠ SRM 告警</b>：分流比例 p = ${psrm.toExponential(2)} < ${sl}，实验结果不可信，先排查分流。<br>`:'')+
+  (sig?`<b>${d<0?'显著下降':'显著上升'}</b> ${pp(d)}（p = ${p.toFixed(4)}，${Math.round((1-al)*100)}% Newcombe CI [${pp(newc[0])}, ${pp(newc[1])}]）。${d<0?'建议<b>不上线</b>。':'可考虑上线，并关注护栏指标。'}`
+     :`<b>不显著</b>（p = ${p.toFixed(4)}）。当前样本下对观测效应的功效约 <b>${(power*100).toFixed(0)}%</b>${power<pw?'，功效不足：「不显著」不等于「没有影响」':''}；要以 ${Math.round(pw*100)}% 功效检出 ${pp(d)}，每组约需 ${nNeed.toLocaleString()} 人。`)+
+  ` Bootstrap 显示 B 劣于 A 的概率为 <b>${(worse/NB*100).toFixed(1)}%</b>。`;
+ $('tbl').innerHTML=`<tr><th>项目</th><th>值</th></tr>
+ <tr><td>SRM 卡方（期望 50/50）</td><td>χ² = ${chi.toFixed(2)}, p = ${psrm.toFixed(4)}</td></tr>
+ <tr><td>A / B 占比</td><td>${(nA/N*100).toFixed(1)}% / ${(nB/N*100).toFixed(1)}%</td></tr>
+ <tr><td>z 统计量（合并方差）</td><td>${z.toFixed(3)}</td></tr>
+ <tr><td>Wald CI</td><td>[${pp(wald[0])}, ${pp(wald[1])}]</td></tr>
+ <tr><td>Newcombe（Wilson）CI</td><td>[${pp(newc[0])}, ${pp(newc[1])}]</td></tr>
+ <tr><td>Bootstrap 百分位 CI（${NB} 次）</td><td>[${pp(bci[0])}, ${pp(bci[1])}]</td></tr>
+ <tr><td>观测效应下的功效</td><td>${(power*100).toFixed(1)}%</td></tr>
+ <tr><td>当前样本 MDE（α=${al}, 1−β=${pw}）</td><td>±${(mde*100).toFixed(2)} pp</td></tr>
+ <tr><td>相对变化</td><td>${(d/pA*100).toFixed(2)}%</td></tr>`;
+ draw(bs,bci);
+}
+function draw(bs,ci){
+ const c=$('cv'),W=c.clientWidth,H=c.clientHeight,dpr=devicePixelRatio||1;c.width=W*dpr;c.height=H*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,W,H);
+ let mn=Math.min(...bs,0),mx=Math.max(...bs,0);const pad=(mx-mn)*.08;mn-=pad;mx+=pad;const B=60,h=new Array(B).fill(0);
+ for(const v of bs)h[Math.min(B-1,Math.floor((v-mn)/(mx-mn)*B))]++;const top=Math.max(...h),X=v=>30+(v-mn)/(mx-mn)*(W-40);
+ g.fillStyle='rgba(223,122,44,.13)';g.fillRect(X(ci[0]),10,X(ci[1])-X(ci[0]),H-40);
+ g.fillStyle='#9fc0c6';h.forEach((k,i)=>{const x0=X(mn+i*(mx-mn)/B),x1=X(mn+(i+1)*(mx-mn)/B),bh=k/top*(H-50);g.fillRect(x0,H-30-bh,Math.max(1,x1-x0-1),bh)});
+ g.strokeStyle='#e5735f';g.setLineDash([4,4]);g.beginPath();g.moveTo(X(0),8);g.lineTo(X(0),H-30);g.stroke();g.setLineDash([]);
+ g.fillStyle='#8ea4a9';g.font='11px JetBrains Mono,monospace';[mn,(mn+mx)/2,mx].forEach(v=>{g.fillText((v*100).toFixed(2)+'pp',Math.min(W-60,Math.max(0,X(v)-24)),H-12)});g.fillStyle='#e5735f';g.fillText('0',X(0)+4,20);
+}
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>b.dataset.pre==='custom'?['nA','xA','nB','xB'].forEach(i=>$(i).value=''):set(P[b.dataset.pre]));
+$('run').onclick=run;['nA','xA','nB','xB','alpha','pw'].forEach(i=>$(i).addEventListener('change',run));
+new ResizeObserver(()=>run()).observe($('cv'));
+set(P.d7);
+}
+</script></body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 学习伙伴 · Demo</title><link rel="stylesheet" href="../base.css">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 82px)}
+.chat{display:flex;flex-direction:column;border-right:1px solid var(--ln)}
+.msgs{flex:1;overflow:auto;padding:16px;display:grid;gap:12px;align-content:start}
+.m{max-width:86%;padding:10px 12px;border:1px solid var(--ln);background:var(--pn);font-size:14px}
+.m.u{justify-self:end;background:#1f3b44;border-color:#2f5560}
+.m .st{font:500 11px var(--mono);margin-bottom:4px}
+.src{margin-top:8px;border-top:1px dashed var(--ln);padding-top:6px;font-size:12px;color:var(--mu)}
+.src b{color:var(--tl);font-weight:500}
+.sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}.sug button{font-size:12px;border:1px solid var(--ln);background:var(--pn);padding:3px 9px}
+.ask{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}.ask input{flex:1}
+.side{display:flex;flex-direction:column}
+.h{font:500 12px var(--mono);color:var(--tl);padding:10px 12px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between}
+.graph{padding:12px;display:grid;gap:6px}
+.nd{display:flex;align-items:center;gap:8px;font:12px var(--mono);padding:6px 8px;border:1px solid var(--ln);background:var(--pn);opacity:.35;transition:.2s}
+.nd.on{opacity:1}.nd.cur{border-color:var(--or);box-shadow:0 0 0 2px rgba(223,122,44,.25)}
+.nd i{width:9px;height:9px;border-radius:50%;background:var(--mu);flex:none}.nd.ok i{background:var(--ok)}.nd.warn i{background:var(--or)}.nd.bad i{background:var(--bad)}
+.nd small{margin-left:auto;color:var(--mu)}
+.mast{padding:12px;display:grid;gap:7px;border-top:1px solid var(--ln)}
+.mr{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12.5px}
+.mr .bar{height:8px;background:#0c171b}.mr .bar i{display:block;height:100%;background:var(--tl);transition:width .4s}
+.mr.hot .bar i{background:var(--or)}
+.ctl{padding:10px 12px;border-top:1px solid var(--ln);font-size:12.5px;display:grid;gap:6px}
+.ctl label{display:flex;gap:8px;align-items:center}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.chat{border-right:0;border-bottom:1px solid var(--ln)}.msgs{min-height:320px}}
+</style></head><body>
+<div class="top"><a class="back" href="../../#work">← 作品集</a><b>AI 学习伙伴 · 课程问答</b><span class="tag">LangGraph 流程模拟</span><span class="sp">检索在浏览器内真实计算；回答为抽取式，不调用大模型</span></div>
+<div class="note">复刻项目中的问答状态图：retrieve → evidence_check →（不足）query_rewrite → 重检索 → cite / refuse，每一步写入右侧 Agent Trace，并更新知识点掌握度。课程片段为按课程主题编写的示例资料。</div>
+<div class="wrap">
+ <section class="chat">
+  <div class="msgs" id="msgs"><div class="m"><div class="st"><span class="chip ok">personalize_opener</span></div>你好！我是 AI Agent 课程的学习伙伴。问我 LangChain、LangGraph、MCP 或 RAG 的问题；资料里找不到证据的问题，我会先改写查询再找一次，仍然不够就会直说。</div></div>
+  <div class="sug" id="sug"></div>
+  <form class="ask" id="ask"><input type="text" id="q" placeholder="向课程助教提问…" autocomplete="off"><button class="b p">发送</button></form>
+ </section>
+ <aside class="side">
+  <div class="h"><span>AGENT TRACE</span><span id="tid">run —</span></div>
+  <div class="graph" id="graph"></div>
+  <div class="h"><span>LEARNER STATE · 掌握度</span><span>问答接触</span></div>
+  <div class="mast" id="mast"></div>
+  <div class="ctl"><label><input type="checkbox" id="strict"> 严格模式：提高证据阈值（更容易触发改写与拒答）</label></div>
+ </aside>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const KB=[
+ {topic:'langchain.agent',src:'01 LangChain Agent · p.3',t:'Agent 与普通 LLM 调用的区别在于：Agent 会根据目标自主决定调用哪个工具、以什么顺序调用，并根据工具返回的观察结果继续推理，而普通调用只做一次输入到输出的映射。'},
+ {topic:'langchain.tools',src:'01 LangChain Agent · p.7',t:'工具通过 @tool 装饰器或 StructuredTool 定义，函数的 docstring 和参数类型会被转换成模型可读的工具描述，模型据此生成 function calling 参数。'},
+ {topic:'langchain.memory',src:'01 LangChain Agent · p.11',t:'记忆分为短期记忆和长期记忆。短期记忆保存在当前会话的消息历史中，需要按 token 预算裁剪；长期记忆通常写入向量库或数据库，按需检索后注入上下文。'},
+ {topic:'langgraph.state',src:'02 LangGraph · p.4',t:'LangGraph 用 TypedDict 定义共享 State，每个节点读取 State 并返回需要更新的字段，reducer 决定字段是覆盖还是追加，例如消息列表使用 add_messages 追加。'},
+ {topic:'langgraph.edges',src:'02 LangGraph · p.9',t:'条件边通过 add_conditional_edges 注册：传入一个路由函数，函数根据当前 State 返回下一个节点的名称，从而实现分支和循环。'},
+ {topic:'langgraph.loops',src:'02 LangGraph · p.12',t:'循环必须有退出条件。可以在 State 中维护计数器，路由函数在达到上限时走向 END；同时配置 recursion_limit 作为兜底，防止模型反复调用工具形成死循环。'},
+ {topic:'mcp.protocol',src:'03 MCP · p.2',t:'MCP（Model Context Protocol）是把工具、资源和提示词标准化暴露给模型的协议。Server 负责实现并声明工具，Client 负责连接 Server、列出工具并把调用结果交还给模型。'},
+ {topic:'mcp.server',src:'03 MCP · p.8',t:'一个 MCP Server 可以通过 stdio 或 SSE 与 Client 通信；新增工具时只需注册新的 Server，主 Agent 链路无需修改，这就是多服务架构的扩展性来源。'},
+ {topic:'rag.chunk',src:'04 RAG · p.5',t:'文档切分要兼顾语义完整与长度：按句子边界打包成块，块之间保留少量重叠，避免把一句话切断导致检索片段语义残缺。'},
+ {topic:'rag.retrieval',src:'04 RAG · p.10',t:'减少幻觉的常见做法：设置相似度阈值过滤低质量召回、要求回答引用来源、证据不足时拒答，并通过离线评测集检查引用是否与问题相关。'},
+ {topic:'rag.rerank',src:'04 RAG · p.14',t:'重排序（rerank）在向量召回之后用交叉编码器对候选片段重新打分，提高 Top-K 的相关性，但会增加一次模型调用的延迟。'}
+];
+const TOPICS={'langchain.agent':'Agent 基本概念','langchain.tools':'工具调用','langchain.memory':'记忆与上下文','langgraph.state':'State','langgraph.edges':'条件边','langgraph.loops':'循环与退出','mcp.protocol':'MCP 协议','mcp.server':'Server / Client','rag.chunk':'分块','rag.retrieval':'检索与幻觉','rag.rerank':'重排序'};
+const mast=Object.fromEntries(Object.keys(TOPICS).map(k=>[k,0]));
+const NODES=['personalize_opener','router','retrieve','evidence_check','query_rewrite','retrieve#2','evidence_check#2','generate_cite','refuse','learner_update'];
+function tok(s){const t={};s=s.toLowerCase();(s.match(/[a-z0-9_]+/g)||[]).forEach(w=>t[w]=(t[w]||0)+1);const z=s.replace(/[^一-龥]/g,'');for(let i=0;i<z.length-1;i++){const b=z.slice(i,i+2);t[b]=(t[b]||0)+1}return t}
+const df={};KB.forEach(k=>{k.tf=tok(k.t+' '+TOPICS[k.topic]);Object.keys(k.tf).forEach(w=>df[w]=(df[w]||0)+1)});
+const idf=w=>Math.log((KB.length+1)/((df[w]||0)+1))+1;
+function vec(tf){const v={};let n=0;for(const k in tf){v[k]=tf[k]*idf(k);n+=v[k]**2}n=Math.sqrt(n)||1;for(const k in v)v[k]/=n;return v}
+KB.forEach(k=>k.v=vec(k.tf));
+const cos=(a,b)=>{let s=0;for(const k in a)if(b[k])s+=a[k]*b[k];return s};
+function retrieve(q){const qv=vec(tok(q));return KB.map(k=>({k,s:cos(qv,k.v)})).sort((a,b)=>b.s-a.s).slice(0,3)}
+const REWRITE={'条件':'条件边 路由函数 add_conditional_edges','幻觉':'减少幻觉 相似度阈值 引用 拒答','记忆':'短期记忆 长期记忆 上下文','mcp':'MCP Server Client 协议','工具':'tool 工具 function calling','循环':'循环 退出条件 recursion_limit','切':'切分 chunk 句子','agent':'Agent 自主 工具 推理'};
+function rewrite(q){let extra=Object.entries(REWRITE).filter(([k])=>q.toLowerCase().includes(k)).map(([,v])=>v).join(' ');return extra?q+' '+extra:q+' 相关核心概念与定义'}
+function drawGraph(state){$('graph').innerHTML=NODES.map(n=>{const s=state[n];return`<div class="nd ${s?'on '+(s.c||''):''} ${state.cur===n?'cur':''}"><i></i>${n}<small>${s?s.d:''}</small></div>`}).join('')}
+function drawMast(hot=[]){$('mast').innerHTML=Object.entries(TOPICS).map(([k,n])=>`<div class="mr ${hot.includes(k)?'hot':''}"><span>${n}</span><div class="bar"><i style="width:${Math.min(100,mast[k]*25)}%"></i></div><span class="mono">${mast[k]}</span></div>`).join('')}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let busy=false;
+async function run(q){
+ if(busy)return;busy=true;add(q,'u');const st={};const set=async(n,d,c='ok')=>{st[n]={d,c};st.cur=n;drawGraph(st);await sleep(320)};
+ $('tid').textContent='run '+Math.random().toString(16).slice(2,8);
+ const tau=$('strict').checked?0.32:0.2;
+ await set('personalize_opener','profile=y');await set('router','rag_answer');
+ let hits=retrieve(q);await set('retrieve',`chunks=${hits.filter(h=>h.s>0).length} top=${hits[0].s.toFixed(2)}`);
+ let ok=hits[0].s>=tau;await set('evidence_check',ok?'sufficient':'insufficient',ok?'ok':'warn');
+ if(!ok){const q2=rewrite(q);await set('query_rewrite',q2.slice(0,22)+'…','warn');hits=retrieve(q2);await set('retrieve#2',`top=${hits[0].s.toFixed(2)}`);ok=hits[0].s>=tau;await set('evidence_check#2',ok?'sufficient':'insufficient',ok?'ok':'bad')}
+ let touched=[];
+ if(ok){const good=hits.filter(h=>h.s>=tau*.8);touched=[...new Set(good.map(h=>h.k.topic))];await set('generate_cite',`citations=${good.length}`);
+  add(good.map((h,i)=>`${h.k.t}<sup class="mono" style="color:var(--or)">[${i+1}]</sup>`).join('<br><br>'),'a',`<span class="chip ok">有证据回答</span>`,`<div class="src">${good.map((h,i)=>`<b>[${i+1}]</b> ${h.k.src} · sim ${h.s.toFixed(2)}`).join('<br>')}</div>`)}
+ else{await set('refuse','insufficient_evidence','bad');add('当前课程材料中没有找到足够证据回答这个问题。我已经改写查询重新检索过一次，仍然不足，所以不编造答案。建议换个问法，或请讲师补充资料。','a','<span class="chip bad">证据不足 · 已拒答</span>')}
+ touched.forEach(t=>mast[t]++);await set('learner_update',`touched=${touched.length}`);st.cur=null;drawGraph(st);drawMast(touched);busy=false;
+}
+function add(t,who,stt='',extra=''){const m=document.createElement('div');m.className='m '+who;m.innerHTML=(stt?`<div class="st">${stt}</div>`:'')+(who==='u'?t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])):t)+extra;$('msgs').appendChild(m);$('msgs').scrollTop=1e9}
+['LangGraph 里的条件边怎么实现路由？','RAG 系统怎么减少幻觉？','MCP 的 Server 和 Client 分别负责什么？','怎么防止 Agent 死循环？','明天伦敦天气怎么样？'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>run(s);$('sug').appendChild(b)});
+$('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q){run(q);$('q').value=''}};
+drawGraph({});drawMast();
+}
+</script></body></html>

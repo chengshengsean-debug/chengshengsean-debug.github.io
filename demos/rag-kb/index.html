@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG 知识库问答 · Demo</title><link rel="stylesheet" href="../base.css">
+<style>
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr) 340px;min-height:calc(100vh - 82px)}
+.col{border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0}.col:last-child{border-right:0}
+.h{font:500 12px var(--mono);color:var(--tl);padding:10px 12px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center}
+.docs{padding:10px;display:grid;gap:6px}
+.doc{border:1px solid var(--ln);background:var(--pn);padding:8px 10px;font-size:13px}
+.doc small{display:block;color:var(--mu);font:11px var(--mono)}
+.drop{margin:10px;border:1px dashed var(--ln);padding:12px;text-align:center;font-size:12.5px;color:var(--mu)}
+.ctrl{padding:10px 12px;border-top:1px solid var(--ln);display:grid;gap:8px;font-size:12.5px;margin-top:auto}
+.ctrl label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.msgs{flex:1;overflow:auto;padding:14px;display:grid;gap:12px;align-content:start}
+.m{max-width:88%;padding:10px 12px;border:1px solid var(--ln);background:var(--pn);font-size:14px}
+.m.u{justify-self:end;background:#1f3b44;border-color:#2f5560}
+.m .st{font:500 11px var(--mono);margin-bottom:4px}
+.cite{display:inline-block;font:500 11px var(--mono);background:var(--or);color:#fff;padding:0 5px;margin:0 2px;cursor:pointer;border:0}
+.ask{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}.ask input{flex:1}
+.sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.sug button{font-size:12px;border:1px solid var(--ln);background:var(--pn);padding:3px 9px}
+.hits{overflow:auto;padding:10px;display:grid;gap:8px;align-content:start}
+.hit{border:1px solid var(--ln);background:var(--pn);padding:8px 10px;font-size:13px}
+.hit.on{border-color:var(--or);box-shadow:0 0 0 2px rgba(223,122,44,.25)}
+.hit.low{opacity:.5}
+.hit .meta{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mu);margin-bottom:4px}
+.bar{height:4px;background:#0c171b;margin-top:6px}.bar i{display:block;height:100%;background:var(--tl)}
+.log{font:11.5px/1.6 var(--mono);color:var(--mu);padding:8px 12px;border-top:1px solid var(--ln);max-height:140px;overflow:auto}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}.col{border-right:0;border-bottom:1px solid var(--ln)}.msgs{min-height:300px}}
+</style></head><body>
+<div class="top"><a class="back" href="../../#work">← 作品集</a><b>Milvus RAG 知识库问答</b><span class="tag">浏览器内真实检索</span><span class="sp">示例文档为虚构内容，仅用于演示</span></div>
+<div class="note">切分、向量化（TF-IDF 余弦，代替线上 Embedding）、相似度阈值拦截、引用溯源都在浏览器里实际运行；可以上传自己的 .txt / .csv 试试。生产版本使用 Milvus + DashScope，本页不调用任何外部接口。</div>
+<div class="wrap">
+ <section class="col">
+  <div class="h"><span>KNOWLEDGE BASE</span><span id="cnt"></span></div>
+  <div class="docs" id="docs"></div>
+  <label class="drop">上传 .txt / .csv（按内容识别格式）<br><input type="file" id="file" accept=".txt,.csv,.md" multiple style="margin-top:6px;max-width:100%"></label>
+  <div class="ctrl">
+   <label>相似度阈值 τ <input type="range" id="tau" min="0.02" max="0.4" step="0.01" value="0.12"><span class="mono" id="tauv">0.12</span></label>
+   <label>Top-K <input type="range" id="k" min="1" max="6" value="3"><span class="mono" id="kv">3</span></label>
+   <label><span>模拟云端 Embedding 故障（触发降级 + 60s 熔断）</span><input type="checkbox" id="down"></label>
+  </div>
+  <div class="log" id="log"></div>
+ </section>
+ <section class="col">
+  <div class="h"><span>CHAT</span><span>点击 [n] 查看原文</span></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="sug" id="sug"></div>
+  <form class="ask" id="ask"><input type="text" id="q" placeholder="问一个关于知识库的问题…" autocomplete="off"><button class="b p">发送</button></form>
+ </section>
+ <section class="col">
+  <div class="h"><span>RETRIEVED CHUNKS</span><span>余弦相似度</span></div>
+  <div class="hits" id="hits"><p style="color:var(--mu);font-size:13px">提问后，召回的片段与得分显示在这里；低于阈值的片段会被拦截，不送给大模型。</p></div>
+ </section>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DOCS=[
+ {name:'员工手册_2026.pdf',type:'pdf',pages:[
+  '第一章 考勤制度。公司实行弹性工作制，核心工作时间为上午 10 点至下午 4 点。每月可申请 4 次远程办公，需提前一天在 OA 系统提交。',
+  '第二章 年假。入职满一年的员工享有 10 天带薪年假，满五年增加到 15 天。年假需提前 3 个工作日申请，当年未休完的年假可顺延至次年 3 月 31 日。',
+  '第三章 报销。差旅住宿标准为一线城市每晚 500 元，其他城市每晚 350 元。报销需在出差结束后 30 天内提交发票，逾期不予受理。',
+  '第四章 培训。新员工入职后两周内完成线上安全培训。每年提供 3000 元个人学习基金，可用于课程、书籍和考试费用。']},
+ {name:'产品价格表.csv',type:'csv',header:['产品','套餐','月费','流量','说明'],rows:[
+  ['融合宽带','畅享 199','199 元','100GB','含 1000M 宽带与两张副卡'],
+  ['融合宽带','畅享 129','129 元','60GB','含 300M 宽带'],
+  ['5G 套餐','青春卡','59 元','40GB','24 岁以下用户专享'],
+  ['5G 套餐','商务卡','299 元','200GB','含国际漫游 10 天']]},
+ {name:'FAQ.txt',type:'txt',text:'如何重置 OA 密码？在登录页点击忘记密码，通过手机验证码重置。宽带报修电话是多少？拨打 10000 转 2 号键。合同到期后如何续约？到期前 30 天会收到短信提醒，可在营业厅或 App 内一键续约。Agent 系统出现超时怎么办？系统会自动重试三次，仍失败时返回错误提示，请稍后再试。'}
+];
+let CH=[],breakerUntil=0;
+function log(s){const l=$('log');l.innerHTML=`<div>${new Date().toLocaleTimeString()} ${s}</div>`+l.innerHTML}
+// sentence-aware chunking for zh+en
+function sentences(t){return t.split(/(?<=[。！？!?；;.])\s*/).map(s=>s.trim()).filter(Boolean)}
+function chunk(text,max=60){const out=[];let cur='';for(const s of sentences(text)){if((cur+s).length>max&&cur){out.push(cur);cur=''}cur+=s}if(cur)out.push(cur);return out}
+function build(){
+ CH=[];DOCS.forEach((d,di)=>{
+  if(d.type==='pdf')d.pages.forEach((p,pi)=>chunk(p).forEach(t=>CH.push({d:di,loc:`p.${pi+1}`,t})));
+  if(d.type==='csv')d.rows.forEach((r,ri)=>CH.push({d:di,loc:`row ${ri+2}`,t:d.header.map((h,i)=>`${h}: ${r[i]}`).join('；')}));
+  if(d.type==='txt')chunk(d.text).forEach((t,i)=>CH.push({d:di,loc:`段 ${i+1}`,t}));
+ });
+ // TF-IDF over zh bigrams + en words
+ const df={};CH.forEach(c=>{c.tf=tok(c.t);Object.keys(c.tf).forEach(k=>df[k]=(df[k]||0)+1)});
+ IDF=k=>Math.log((CH.length+1)/((df[k]||0)+1))+1;
+ CH.forEach(c=>{c.v=vec(c.tf)});
+ $('docs').innerHTML=DOCS.map(d=>`<div class="doc">${d.name}<small>${d.type.toUpperCase()} · ${CH.filter(c=>DOCS[c.d]===d).length} chunks</small></div>`).join('');
+ $('cnt').textContent=CH.length+' chunks';
+}
+let IDF=()=>1;
+function tok(s){const t={};s=s.toLowerCase();(s.match(/[a-z0-9]+/g)||[]).forEach(w=>t[w]=(t[w]||0)+1);
+ const zh=s.replace(/[^一-龥]/g,'');for(let i=0;i<zh.length-1;i++){const b=zh.slice(i,i+2);t[b]=(t[b]||0)+1}return t}
+function vec(tf){const v={};let n=0;for(const k in tf){v[k]=tf[k]*IDF(k);n+=v[k]**2}n=Math.sqrt(n)||1;for(const k in v)v[k]/=n;return v}
+function cos(a,b){let s=0;for(const k in a)if(b[k])s+=a[k]*b[k];return s}
+function sniff(name,text){if(text.startsWith('%PDF'))return'pdf-binary';if(/,|\t/.test(text.split('\n')[0])&&text.split('\n').length>1)return'csv';return'txt'}
+$('file').onchange=async e=>{for(const f of e.target.files){const text=await f.text();const kind=sniff(f.name,text);
+ if(kind==='pdf-binary'){log(`拒绝 ${f.name}：内容是 PDF 二进制，浏览器 Demo 只解析文本`);continue}
+ if(kind==='csv'){const lines=text.trim().split(/\r?\n/).map(l=>l.split(/,|\t/));DOCS.push({name:f.name,type:'csv',header:lines[0],rows:lines.slice(1)})}
+ else DOCS.push({name:f.name,type:'txt',text:text.replace(/\s+/g,' ')});
+ log(`已入库 ${f.name}（识别为 ${kind.toUpperCase()}）`)}
+ build()};
+function ask(q){
+ const tau=+$('tau').value,K=+$('k').value;addMsg(q,'u');
+ let mode='cloud';
+ if($('down').checked||Date.now()<breakerUntil){mode='local';if(Date.now()>=breakerUntil){breakerUntil=Date.now()+60000;log('云端 Embedding 请求失败 → 切换本地向量，熔断 60s')}else log(`熔断中（剩余 ${Math.ceil((breakerUntil-Date.now())/1000)}s），直接使用本地向量`)}
+ else log('云端 Embedding 正常');
+ const qv=vec(tok(q)),scored=CH.map((c,i)=>({i,s:cos(qv,c.v)})).sort((a,b)=>b.s-a.s).slice(0,K);
+ const pass=scored.filter(h=>h.s>=tau);
+ $('hits').innerHTML=scored.map((h,j)=>{const c=CH[h.i];return`<div class="hit ${h.s<tau?'low':''}" id="hit${j}"><div class="meta"><span>[${j+1}] ${DOCS[c.d].name} · ${c.loc}</span><span>${h.s.toFixed(3)}${h.s<tau?' · 拦截':''}</span></div>${esc(c.t)}<div class="bar"><i style="width:${Math.min(100,h.s*200)}%"></i></div></div>`}).join('');
+ log(`检索 Top-${K}：${scored.map(h=>h.s.toFixed(2)).join(' / ')}，阈值 ${tau} → ${pass.length} 条进入生成`);
+ if(!pass.length){addMsg('知识库中未找到相关资料。以下为通用回答：建议换个问法，或上传相关文档后再试。','a','<span class="chip bad">refuse · 证据不足</span><span class="chip">'+mode+' vectors</span>');return}
+ // extractive answer: best sentence of each passing chunk, with citation
+ const ans=pass.map(h=>{const j=scored.indexOf(h)+1;const c=CH[h.i];const best=DOCS[c.d].type==='csv'?c.t:sentences(c.t).map(s=>[s,cos(qv,vec(tok(s)))]).sort((a,b)=>b[1]-a[1])[0][0];return `${esc(best)}<button class="cite" data-h="${j-1}">${j}</button>`}).join(' ');
+ addMsg(ans,'a',`<span class="chip ok">cite · ${pass.length} 条证据</span><span class="chip ${mode==='local'?'or':''}">${mode} vectors</span>`,true);
+}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function addMsg(t,who,st='',html=false){const m=document.createElement('div');m.className='m '+who;m.innerHTML=(st?`<div class="st">${st}</div>`:'')+(html||who==='a'?t:esc(t));$('msgs').appendChild(m);$('msgs').scrollTop=1e9}
+$('msgs').onclick=e=>{const b=e.target.closest('.cite');if(!b)return;document.querySelectorAll('.hit').forEach(h=>h.classList.remove('on'));const h=$('hit'+b.dataset.h);h.classList.add('on');h.scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q){ask(q);$('q').value=''}};
+['年假可以顺延到什么时候？','一线城市出差住宿标准是多少？','畅享 199 套餐包含什么？','宽带报修打什么电话？','公司股票期权怎么行权？'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>ask(s);$('sug').appendChild(b)});
+$('tau').oninput=e=>$('tauv').textContent=(+e.target.value).toFixed(2);$('k').oninput=e=>$('kv').textContent=e.target.value;
+build();log('知识库已加载：按内容识别格式 → 整句切分 → 向量化');
+}
+</script></body></html>

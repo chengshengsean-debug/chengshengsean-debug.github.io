@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP ReAct Agent · Demo</title><link rel="stylesheet" href="../base.css">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:calc(100vh - 82px)}
+.chat{display:flex;flex-direction:column;border-right:1px solid var(--ln)}
+.msgs{flex:1;overflow:auto;padding:16px;display:grid;gap:12px;align-content:start}
+.m{max-width:86%;padding:10px 12px;border:1px solid var(--ln);background:var(--pn);font-size:14px;white-space:pre-wrap}
+.m.u{justify-self:end;background:#1f3b44;border-color:#2f5560}
+.tc{font:12px var(--mono);color:var(--mu);border-left:2px solid var(--tl);padding:2px 8px;margin:2px 0}
+.tc.err{border-color:var(--bad)}.tc.skip{border-color:var(--or)}
+.sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}.sug button{font-size:12px;border:1px solid var(--ln);background:var(--pn);padding:3px 9px}
+.ask{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}.ask input{flex:1}
+.h{font:500 12px var(--mono);color:var(--tl);padding:10px 12px;border-bottom:1px solid var(--ln)}
+.srv{padding:10px 12px;display:grid;gap:8px}
+.sv{border:1px solid var(--ln);background:var(--pn);padding:8px 10px;font-size:12.5px}
+.sv .t{display:flex;justify-content:space-between;align-items:center;font:12px var(--mono)}
+.sv small{color:var(--mu);display:block}
+.loop{padding:10px 12px;font:11.5px/1.7 var(--mono);color:var(--mu);border-top:1px solid var(--ln);overflow:auto;max-height:280px}
+.files{padding:10px 12px;font:12px var(--mono);border-top:1px solid var(--ln)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.chat{border-right:0}.msgs{min-height:320px}}
+</style></head><body>
+<div class="top"><a class="back" href="../../#work">← 作品集</a><b>MCP 多服务 ReAct 智能体</b><span class="tag">规则化模型 · 离线演示</span><span class="sp">天气数据为示例值</span></div>
+<div class="note">模拟 ReAct 循环（思考 → 选择工具 → 观察 → 再思考）和 MCP 多服务注册：可以在右侧关停某个 Server，观察 Agent 如何跳过不可用的服务、继续完成其余步骤，并受递归上限保护。真实项目使用通义千问 + LangGraph + MCP 子进程。</div>
+<div class="wrap">
+ <section class="chat"><div class="msgs" id="msgs"></div><div class="sug" id="sug"></div>
+  <form class="ask" id="ask"><input type="text" id="q" placeholder="例如：查一下北京天气并保存成笔记" autocomplete="off"><button class="b p">发送</button></form></section>
+ <aside>
+  <div class="h">servers_config.json · MCP SERVERS</div><div class="srv" id="srv"></div>
+  <div class="h">REACT LOOP · recursion_limit = 6</div><div class="loop" id="loop"></div>
+  <div class="files" id="files"><span style="color:var(--mu)">sandbox/ （file-write 输出）</span></div>
+ </aside>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const SV={weather:{name:'weather-server',tools:['get_weather_tips'],up:true,desc:'OpenWeather · httpx 异步 · 超时 / 404 / 5xx 转可读错误'},file:{name:'file-write-server',tools:['write_file'],up:true,desc:'路径沙箱（拒绝 ../）· 大小限制'},amap:{name:'amap-server',tools:['route_plan'],up:true,desc:'高德地图路线规划'}};
+const WX={'北京':['晴','-3~6°C','北风 3 级','早晚温差大，注意保暖'],'上海':['多云','5~11°C','东风 2 级','适合出行'],'南京':['小雨','4~9°C','东北风 2 级','出门带伞'],'伦敦':['阴','6~10°C','西南风 3 级','体感偏冷'],'镇江':['小雨','4~8°C','东风 2 级','路面湿滑']};
+const files={};
+function drawSrv(){$('srv').innerHTML=Object.entries(SV).map(([k,s])=>`<div class="sv"><div class="t"><span>${s.name}</span><label><input type="checkbox" data-k="${k}" ${s.up?'checked':''}> ${s.up?'<span style="color:var(--ok)">up</span>':'<span style="color:var(--bad)">down</span>'}</label></div><small>tools: ${s.tools.join(', ')} · ${s.desc}</small></div>`).join('')}
+$('srv').onchange=e=>{const k=e.target.dataset.k;if(k){SV[k].up=e.target.checked;drawSrv();lg(`config: ${SV[k].name} ${SV[k].up?'registered':'unavailable → skipped at startup'}`)}};
+function lg(s){$('loop').innerHTML+=s+'<br>';$('loop').scrollTop=1e9}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function plan(q){const steps=[];const city=Object.keys(WX).find(c=>q.includes(c));
+ if(/天气|气温|下雨/.test(q))steps.push({srv:'weather',tool:'get_weather_tips',args:{city:city||'北京'}});
+ const route=q.match(/从(.{2,6}?)到(.{2,6}?)(怎么|的|路线|$|，|,)/);if(route||/路线|怎么去/.test(q))steps.push({srv:'amap',tool:'route_plan',args:{from:route?route[1]:'南京南站',to:route?route[2]:'镇江站'}});
+ if(/保存|笔记|写入|记下/.test(q))steps.push({srv:'file',tool:'write_file',args:{path:`notes/${(city||'trip')}_${Date.now().toString().slice(-6)}.md`}});
+ if(/\.\.\//.test(q))steps.push({srv:'file',tool:'write_file',args:{path:'../etc/passwd'}});
+ return steps}
+async function run(q){
+ add(q,'u');$('loop').innerHTML='';const steps=plan(q);let obs=[],i=0;lg(`thread_id=session-${Math.random().toString(16).slice(2,8)}`);
+ const m=add('','a');
+ if(!steps.length){lg('think → no tool needed');m.textContent='我可以查天气（get_weather_tips）、规划路线（route_plan），以及把结果写入笔记（write_file）。试试：「查一下南京天气并保存成笔记」。';return}
+ for(const s of steps){i++;if(i>6){lg('recursion_limit reached → stop');break}
+  lg(`step ${i} think → call ${s.tool}`);await sleep(350);
+  const tc=document.createElement('div');tc.className='tc';
+  if(!SV[s.srv].up){tc.className='tc skip';tc.textContent=`⤼ ${s.tool} 跳过：${SV[s.srv].name} 不可用`;lg(`observe ← server unavailable, skip`);m.appendChild(tc);obs.push({s,skip:1});continue}
+  let r;
+  if(s.tool==='get_weather_tips'){const w=WX[s.args.city];r=w?`${s.args.city}：${w[0]}，${w[1]}，${w[2]}。建议：${w[3]}。`:`未找到城市 ${s.args.city}（404 → 可读错误）`}
+  if(s.tool==='route_plan')r=`${s.args.from} → ${s.args.to}：高铁约 20 分钟，或驾车约 1 小时 10 分钟（示例数据）。`;
+  if(s.tool==='write_file'){if(s.args.path.includes('..')){tc.className='tc err';tc.textContent=`✗ write_file 拒绝：路径越出沙箱 (${s.args.path})`;lg('observe ← WorkspaceEscape');m.appendChild(tc);obs.push({s,err:1});continue}
+   const body=obs.filter(o=>o.r).map(o=>o.r).join('\n')||'(空)';files[s.args.path]=body;r=`已写入 ${s.args.path}（${body.length} 字）`;drawFiles()}
+  tc.textContent=`✓ ${s.tool}(${JSON.stringify(s.args)})`;m.appendChild(tc);lg(`observe ← ${r.slice(0,40)}…`);obs.push({s,r})}
+ lg('think → final answer');await sleep(250);
+ const t=document.createElement('div');t.style.marginTop='6px';
+ t.textContent=obs.map(o=>o.r?o.r:o.skip?`（${SV[o.s.srv].name} 当前不可用，已跳过 ${o.s.tool}，其余步骤照常完成）`:'（文件路径不安全，已拒绝写入）').join('\n');m.appendChild(t);
+}
+function drawFiles(){$('files').innerHTML='<span style="color:var(--mu)">sandbox/</span><br>'+Object.keys(files).map(f=>`· ${f}`).join('<br>')}
+function add(t,who){const m=document.createElement('div');m.className='m '+who;m.textContent=t;$('msgs').appendChild(m);$('msgs').scrollTop=1e9;return m}
+['查一下北京天气并保存成笔记','从南京南站到镇江站怎么走，顺便看看镇江天气','把结果写到 ../etc/passwd','你能做什么？'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>run(s);$('sug').appendChild(b)});
+$('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q){run(q);$('q').value=''}};
+drawSrv();add('你好，我是 MCP 智能助手：可以查天气、规划路线，并把结果保存成笔记。','a');
+}
+</script></body></html>
