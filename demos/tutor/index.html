@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 学习伙伴 · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="../shell.css?v=2">
+<title>AI 学习伙伴 · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="../shell.css?v=3">
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 82px)}
 .chat{display:flex;flex-direction:column;border-right:1px solid var(--ln)}
@@ -32,7 +32,7 @@ html{--frame-x:linear-gradient(135deg,#7a3e1d,#3a2618)}
 <div class="top"><a class="back" href="../../#work">← 作品集</a><span class="logo">AI</span><b>AI 学习伙伴 · 课程问答</b><span class="tag">LangGraph 流程模拟</span><span class="sp">检索在浏览器内真实计算；回答为抽取式，不调用大模型</span></div>
 <div class="note">复刻项目中的问答状态图：retrieve → evidence_check →（不足）query_rewrite → 重检索 → cite / refuse，每一步写入右侧 Agent Trace，并更新知识点掌握度。课程片段为按课程主题编写的示例资料。</div>
 <div class="wrap">
- <nav class="appnav"><div class="brand"><i>AI</i><div><b>Learning Companion</b><small>LangGraph · RAG</small></div></div><a class="on"><span>💬</span>课程问答</a><a class=""><span>✎</span>训练批改</a><a class=""><span>◎</span>项目陪练</a><a class=""><span>▦</span>教学洞察</a><div class="stat"><b>offline-demo</b><br>mock LLM · 14 topics</div></nav>
+ <nav class="appnav"><div class="brand"><i>AI</i><div><b>Learning Companion</b><small>LangGraph · RAG</small></div></div><a data-t="#msgs" class="on"><span>💬</span>课程问答</a><a data-t="#graph" class=""><span>↳</span>Agent Trace</a><a data-t="#mast" class=""><span>◎</span>掌握度</a><div class="stat"><b>offline-demo</b><br>mock LLM · 14 topics</div></nav>
  <section class="chat"><div class="hh"><h2>Answer with evidence.</h2><div class="pl"><span>retrieve</span><span>evidence_check</span><span>query_rewrite</span><span>cite / refuse</span></div><div class="kpi"><div><b>161</b><small>backend tests passed</small></div><div><b>4/4</b><small>QA eval gate</small></div><div><b>14</b><small>topics · 42 questions</small></div><div><b>3</b><small>answer paths</small></div></div></div>
   <div class="msgs" id="msgs"><div class="m"><div class="st"><span class="chip ok">personalize_opener</span></div>你好！我是 AI Agent 课程的学习伙伴。问我 LangChain、LangGraph、MCP 或 RAG 的问题；资料里找不到证据的问题，我会先改写查询再找一次，仍然不够就会直说。</div></div>
   <div class="sug" id="sug"></div>
@@ -97,4 +97,4 @@ function add(t,who,stt='',extra=''){const m=document.createElement('div');m.clas
 $('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q){run(q);$('q').value=''}};
 drawGraph({});drawMast();
 }
-</script></body></html>
+</script><script>(()=>{const ps='section,aside,main,.card,.box,.pn';document.querySelectorAll('.appnav a[data-t]').forEach(a=>{a.href='#';a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.appnav a').forEach(x=>x.classList.toggle('on',x===a));const t=document.querySelector(a.dataset.t);if(!t)return;const p=t.closest('.wrap>*')||t;t.scrollIntoView({behavior:'smooth',block:'center'});p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');});});})();</script></body></html>

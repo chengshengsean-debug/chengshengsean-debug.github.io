@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RAG 知识库问答 · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="../shell.css?v=2">
+<title>RAG 知识库问答 · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="../shell.css?v=3">
 <style>
 .wrap{display:grid;grid-template-columns:280px minmax(0,1fr) 340px;min-height:calc(100vh - 82px)}
 .col{border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0}.col:last-child{border-right:0}
@@ -33,7 +33,7 @@ html{--frame-x:linear-gradient(135deg,#0e7490,#0b1220)}
 <div class="top"><a class="back" href="../../#work">← 作品集</a><span class="logo">RAG</span><b>Milvus RAG 知识库问答</b><span class="tag">浏览器内真实检索</span><span class="sp">示例文档为虚构内容，仅用于演示</span></div>
 <div class="note">切分、向量化（TF-IDF 余弦，代替线上 Embedding）、相似度阈值拦截、引用溯源都在浏览器里实际运行；可以上传自己的 .txt / .csv 试试。生产版本使用 Milvus + DashScope，本页不调用任何外部接口。</div>
 <div class="wrap">
- <nav class="appnav"><div class="brand"><i>RAG</i><div><b>Milvus KB</b><small>Private Q&A</small></div></div><a class="on"><span>💬</span>知识问答</a><a class=""><span>📄</span>文档管理</a><a class=""><span>⌕</span>检索调试</a><a class=""><span>⚡</span>降级与熔断</a><div class="stat"><b>cloud vectors</b><br>fallback: local 512-d</div></nav>
+ <nav class="appnav"><div class="brand"><i>RAG</i><div><b>Milvus KB</b><small>Private Q&A</small></div></div><a data-t="#msgs" class="on"><span>💬</span>知识问答</a><a data-t="#docs" class=""><span>📄</span>文档管理</a><a data-t="#hits" class=""><span>⌕</span>检索结果</a><a data-t="#log" class=""><span>⚡</span>降级与熔断</a><div class="stat"><b>cloud vectors</b><br>fallback: local 512-d</div></nav>
  <section class="col">
   <div class="h"><span>KNOWLEDGE BASE</span><span id="cnt"></span></div>
   <div class="docs" id="docs"></div>
@@ -124,4 +124,4 @@ $('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q){ask(q
 $('tau').oninput=e=>$('tauv').textContent=(+e.target.value).toFixed(2);$('k').oninput=e=>$('kv').textContent=e.target.value;
 build();log('知识库已加载：按内容识别格式 → 整句切分 → 向量化');
 }
-</script></body></html>
+</script><script>(()=>{const ps='section,aside,main,.card,.box,.pn';document.querySelectorAll('.appnav a[data-t]').forEach(a=>{a.href='#';a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.appnav a').forEach(x=>x.classList.toggle('on',x===a));const t=document.querySelector(a.dataset.t);if(!t)return;const p=t.closest('.wrap>*')||t;t.scrollIntoView({behavior:'smooth',block:'center'});p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');});});})();</script></body></html>

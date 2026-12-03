@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A/B 实验计算器 · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="../shell.css?v=2">
+<title>A/B 实验计算器 · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="../shell.css?v=3">
 <style>
 .wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:0;min-height:calc(100vh - 80px)}
 .side{border-right:1px solid var(--ln);padding:16px;background:var(--pn)}
@@ -26,7 +26,7 @@ html{--frame-x:linear-gradient(135deg,#facc15,#1d4ed8)}
 <div class="top"><a class="back" href="../../#work">← 作品集</a><span class="logo">A/B</span><b>A/B 实验分析计算器</b><span class="tag">浏览器内真实计算</span><span class="sp">默认数据：Cookie Cats 公开数据集（gate_30 vs gate_40）</span></div>
 <div class="note">所有统计量（SRM 卡方、双比例 z 检验、Wald / Newcombe 置信区间、Bootstrap、功效与 MDE）都在你的浏览器里实时计算。改数字，结论随之更新。</div>
 <div class="wrap">
- <nav class="appnav"><div class="brand"><i>A/B</i><div><b>Experiment Lab</b><small>Cookie Cats</small></div></div><a class="on"><span>Σ</span>实验计算器</a><a class=""><span>◫</span>Bootstrap</a><a class=""><span>⌁</span>功效与 MDE</a><a class=""><span>⚖</span>SRM 校验</a><div class="stat"><b>90,189 players</b><br>gate_30 vs gate_40</div></nav>
+ <nav class="appnav"><div class="brand"><i>A/B</i><div><b>Experiment Lab</b><small>Cookie Cats</small></div></div><a data-t="#nA" class="on"><span>Σ</span>实验参数</a><a data-t="#verdict" class=""><span>✓</span>结论</a><a data-t="#dd" class=""><span>◫</span>Bootstrap 分布</a><a data-t="#pp" class=""><span>⌁</span>功效曲线</a><div class="stat"><b>90,189 players</b><br>gate_30 vs gate_40</div></nav>
  <aside class="side">
   <h3>指标预设</h3>
   <div class="seg"><button class="b" data-pre="d7">7 日留存</button><button class="b" data-pre="d1">1 日留存</button><button class="b" data-pre="custom">清空自定义</button></div>
@@ -113,4 +113,4 @@ $('run').onclick=run;['nA','xA','nB','xB','alpha','pw'].forEach(i=>$(i).addEvent
 new ResizeObserver(()=>run()).observe($('cv'));
 set(P.d7);
 }
-</script></body></html>
+</script><script>(()=>{const ps='section,aside,main,.card,.box,.pn';document.querySelectorAll('.appnav a[data-t]').forEach(a=>{a.href='#';a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.appnav a').forEach(x=>x.classList.toggle('on',x===a));const t=document.querySelector(a.dataset.t);if(!t)return;const p=t.closest('.wrap>*')||t;t.scrollIntoView({behavior:'smooth',block:'center'});p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');});});})();</script></body></html>

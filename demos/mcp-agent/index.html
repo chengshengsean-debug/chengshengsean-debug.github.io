@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MCP ReAct Agent · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="../shell.css?v=2">
+<title>MCP ReAct Agent · Demo</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="../shell.css?v=3">
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:calc(100vh - 82px)}
 .chat{display:flex;flex-direction:column;border-right:1px solid var(--ln)}
@@ -25,7 +25,7 @@ html{--frame-x:linear-gradient(135deg,#6d28d9,#db2777)}
 <div class="top"><a class="back" href="../../#work">← 作品集</a><span class="logo">MCP</span><b>MCP 多服务 ReAct 智能体</b><span class="tag">规则化模型 · 离线演示</span><span class="sp">天气数据为示例值</span></div>
 <div class="note">模拟 ReAct 循环（思考 → 选择工具 → 观察 → 再思考）和 MCP 多服务注册：可以在右侧关停某个 Server，观察 Agent 如何跳过不可用的服务、继续完成其余步骤，并受递归上限保护。真实项目使用通义千问 + LangGraph + MCP 子进程。</div>
 <div class="wrap">
- <nav class="appnav"><div class="brand"><i>MCP</i><div><b>ReAct Assistant</b><small>LangGraph · Qwen</small></div></div><a class="on"><span>💬</span>对话</a><a class=""><span>⧉</span>MCP Servers</a><a class=""><span>↻</span>ReAct 轨迹</a><a class=""><span>🗂</span>文件沙箱</a><div class="stat"><b>3 servers up</b><br>thread_id = session</div></nav>
+ <nav class="appnav"><div class="brand"><i>MCP</i><div><b>ReAct Assistant</b><small>LangGraph · Qwen</small></div></div><a data-t="#msgs" class="on"><span>💬</span>对话</a><a data-t="#srv" class=""><span>⧉</span>MCP Servers</a><a data-t="#loop" class=""><span>↻</span>ReAct 轨迹</a><a data-t="#files" class=""><span>🗂</span>文件沙箱</a><div class="stat"><b>3 servers up</b><br>thread_id = session</div></nav>
  <section class="chat"><div class="hh"><h2>One loop, many tools.</h2><div class="pl"><span>weather</span><span>file-write</span><span>amap</span><span>recursion_limit 6</span></div><div class="kpi"><div><b>19</b><small>e2e tests</small></div><div><b>50</b><small>concurrent sessions</small></div><div><b>3</b><small>MCP servers</small></div><div><b>0</b><small>loop changes per tool</small></div></div></div><div class="msgs" id="msgs"></div><div class="sug" id="sug"></div>
   <form class="ask" id="ask"><input type="text" id="q" placeholder="例如：查一下北京天气并保存成笔记" autocomplete="off"><button class="b p">发送</button></form></section>
  <aside>
@@ -74,4 +74,4 @@ function add(t,who){const m=document.createElement('div');m.className='m '+who;m
 $('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q){run(q);$('q').value=''}};
 drawSrv();add('你好，我是 MCP 智能助手：可以查天气、规划路线，并把结果保存成笔记。','a');
 }
-</script></body></html>
+</script><script>(()=>{const ps='section,aside,main,.card,.box,.pn';document.querySelectorAll('.appnav a[data-t]').forEach(a=>{a.href='#';a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.appnav a').forEach(x=>x.classList.toggle('on',x===a));const t=document.querySelector(a.dataset.t);if(!t)return;const p=t.closest('.wrap>*')||t;t.scrollIntoView({behavior:'smooth',block:'center'});p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash');});});})();</script></body></html>
