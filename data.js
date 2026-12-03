@@ -1317,21 +1317,21 @@ window.SITE = {
    "tag": "RASTER · AHP · OVERLAY",
    "titleZh": "长江上游城市岸线生态敏感性评价：以重庆主城区为例",
    "titleEn": "Ecological Sensitivity of Upper-Yangtze Urban Shorelines (Chongqing)",
-   "shortZh": "7 因子 AHP 栅格加权叠加，评价两江岸线生态敏感性；后以 Python 复现。",
-   "shortEn": "Seven-factor AHP raster overlay of shoreline sensitivity; later rebuilt in Python.",
+   "shortZh": "用 Python 做 7 因子 AHP 栅格加权叠加，评价两江岸线生态敏感性，并检验权重与因子方向的稳健性。",
+   "shortEn": "Seven-factor AHP raster overlay of shoreline sensitivity in Python, with weight and direction robustness checks.",
    "repo": "chongqing-shoreline-sensitivity",
-   "bodyZh": "本科课程研究：7 因子 AHP 栅格叠加评价两江岸线生态敏感性。现已用 GeoPandas / Rasterio 重写为可复现流水线，并补做 300 次权重扰动与因子方向检验——方向修正后 83% 像元换了等级，权重扰动下平均稳定度 0.76。详见精选项目 08。",
-   "bodyEn": "Undergraduate study: a seven-factor AHP raster overlay of shoreline sensitivity. Now rebuilt in GeoPandas / Rasterio with 300 weight draws and a direction check — flipping two factor directions moves 83% of pixels, weight noise leaves mean stability at 0.76. See project 08.",
+   "bodyZh": "本科课程研究：用 Python（GeoPandas / Rasterio）完成 7 因子 AHP 栅格叠加，评价两江岸线生态敏感性，并做 300 次权重扰动与因子方向检验——方向修正后 83% 像元换了等级，权重扰动下平均稳定度 0.76。",
+   "bodyEn": "Undergraduate study: a seven-factor AHP raster overlay of shoreline sensitivity in Python (GeoPandas / Rasterio), with 300 weight draws and a direction check — flipping two factor directions moves 83% of pixels, weight noise leaves mean stability at 0.76.",
    "imgs": [
     [
      "gis-sensitivity.jpg",
-     "原 ArcGIS 成果：综合生态敏感性分级",
-     "Original ArcGIS map"
+     "综合生态敏感性分级",
+     "Overall sensitivity classes"
     ],
     [
-     "cq_02_sensitivity_paper.png",
-     "Python 复现",
-     "Python reproduction"
+     "cq_02_sensitivity_baseline.png",
+     "情景 A：基准方案",
+     "Scenario A: baseline"
     ],
     [
      "cq_04_weight_stability.png",

@@ -117,7 +117,7 @@ function renderDemos() {
 function renderAtlas() {
  $('atlasGrid').innerHTML = S.atlas.map((a, i) => { const k = 'a' + i; gal(k, a.imgs);
   return `<article class="at rv" style="--d:${i}"><button class="atm" data-open="${k}" data-k="0" aria-label="${esc(G[k][0][1])}"><img loading="lazy" src="assets/${a.imgs[0][0]}" alt="">${a.imgs.length > 1 ? `<span>+${a.imgs.length - 1}</span>` : ''}</button>
-   <div><span class="meta">${a.tag}</span><h4>${esc(L(a, 'title'))}</h4><p>${esc(L(a, 'short'))}${a.repo ? ` <a href="${GH + a.repo}" target="_blank" rel="noopener">${en() ? 'Python version ↗' : 'Python 复现 ↗'}</a>` : ''}</p></div></article>`; }).join('');
+   <div><span class="meta">${a.tag}</span><h4>${esc(L(a, 'title'))}</h4><p>${esc(L(a, 'short'))}${a.repo ? ` <a href="${GH + a.repo}" target="_blank" rel="noopener">${en() ? 'Code ↗' : '代码 ↗'}</a>` : ''}</p></div></article>`; }).join('');
 }
 let hf = 'all';
 function renderHonors() {
