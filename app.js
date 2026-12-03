@@ -41,6 +41,8 @@ const UI = {
   bg: 'Context', ch: 'Challenge', steps: 'What I built', arch: 'Architecture / flow', shots: 'Screenshots', termTab: 'terminal · offline' }
 };
 UI.zh.meTag = '城乡规划 → 利兹 城市数据科学';
+Object.assign(UI.zh, { navDemos: '在线演示', demoTitle: '在线演示截图', demoSub: '5 个项目均可在浏览器中直接试用（离线模型，无需登录），点击截图打开演示，也可下载截图汇总 PDF', openDemo: '打开演示 ↗', dlPdf: '下载截图汇总 PDF ↓' });
+Object.assign(UI.en, { navDemos: 'Demos', demoTitle: 'Live demo screenshots', demoSub: 'Five projects run in the browser with offline models, no login. Click a screenshot to open the demo, or download the PDF summary', openDemo: 'Open demo ↗', dlPdf: 'Download PDF ↓' });
 const T = k => UI[lang][k] ?? k;
 
 const DIAG = window.DIAG, TERM = window.TERM;
@@ -108,6 +110,10 @@ function renderWork() {
  const grp = (g, zh, enT, n) => `<div class="wgh"><span>${n}</span><b>${en() ? enT : zh}</b><i></i><small>${S.work.filter(w => w.group === g).length} ${en() ? 'projects' : '个项目'}</small></div>` + S.work.filter(w => w.group === g).map(workCard).join('');
  $('workList').innerHTML = grp('ai', 'AI 应用开发', 'AI application development', 'A') + grp('data', '数据分析 / 建模', 'Data analytics / modelling', 'B');
 }
+function renderDemos() {
+ const ws = S.work.filter(w => w.demo);
+ $('demoGrid').innerHTML = ws.map((w, i) => `<a class="dm rv" style="--d:${i}" href="${w.demo}" target="_blank" rel="noopener"><img loading="lazy" src="assets/${w.shots[0][0]}" alt="${esc(L(w, 'title'))}"><div><b>${esc(L(w, 'title')).split(/[：:]/)[0]}</b><small>${esc(L(w, 'status'))}</small><em>${T('openDemo')}</em></div></a>`).join('') + `<a class="dm dl rv" href="assets/demo-screenshots.pdf" target="_blank" rel="noopener"><div><b>PDF</b><small>${en() ? 'All screenshots on one A4 page, with links and a QR code to this site' : '一页 A4 汇总全部截图，附链接与作品集二维码'}</small><em>${T('dlPdf')}</em></div></a>`;
+}
 function renderAtlas() {
  $('atlasGrid').innerHTML = S.atlas.map((a, i) => { const k = 'a' + i; gal(k, a.imgs);
   return `<article class="at rv" style="--d:${i}"><button class="atm" data-open="${k}" data-k="0" aria-label="${esc(G[k][0][1])}"><img loading="lazy" src="assets/${a.imgs[0][0]}" alt="">${a.imgs.length > 1 ? `<span>+${a.imgs.length - 1}</span>` : ''}</button>
@@ -154,7 +160,7 @@ function count(el) {
 }
 function observe() { document.querySelectorAll('.rv:not(.in), .tl').forEach(el => io.observe(el)); }
 
-function renderAll() { renderStatic(); renderCaps(); renderTimeline(); renderWork(); renderIntern(); renderAtlas(); renderHonors(); renderAbout(); renderResume(); observe(); }
+function renderAll() { renderStatic(); renderCaps(); renderTimeline(); renderWork(); renderIntern(); renderDemos(); renderAtlas(); renderHonors(); renderAbout(); renderResume(); observe(); }
 
 /* ---------- modals ---------- */
 let last = null;
@@ -213,6 +219,6 @@ $('theme').onclick = () => { const d = root.dataset.theme === 'dark' ? 'light' :
 addEventListener('scroll', () => $('hdr').classList.toggle('sc', scrollY > 10), { passive: true });
 const links = [...document.querySelectorAll('.nav a')];
 const nio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-['internship', 'work', 'atlas', 'honors', 'about'].forEach(id => nio.observe($(id)));
+['internship', 'work', 'demos', 'atlas', 'honors', 'about'].forEach(id => nio.observe($(id)));
 renderAll();
 })();

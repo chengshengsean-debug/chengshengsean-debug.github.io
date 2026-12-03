@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="styles.css?v=20261203u">
+<link rel="stylesheet" href="styles.css?v=20261203v">
 <script>try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem('sc-lang');if(l)document.documentElement.dataset.lang=l}catch(e){}</script>
 </head>
 <body>
 <div class="ribbon" aria-hidden="true"></div>
 <header class="hdr" id="hdr"><div class="wrap hd">
  <a class="brand" href="#top"><span class="z">S.</span><span><b data-i="brandName"></b><small>Urban Data · AI Agent Systems</small></span></a>
- <nav class="nav"><a href="#internship" data-i="navIntern"></a><a href="#work" data-i="navWork"></a><a href="#atlas" data-i="navAtlas"></a><a href="#honors" data-i="navHonors"></a><a href="#about" data-i="navAbout"></a></nav>
+ <nav class="nav"><a href="#internship" data-i="navIntern"></a><a href="#work" data-i="navWork"></a><a href="#demos" data-i="navDemos"></a><a href="#atlas" data-i="navAtlas"></a><a href="#honors" data-i="navHonors"></a><a href="#about" data-i="navAbout"></a></nav>
  <div class="tools"><button class="ib" id="lang" aria-label="切换语言 / Switch language">EN</button><button class="ib" id="theme" aria-label="切换深浅色">◐</button><button class="cv" data-resume><span data-i="resume"></span> ↗</button></div>
 </div></header>
 
@@ -53,18 +53,23 @@
  <div id="workList"></div>
 </div></section>
 
+<section id="demos" class="sec"><div class="wrap">
+ <div class="shd rv"><div><span class="kick">03 / Live Demos</span><h2 data-i="demoTitle"></h2></div><p data-i="demoSub"></p></div>
+ <div class="dmg" id="demoGrid"></div>
+</div></section>
+
 <section id="atlas" class="sec alt"><div class="wrap">
- <div class="shd rv"><div><span class="kick">03 / Spatial &amp; Design Atlas</span><h2 data-i="atlasTitle"></h2></div><p data-i="atlasSub"></p></div>
+ <div class="shd rv"><div><span class="kick">04 / Spatial &amp; Design Atlas</span><h2 data-i="atlasTitle"></h2></div><p data-i="atlasSub"></p></div>
  <div class="atg" id="atlasGrid"></div>
 </div></section>
 
 <section id="honors" class="sec"><div class="wrap">
- <div class="shd rv"><div><span class="kick">04 / Honours &amp; Credentials</span><h2 data-i="honTitle"></h2><div class="flt" id="honFilter"></div></div><p data-i="honSub"></p></div>
+ <div class="shd rv"><div><span class="kick">05 / Honours &amp; Credentials</span><h2 data-i="honTitle"></h2><div class="flt" id="honFilter"></div></div><p data-i="honSub"></p></div>
  <div class="g3" id="honGrid"></div>
 </div></section>
 
 <section id="about" class="sec alt"><div class="wrap">
- <div class="shd rv"><div><span class="kick">05 / About &amp; Roadmap</span><h2 data-i="aboutTitle"></h2></div></div>
+ <div class="shd rv"><div><span class="kick">06 / About &amp; Roadmap</span><h2 data-i="aboutTitle"></h2></div></div>
  <div class="ab2">
   <div class="rv"><div class="me"><img src="assets/portrait.jpg" alt=""><div><b data-i="name"></b><small data-i="meTag"></small></div></div><div id="bio"></div><h3 class="sub" data-i="skillsT"></h3><dl id="skills"></dl></div>
   <div class="rv" style="--d:1"><h3 class="sub" data-i="expT"></h3><ol class="exp" id="exp"></ol></div>
@@ -84,8 +89,8 @@
 <div class="modal" id="resumeModal" role="dialog" aria-modal="true" aria-label="一页简历" hidden><div class="mbox paper">
  <div class="mhead noprint"><h3 data-i="resume"></h3><div style="display:flex;gap:8px"><button class="ab" id="printResume" data-i="printPdf"></button><button class="x" data-close aria-label="关闭">✕</button></div></div><div class="mbody" id="resumeSheet"></div></div></div>
 
-<script src="data.js?v=20261203u"></script>
-<script src="common.js?v=20261203u"></script>
-<script src="app.js?v=20261203u"></script>
+<script src="data.js?v=20261203v"></script>
+<script src="common.js?v=20261203v"></script>
+<script src="app.js?v=20261203v"></script>
 </body>
 </html>
