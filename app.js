@@ -160,7 +160,7 @@ function count(el) {
 }
 function observe() { document.querySelectorAll('.rv:not(.in), .tl').forEach(el => io.observe(el)); }
 
-function renderAll() { renderStatic(); renderCaps(); renderTimeline(); renderWork(); renderIntern(); renderDemos(); renderAtlas(); renderHonors(); renderAbout(); renderResume(); observe(); }
+function renderAll() { renderStatic(); renderCaps(); renderTimeline(); renderWork(); renderIntern(); renderAtlas(); renderHonors(); renderAbout(); renderResume(); observe(); }
 
 /* ---------- modals ---------- */
 let last = null;
@@ -219,6 +219,6 @@ $('theme').onclick = () => { const d = root.dataset.theme === 'dark' ? 'light' :
 addEventListener('scroll', () => $('hdr').classList.toggle('sc', scrollY > 10), { passive: true });
 const links = [...document.querySelectorAll('.nav a')];
 const nio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-['internship', 'work', 'demos', 'atlas', 'honors', 'about'].forEach(id => nio.observe($(id)));
+['internship', 'work', 'atlas', 'honors', 'about'].forEach(id => nio.observe($(id)));
 renderAll();
 })();
