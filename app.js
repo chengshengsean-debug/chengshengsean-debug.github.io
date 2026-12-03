@@ -112,7 +112,7 @@ function renderWork() {
 }
 function renderDemos() {
  const ws = S.work.filter(w => w.demo);
- $('demoGrid').innerHTML = ws.map((w, i) => `<a class="dm rv" style="--d:${i}" href="${w.demo}" target="_blank" rel="noopener"><img loading="lazy" src="assets/${w.shots[0][0]}" alt="${esc(L(w, 'title'))}"><div><b>${esc(L(w, 'title')).split(/[：:]/)[0]}</b><small>${esc(L(w, 'status'))}</small><em>${T('openDemo')}</em></div></a>`).join('') + `<a class="dm dl rv" href="assets/demo-screenshots.pdf" target="_blank" rel="noopener"><div><b>PDF</b><small>${en() ? 'All screenshots on one A4 page, with links and a QR code to this site' : '一页 A4 汇总全部截图，附链接与作品集二维码'}</small><em>${T('dlPdf')}</em></div></a>`;
+ $('demoGrid').innerHTML = ws.map((w, i) => `<a class="dm" href="${w.demo}" target="_blank" rel="noopener"><img loading="lazy" src="assets/${w.shots[0][0]}" alt="${esc(L(w, 'title'))}"><div><b>${esc(L(w, 'title')).split(/[：:]/)[0]}</b><small>${esc(L(w, 'status'))}</small><em>${T('openDemo')}</em></div></a>`).join('') + `<a class="dm dl" href="assets/demo-screenshots.pdf" target="_blank" rel="noopener"><div><b>PDF</b><small>${en() ? 'All screenshots on one A4 page, with links and a QR code to this site' : '一页 A4 汇总全部截图，附链接与作品集二维码'}</small><em>${T('dlPdf')}</em></div></a>`;
 }
 function renderAtlas() {
  $('atlasGrid').innerHTML = S.atlas.map((a, i) => { const k = 'a' + i; gal(k, a.imgs);

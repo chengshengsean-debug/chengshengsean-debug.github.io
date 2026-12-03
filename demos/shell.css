@@ -1,4 +1,5 @@
 /* polished app shell shared by all demos */
+html{overflow-y:auto!important;height:auto}
 html{background:var(--frame,linear-gradient(135deg,#1f2937,#0f172a))}
 body{margin:16px;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.06);min-height:calc(100vh - 32px)}
 .top{padding:12px 18px;gap:12px}.top .logo{width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;font:800 11px var(--sans);color:#fff;background:var(--tl);letter-spacing:-.02em}
